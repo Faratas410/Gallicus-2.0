@@ -1426,7 +1426,7 @@ custom_minimum_size = Vector2(0, 158)
 size_flags_horizontal = 3
 size_flags_vertical = 0
 autowrap_mode = 2
-text = "RADDOPPIA"
+text = "RILANCIA"
 theme_override_fonts/font = ExtResource("11")
 
 mouse_filter = 0

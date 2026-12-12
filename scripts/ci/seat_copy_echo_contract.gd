@@ -83,6 +83,38 @@ func _run() -> void:
 	state.arena_index = 1
 	state.registry_silence_active = true
 	check(manager.get_character_dialogue("gesture").is_empty(), "memory spoke during Silence")
+	state.registry_silence_active = false
+	state.seat_copy_echo = false
+	meta["seat_copy"] = ""
+	manager.set("_registry_era", 0)
+	meta.registry_evolution.era_runs = 4
+	var early: Dictionary = preload("res://scripts/content/arena_characters.gd").EARLY_ECHOES
+	check(manager.get_character_dialogue("gesture") != early.strophe[4], "strophe before the tale")
+	save.mark_campaign_dialogue_seen("first_strophe")
+	check(manager.get_character_dialogue("gesture") == early.strophe[4], "first strophe not remembered")
+	manager.set("_registry_era", 1)
+	for route: String in ["reserve", "witness"]:
+		meta.seat_case.choice = route
+		save.mark_campaign_dialogue_seen("seat_reserved_followup" if route == "reserve" else "seat_witness_followup")
+		for count: int in [4, 8]:
+			meta.registry_evolution.era_runs = count
+			check(manager.get_character_dialogue("gesture") == early[route][count], "wrong seat memory")
+	manager.set("_registry_era", 2)
+	for choice: String in ["reserve", "witness"]:
+		meta.seat_case.choice = choice
+		var response := "seat_receipt_after_inquiry" if choice == "reserve" else "seat_voice_after_inquiry"
+		save.mark_campaign_dialogue_seen(response)
+		for evidence: int in [4, 8]:
+			meta.registry_evolution.era_runs = evidence
+			var echo: Array = manager.get_character_dialogue("gesture")
+			check(echo == preload("res://scripts/content/arena_characters.gd").INQUIRY_ECHOES[choice][evidence], "wrong inquiry callback")
+			for locale: String in ["en", "es"]:
+				TranslationServer.set_locale(locale)
+				for line: String in echo:
+					check(tr(line) != line, "untranslated inquiry callback: " + locale)
+			state.arena_index = 2
+			check(manager.get_character_dialogue("gesture") != echo, "callback repeated in second arena")
+			state.arena_index = 1
 	scene.queue_free()
 	await create_timer(0.5).timeout
 	if failures.is_empty():

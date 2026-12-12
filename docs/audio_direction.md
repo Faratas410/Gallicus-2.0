@@ -1,5 +1,14 @@
 # Gallicus Audio Direction
 
+## Rifinitura del 12 dicembre 2026
+
+Il passaggio del puntatore e lo spostamento del cursore scendono da
+−11 a −15 dB. La risposta ordinaria della folla segue l'ultima variazione
+durante i 350 ms di attesa. Una replica identica entro 650 ms, o subito
+dopo trionfo o tumulto, viene soppressa. I due eventi maggiori conservano
+il proprio suono. Lo stop annulla le code e azzera lo storico recente.
+Verificare fatica, intelligibilità e bilanciamento su casse e cuffie.
+
 ## Chiusura del pool SFX
 
 `SfxBus.stop_all()` interrompe le voci del pool, rilascia gli stream associati

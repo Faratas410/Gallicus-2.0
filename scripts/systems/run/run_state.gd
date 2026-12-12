@@ -87,6 +87,7 @@ var run_start_time_msec: int = 0
 # Playtime inside this percorso (focused window, outside menu and dossier),
 # kept across resumes for the local session log.
 var active_msec: int = 0
+var _fractional_msec := 0.0
 var run_save_flow_step: StringName = &""
 var run_save_flow_bet_id: StringName = &""
 var glory: int = 0
@@ -141,6 +142,13 @@ var last_pact_corruption_bet_id: StringName = &""
 var escalation_threshold_3_fired: bool = false
 var escalation_threshold_5_fired: bool = false
 var escalation_threshold_7_fired: bool = false
+
+# Retain the fraction between frames. Only complete milliseconds cross a save.
+func count_active_time(delta: float) -> void:
+	var elapsed := _fractional_msec + maxf(delta, 0.0) * 1000.0
+	var whole := floori(elapsed)
+	active_msec += whole
+	_fractional_msec = elapsed - whole
 
 func reset() -> void:
 	run_seed = 0
@@ -225,6 +233,7 @@ func reset() -> void:
 	seen_by_crowd_before_run = false
 	run_start_time_msec = 0
 	active_msec = 0
+	_fractional_msec = 0.0
 	run_save_flow_step = &""
 	run_save_flow_bet_id = &""
 	glory = 0
@@ -463,6 +472,7 @@ func from_dict(d: Dictionary) -> void:
 	seen_by_crowd_before_run = bool(d.get("seen_by_crowd_before_run", false))
 	run_start_time_msec = int(d.get("run_start_time_msec", 0))
 	active_msec = maxi(int(d.get("active_msec", 0)), 0)
+	_fractional_msec = 0.0
 	run_save_flow_step = StringName(str(d.get("run_save_flow_step", "")))
 	run_save_flow_bet_id = StringName(str(d.get("run_save_flow_bet_id", "")))
 	glory = int(d.get("glory", 0))

@@ -341,6 +341,13 @@ func _render_bando_intro() -> void:
 				tr("Il Registro è pronto per la firma."),
 				tr("Ogni patto lascia un segno."),
 			]
+	if open_bando and bool(_bando_view.get("last", false)):
+		intro_body.text = "%s\n%s" % [
+			tr("Incassa %d Gloria entro l'arena %d.") % [int(_bando_view.quota), int(_bando_view.deadline)],
+			tr("Lauro ne farà l'ultima strofa."),
+		]
+		intro_seal.text = tr("ULTIMO BANDO")
+		return
 	if intro_seal != null:
 		var steps: int = int(_bando_view.get("steps", 0))
 		if open_bando and steps > 0:

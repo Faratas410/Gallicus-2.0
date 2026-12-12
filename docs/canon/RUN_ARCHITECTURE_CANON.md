@@ -8,6 +8,17 @@ Last merged from: legacy:run_architecture_ledger, legacy:runtime_architecture_sp
 
 ## Canon Contract
 
+12 dicembre 2026. SaveManager delega i checkpoint a SaveSystem. Durante
+Continue il RunManager passa il controllo di SaveContinueBoundary, che
+prova ogni candidato su uno stato temporaneo prima di applicarlo al vivo.
+Ordine e limiti in [data schema](../data_schema.md). Un errore di riscrittura
+non mette in quarantena la copia da cui si sta recuperando.
+
+RunManager prepara `receipt_preview` per l'incasso. La UI riceve importo,
+trattenuta, bonus, scadenza, quota, scarto, Denari e indicazione di percorso
+breve. La liquidazione continua a usare Gloria netta, scadenza e stato del
+debito precedente al premio. Nessun intento, checkpoint o fase aggiuntiva.
+
 Ultima Era (30 ottobre 2026): `get_campaign_dialogue()` sceglie la scena
 d'Era con `_final_scene_due()` secondo `FINAL_ERA_SCENES` e `era_runs`, solo
 se nessuna scena e' stata ascoltata nel percorso. `RunManager` valida

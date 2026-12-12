@@ -14,6 +14,16 @@ non un'accettazione umana del tono o del coinvolgimento.
 
 ## Stato corrente
 
+12 dicembre 2026 · Core Playable Candidate. Recupero dei due backup,
+quietanza netta, progressione leggibile, richiami del posto, ultimi fogli,
+audio e crediti nel [pass locale](support/pass_2026-12-12.md). Le dieci ore
+sono un obiettivo di contenuto significativo da misurare con persone.
+Prima di modificare i tetti delle Ere o il prezzo dei servizi raccogliere
+tre prove brevi CP-03 e almeno una prima campagna cronometrata.
+Restano aperti checkpoint Linux sul candidato e accettazione umana.
+
+### Cronologia precedente
+
 3 novembre: patch 1 sui test di sigillo e movimento implementata nel candidato
 locale, senza modifiche al runtime di produzione. Contratti statici limitati a
 risorse, localizzazione, segnali e regressione degli anchor; input, lock,
@@ -1111,10 +1121,9 @@ CP-03; l'avvio dell'EXE locale non prova la distribuzione Steam.
 
 ## Prossimo step operativo
 
-1. Revisionare il candidato locale di coerenza, ripresa e prologo,
-   con riferimento a `docs/support/consistency_fix_2026-09-08.md`. Conservare
-   manifest, hash e stato dei file; l'utente revisiona, committa e pubblica
-   il codice da GitHub Desktop. Gli agenti non eseguono commit o push impliciti.
+1. Usare il candidato del 12 dicembre per le prove isolate della guida.
+   Identificare commit, diff e profilo. Tenere separati tempo attivo, lettura
+   del fascicolo e pause. Registrare anche i casi di abbandono.
 2. Ottenere un nuovo checkpoint Linux `full` sul commit candidato, con gli
    otto scenari e le prove visuali previste in `docs/testing.md`. Le run
    storiche CP-01 e CP-02 conservano valore soltanto per i rispettivi commit.

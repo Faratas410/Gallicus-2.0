@@ -12,7 +12,7 @@ const LEVEL3_RUN_SCHEMA_VERSION: int = 2
 const LEVEL3_FORBIDDEN_RUN_KEYS: Dictionary = {"xp": true, "level": true, "upgrade_tokens": true, "upgrade_costs": true, "difficulty_tier": true}
 
 func has_run_save() -> bool:
-	return FileAccess.file_exists(RUN_PATH) or FileAccess.file_exists(RUN_BAK_PATH)
+	return FileAccess.file_exists(RUN_PATH) or FileAccess.file_exists(RUN_BAK_PATH) or FileAccess.file_exists(RUN_BAK2_PATH)
 
 
 func save_run(state: RunState, run_payload: Dictionary = {}, scars_detail: Array[Dictionary] = [], run_state_schema_version: int = 1) -> bool:
@@ -115,29 +115,33 @@ func save_run_payload(payload: Dictionary) -> bool:
 		"saved_at_unix": int(Time.get_unix_time_from_system()),
 		"payload": payload,
 	}
-	var json_text: String = JSON.stringify(wrapped_payload)
-	var file: FileAccess = FileAccess.open(RUN_TMP_PATH, FileAccess.WRITE)
+	return write_with_backups(RUN_PATH, JSON.stringify(wrapped_payload))
+
+# Only rotate when replacing an existing primary. Rebuilding a missing primary
+# must never consume the backup we just read, even if the final rename fails.
+static func write_with_backups(path: String, text: String) -> bool:
+	var tmp := path + ".tmp"
+	var file := FileAccess.open(tmp, FileAccess.WRITE)
 	if file == null:
 		return false
-	file.store_string(json_text)
+	var written := file.store_string(text)
+	file.flush()
+	var complete := written and file.get_error() == OK and file.get_length() == text.to_utf8_buffer().size()
 	file.close()
-	var tmp_abs: String = ProjectSettings.globalize_path(RUN_TMP_PATH)
-	var run_abs: String = ProjectSettings.globalize_path(RUN_PATH)
-	var bak_abs: String = ProjectSettings.globalize_path(RUN_BAK_PATH)
-	var bak2_abs: String = ProjectSettings.globalize_path(RUN_BAK2_PATH)
-	if FileAccess.file_exists(RUN_BAK2_PATH):
-		DirAccess.remove_absolute(bak2_abs)
-	if FileAccess.file_exists(RUN_BAK_PATH):
-		DirAccess.rename_absolute(bak_abs, bak2_abs)
-	var can_replace: bool = true
-	if FileAccess.file_exists(RUN_PATH):
-		var move_err: Error = DirAccess.rename_absolute(run_abs, bak_abs)
-		if move_err != OK:
-			can_replace = false
-	if not can_replace:
+	if not complete:
 		return false
-	var replace_err: Error = DirAccess.rename_absolute(tmp_abs, run_abs)
-	return replace_err == OK
+	var primary := ProjectSettings.globalize_path(path)
+	var backup := primary + ".bak"
+	var older := primary + ".bak2"
+	if FileAccess.file_exists(primary):
+		if FileAccess.file_exists(backup):
+			if FileAccess.file_exists(older) and DirAccess.remove_absolute(older) != OK:
+				return false
+			if DirAccess.rename_absolute(backup, older) != OK:
+				return false
+		if DirAccess.rename_absolute(primary, backup) != OK:
+			return false
+	return DirAccess.rename_absolute(ProjectSettings.globalize_path(tmp), primary) == OK
 
 func load_run_payload() -> Dictionary:
 	var result: Dictionary = load_run_payload_result()
@@ -146,30 +150,29 @@ func load_run_payload() -> Dictionary:
 	return (result.get("payload", {}) as Dictionary).duplicate(true)
 
 
-func load_run_payload_result() -> Dictionary:
-	var primary_exists: bool = FileAccess.file_exists(RUN_PATH)
-	var backup_exists: bool = FileAccess.file_exists(RUN_BAK_PATH)
-	if not primary_exists and not backup_exists:
-		return _load_result(false, {}, "none", "missing_run_save")
-
-	var primary_result: Dictionary = _load_run_from_path_result(RUN_PATH) if primary_exists else _load_result(false, {}, "primary", "missing_run_save")
-	if bool(primary_result.get("ok", false)):
-		return _load_result(true, primary_result.get("payload", {}) as Dictionary, "primary", "")
-
-	var backup_result: Dictionary = _load_run_from_path_result(RUN_BAK_PATH) if backup_exists else _load_result(false, {}, "backup", "missing_backup_save")
-	if bool(backup_result.get("ok", false)):
-		if primary_exists:
-			_quarantine_path(RUN_PATH, str(primary_result.get("reason", "corrupt_run_save")))
-		var recovered_payload: Dictionary = (backup_result.get("payload", {}) as Dictionary).duplicate(true)
-		if not save_run_payload(recovered_payload):
-			return _load_result(false, {}, "backup", "backup_recovery_write_failed")
-		return _load_result(true, recovered_payload, "backup", "recovered_from_backup")
-
-	var final_reason: String = str(primary_result.get("reason", "corrupt_run_save"))
-	if final_reason == "missing_run_save":
-		final_reason = str(backup_result.get("reason", "corrupt_run_save"))
-	quarantine_run_set(final_reason)
-	return _load_result(false, {}, "none", final_reason)
+func load_run_payload_result(validate: Callable = Callable()) -> Dictionary:
+	var reason := "missing_run_save"
+	for path: String in [RUN_PATH, RUN_BAK_PATH, RUN_BAK2_PATH]:
+		if not FileAccess.file_exists(path):
+			continue
+		var candidate := _load_run_from_path_result(path)
+		if candidate.ok and validate.is_valid():
+			var validation: Dictionary = validate.call(candidate.payload)
+			if not validation.ok:
+				candidate = _load_result(false, {}, path, validation.reason)
+		if not candidate.ok:
+			if reason == "missing_run_save":
+				reason = candidate.reason
+			if _quarantine_path(path, candidate.reason).is_empty():
+				return _load_result(false, {}, "none", "backup_recovery_write_failed")
+			continue
+		if path == RUN_PATH:
+			return _load_result(true, candidate.payload, "primary", "")
+		var source := "backup" if path == RUN_BAK_PATH else "backup2"
+		if not save_run_payload(candidate.payload):
+			return _load_result(false, {}, source, "backup_recovery_write_failed")
+		return _load_result(true, candidate.payload, source, "recovered_from_backup")
+	return _load_result(false, {}, "none", reason)
 
 func clear_run() -> void:
 	var tmp_abs: String = ProjectSettings.globalize_path(RUN_TMP_PATH)

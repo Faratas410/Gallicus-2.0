@@ -18,6 +18,11 @@ func _run() -> void:
 	var legacy := RunState.new()
 	legacy.from_dict({"active_msec": -40})
 	check(legacy.active_msec == 0, "legacy or negative playtime accepted")
+	for fps: int in [30, 60, 120, 144, 240]:
+		var clock := RunState.new()
+		for frame in range(fps * 60):
+			clock.count_active_time(1.0 / fps)
+		check(absi(clock.active_msec - 60000) <= 1, "frame rounding drift at %d FPS" % fps)
 	var scene: Node = load("res://scenes/Main.tscn").instantiate()
 	root.add_child(scene)
 	current_scene = scene
@@ -49,7 +54,7 @@ func _run() -> void:
 	check(lines.size() == 2, "the log did not append one line per percorso")
 	var entry: Variant = JSON.parse_string(lines[0])
 	check(entry is Dictionary and int(entry.active_seconds) == 125 and int(entry.era) == 2 and str(entry.reason) == "CASH_OUT", "the log line lost its measures")
-	for key: String in ["ended_unix", "silence", "arenas", "scenes", "bando", "denari", "earned", "lost"]:
+	for key: String in ["ended_unix", "silence", "arenas", "scenes", "bando", "denari", "earned", "lost", "active_msec", "cleared", "bando_quota", "glory", "ledger_closed"]:
 		check(entry is Dictionary and entry.has(key), "the log line lacks " + key)
 	# A percorso closed by a Silence belongs to the Era it was played in.
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))

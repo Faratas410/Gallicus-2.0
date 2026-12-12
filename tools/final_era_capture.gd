@@ -34,6 +34,9 @@ func _shoot(tag: String) -> void:
 	TranslationServer.set_locale("it")
 
 func _run() -> void:
+	for argument in OS.get_cmdline_user_args():
+		if argument.begins_with("--capture-dir="):
+			output = argument.trim_prefix("--capture-dir=")
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(output))
 	var save := root.get_node("SaveManager")
 	save.commit_registry_evolution(0.0, 3, {"era_runs": 1, "signature": {"scar_tolerance": 0.5}})
@@ -53,6 +56,7 @@ func _run() -> void:
 	await _shoot("ledger_debt")
 	save.set_ledger_denari(30)
 	save.resolve_final_ledger("vessa")
+	save.set_gesta_best(123, 7)
 	await _shoot("final_copy")
 	root.content_scale_size = Vector2i(1280, 720)
 	root.size = Vector2i(1280, 720)

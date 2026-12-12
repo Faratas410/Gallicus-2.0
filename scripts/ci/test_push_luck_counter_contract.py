@@ -95,7 +95,7 @@ def main() -> int:
     for token in [
         "Posta = Gloria accumulata dai sigilli che reggono",
         "Incassa converte la Posta in Gloria",
-        "Raddoppia lascia la Posta in gioco",
+        "Rilancia lascia la Posta in gioco",
     ]:
         if token not in mechanics:
             return fail(f"MECHANICS_UNIFIED.md missing PYL counter mechanics token: {token}")

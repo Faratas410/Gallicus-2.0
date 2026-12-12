@@ -18,6 +18,8 @@ const ArenaCharacters = preload("res://scripts/content/arena_characters.gd")
 const FinalEra = preload("res://scripts/content/final_era.gd")
 const UIFactoryScript = preload("res://scripts/ui/ui_factory.gd")
 const Kit = preload("res://scripts/ui/manifesto_kit.gd")
+const CreditsPaper = preload("res://scripts/ui/banco_paper.gd")
+const CreditsInk = preload("res://scripts/ui/registry_handwriting.gd")
 const Palette = preload("res://scripts/ui/manifesto_palette.gd")
 const LanguagesScript = preload("res://assets/i18n/languages.gd")
 const ARENA_THRESHOLD_STYLE_CROSSED: StyleBox = preload("res://assets/ui/official/objects/arena_threshold/sb_arena_threshold_crossed.tres")
@@ -1185,6 +1187,26 @@ func _play_sfx(cue: StringName) -> void:
 		return
 	sfx_bus.call("play_cue", cue)
 
+func _style_credits_sheet() -> void:
+	var surface := credits_panel.get_node("UtilitySurface") as Panel
+	surface.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+	if not surface.has_node("CreditsPaper"):
+		var paper := CreditsPaper.new()
+		paper.name = "CreditsPaper"
+		surface.add_child(paper)
+		paper.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var column := credits_panel.get_node("CreditsCenter/CreditsVBox")
+	var heading := column.get_node("CreditsTitlePanel/CreditsTitle") as Label
+	var body := column.get_node("CreditsBodyPanel/CreditsBody") as Label
+	Kit.apply_body(body)
+	for label: Label in [heading, body]:
+		label.add_theme_font_override("font", CreditsInk.FONT)
+		label.add_theme_font_size_override("font_size", 32 if label == heading else 19)
+		label.add_theme_color_override("font_color", CreditsInk.INK)
+		label.add_theme_color_override("font_shadow_color", Color.TRANSPARENT)
+		label.add_theme_constant_override("outline_size", 0)
+	Kit.apply_primary_button(credits_back_button)
+
 func _apply_manifesto_skin() -> void:
 	# Atto a stampa, packages 5-6: menu, utilities, settings, credits, Archive.
 	# The arena threshold keeps its object skin; only native commands migrate.
@@ -1196,7 +1218,7 @@ func _apply_manifesto_skin() -> void:
 		menu_action.custom_minimum_size = Vector2(190, 50)
 	for button: Button in [achievements_button, settings_button, credits_button, back_button, credits_back_button, reset_campaign_button, settings_back_button]:
 		Kit.apply_secondary_button(button)
-	for panel_path: String in ["AchievementsPanel/UtilitySurface", "CreditsPanel/UtilitySurface", "SettingsPanel/UtilitySurface"]:
+	for panel_path: String in ["AchievementsPanel/UtilitySurface", "SettingsPanel/UtilitySurface"]:
 		Kit.apply_panel(get_node(panel_path) as Control, &"ink")
 	for title_path: String in [
 		"AchievementsPanel/AchievementsCenter/AchievementsVBox/AchievementsTitlePanel/AchievementsTitle",
@@ -1206,7 +1228,7 @@ func _apply_manifesto_skin() -> void:
 		var title := get_node(title_path) as Label
 		(title.get_parent() as Control).add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 		Kit.apply_title(title)
-	Kit.apply_body(get_node("CreditsPanel/CreditsCenter/CreditsVBox/CreditsBodyPanel/CreditsBody") as Label)
+	_style_credits_sheet()
 	Kit.apply_muted(get_node("AchievementsPanel/AchievementsCenter/AchievementsVBox/ArchivioDisclaimerPanel/ArchivioDisclaimer") as Label)
 	Kit.apply_muted(continue_hint_label)
 	for label: Label in [brightness_label, language_label, volume_label, music_volume_label, sfx_volume_label, resolution_label]:

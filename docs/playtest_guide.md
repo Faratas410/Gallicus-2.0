@@ -1,5 +1,24 @@
 # Gallicus Playtest Guide
 
+## Prove isolate su Windows · 12 dicembre 2026
+
+Aprire `PLAYTEST_GALLICUS.cmd` in un checkout importato con Godot 4.7.2
+e Python 3. Scegliere 1–3 per le tre prove brevi e 4–6 per le campagne.
+Ogni numero riutilizza la stessa cartella in `artifacts/playtest/`.
+Usare un numero nuovo per una prima partita. Non avviare due copie sullo
+stesso numero. La chiusura del gioco aggiorna `sessioni.txt` e, dopo almeno
+un percorso concluso, `tempi.txt`. Annotare in `osservazioni.md` il commit,
+le modifiche locali e i minuti di lettura del fascicolo separati dalle pause.
+
+Prima del clic chiedere quanta Gloria e quanti Denari verranno registrati,
+se il bando sarà chiuso e cosa accadrà alla posta col rilancio. Alla
+ripresa chiedere quale scelta è stata ricordata. Confrontare il primo
+momento di stanchezza con il tratto più lungo di solo rito e il tempo
+successivo al congedo. Alternare mouse, tastiera e Movimento ridotto.
+Registrare il contributo di musica e segnali con casse e cuffie. Riferire
+separatamente durata attiva, lettura e tempo totale. Non suggerire ai
+partecipanti la durata attesa.
+
 ## Tipi di sessione
 
 ### Run usability

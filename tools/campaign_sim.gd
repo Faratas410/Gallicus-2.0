@@ -366,7 +366,8 @@ func _push_or_cash(run: RunState) -> bool:
 			return false
 		_:
 			if _bando_live(run):
-				if stake >= run.bando_quota:
+				# Decide from the same net receipt the player sees, including bonuses.
+				if manager.call("_bando_gap", run.glory + manager.call("_compute_cashout_glory")) == 0:
 					return false
 				if run.arena_index < run.bando_deadline:
 					return _press("Btn_PUSH_YOUR_LUCK_DOUBLE")

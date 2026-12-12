@@ -53,6 +53,18 @@ func _run_contract() -> void:
 	var saved_profile: Dictionary = _read_json_dictionary("user://profile.save")
 	_expect(int(saved_profile.get("version", 0)) == SaveManagerScript.PROFILE_VERSION, "migrated profile was not persisted at current version")
 
+	_clear_profile_files()
+	v3_profile.meta.registry_era = 4
+	_write_text("user://profile.save.bak2", JSON.stringify(v3_profile))
+	_write_text("user://profile.save.bak", "{")
+	_write_text("user://profile.save", "{")
+	for restart in range(2):
+		var recovered := SaveManagerScript.new()
+		recovered.load_profile()
+		_expect(recovered.get_registry_era() == 4 and recovered.has_unlocked(&"CONDANNA_TEST"), "terminal profile lost on restart %d" % restart)
+		_expect(int(_read_json_dictionary("user://profile.save.bak2").get("version", 0)) == 3, "second backup overwritten during recovery")
+		recovered.free()
+
 	var save_system: SaveSystem = SaveSystemScript.new()
 	save_system.clear_run()
 	var backup_payload: Dictionary = {"contract_id": "backup", "value": 1}
@@ -67,6 +79,26 @@ func _run_contract() -> void:
 	var regenerated: Dictionary = {}
 	_expect(save_system._load_run_from_path(SaveSystem.RUN_PATH, regenerated), "primary was not regenerated after recovery")
 
+	save_system.clear_run()
+	_write_text(SaveSystem.RUN_BAK2_PATH, JSON.stringify({"schema_version": 1, "payload": backup_payload}))
+	_expect(save_system.has_run_save() and profile.call("has_run_save"), "second backup invisible to Continue")
+	_write_text(SaveSystem.RUN_PATH, "{")
+	_write_text(SaveSystem.RUN_BAK_PATH, "{")
+	var second := save_system.load_run_payload_result()
+	_expect(second.ok and second.source == "backup2" and second.payload.contract_id == "backup", "second backup recovery failed")
+	_expect(save_system._load_run_from_path(SaveSystem.RUN_BAK2_PATH, regenerated), "recovery destroyed valid backup")
+	_expect(save_system.load_run_payload_result().source == "primary", "recovered primary missing")
+	save_system.clear_run()
+	_expect(not save_system.has_run_save(), "obsolete checkpoint survived clear")
+	# A directory in place of the temporary file forces a write failure
+	# without changing permissions or touching any real profile.
+	_write_text(SaveSystem.RUN_BAK2_PATH, JSON.stringify({"schema_version": 1, "payload": backup_payload}))
+	var blocked := ProjectSettings.globalize_path(SaveSystem.RUN_TMP_PATH)
+	_expect(DirAccess.make_dir_absolute(blocked) == OK, "could not block temporary file")
+	var failed := save_system.load_run_payload_result()
+	_expect(not failed.ok and failed.reason == "backup_recovery_write_failed", "write failure reported success")
+	_expect(DirAccess.remove_absolute(blocked) == OK, "could not release temporary file")
+	_expect(save_system.load_run_payload_result().ok, "write failure consumed only backup")
 	save_system.clear_run()
 	var incompatible_wrapper: Dictionary = {"schema_version": 99, "payload": {"contract_id": "incompatible"}}
 	_write_text(SaveSystem.RUN_PATH, JSON.stringify(incompatible_wrapper))

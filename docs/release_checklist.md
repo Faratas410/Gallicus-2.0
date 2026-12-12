@@ -16,7 +16,7 @@ seguenti tracciano separatamente la distribuzione secondo
 ## Prodotto
 
 - [ ] Campagna canonica completa da Era 0 ad Assenza.
-- [ ] Prima campagna mediana tra 2 e 4 ore.
+- [ ] Prima campagna di circa 10 ore di gioco significativo verificata con persone, indicando durata mediana, tempo attivo e lettura del fascicolo.
 - [ ] Nessun action combat o sistema estraneo introdotto.
 - [ ] Nessun postgame riattiva il Registro.
 - [ ] Obiettivo e conseguenze comprensibili senza guida live.

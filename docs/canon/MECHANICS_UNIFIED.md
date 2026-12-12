@@ -681,7 +681,7 @@ Regole canoniche L3 nel segmento PUSH_YOUR_LUCK:
 - Push Your Luck preview: il rischio mostrato per il prossimo rilancio deve usare lo stesso delta del runtime (`+1`, oppure `+1` piu echo da `provoca` se presente), non una stima pessimistica separata.
 - Posta = Gloria accumulata dai sigilli che reggono nel percorso corrente (`RunState.stake_glory`, salvata con la run). Non e' una nuova economia: e' la Gloria non ancora incassata. Regole in "Loop rivisto (ottobre 2026)".
 - Incassa converte la Posta in Gloria, applica eventuale riduzione di Corruzione derivata dalle regole runtime esistenti, e chiude il Registro. La quietanza e' aperta dopo ogni responso, salvo blocco della folla o di un patto.
-- Raddoppia lascia la Posta in gioco, porta all'arena successiva e incrementa la Pressione secondo il delta runtime esposto nel payload. All'ultima arena del percorso il raddoppio e' chiuso.
+- Rilancia lascia la Posta in gioco, porta all'arena successiva e incrementa la Pressione secondo il delta runtime esposto nel payload. All'ultima arena del percorso il rilancio è chiuso.
 - Il marchio chiude il percorso perdendo la Posta; la UI lo propone solo quando la quietanza e' bloccata.
 
 Checkpoint:

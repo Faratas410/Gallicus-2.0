@@ -1,6 +1,6 @@
 keys,es
 Prendi la quietanza,Toma el recibo
-Raddoppia,Dobla
+Rilancia,Arriesga
 Ricevi il marchio,Recibe la marca
 Gloria in posta,Gloria en juego
 Quanto vale fermarsi?,¿Cuánto vale detenerse?
@@ -112,7 +112,7 @@ PRENDI LA QUIETANZA,TOMA EL RECIBO
 RICEVI IL MARCHIO,RECIBE EL ESTIGMA
 CONDANNA,SENTENCIA
 NESSUN REWARD,SIN RECOMPENSA
-RADDOPPIA,DOBLA
+RILANCIA,ARRIESGA
 DETTAGLIO CICATRICI,DETALLE DE CICATRICES
 CHIUDI,CERRAR
 VERDETTO,VEREDICTO
@@ -200,7 +200,7 @@ CONDIZIONE: %s,CONDICIÓN: %s
 PATTO: %s,PACTO: %s
 NOTA: %s,NOTA: %s
 INCASSO BLOCCATO: %s,COBRO BLOQUEADO: %s
-RADDOPPIO BLOCCATO: %s,DOBLAR BLOQUEADO: %s
+RILANCIO BLOCCATO: %s,RIESGO BLOQUEADO: %s
 CONTESTO: %s,CONTEXTO: %s
 MODIFICA INCASSO: %s,MODIFICADOR DE COBRO: %s
 Stato: in attesa di scelta.,Estado: esperando elección.
@@ -636,7 +636,11 @@ CREDITS_BODY,"GALLICUS
 
 Un juego sobre el riesgo y las huellas que deja.
 
-Gracias a quienes participan en las pruebas."
+Gracias a quienes participan en las pruebas.
+
+Audio adaptado · CC BY 3.0 · freesound.org
+Benboncan, Dynamicell, Erdie
+CC0 · Versilian, Sonic Pi, Minetest Game"
 PATTI DISPONIBILI,PACTOS DISPONIBLES
 Ogni rischio accettato lascia un segno.,Cada riesgo aceptado deja una marca.
 Il Registro conserva le tue scelte.,El Registro conserva tus decisiones.
@@ -833,7 +837,7 @@ Gloria %d,Gloria %d
 Arena %d,Arena %d
 La quietanza si apre dall'arena %d.,El recibo se abre desde la arena %d.
 Decima di Sangue: quietanza bloccata ancora per %d arena.,Diezmo de Sangre: el recibo sigue bloqueado %d arena más.
-Hai placato la folla: raddoppio bloccato.,Calmaste a la grada: doblar está bloqueado.
+Hai placato la folla: rilancio bloccato.,Calmaste a la grada: no puedes arriesgar más.
 Ultima arena: prendi la quietanza.,Última arena: toma el recibo.
 Arena del Disprezzo: quietanza vietata.,Arena del Desprecio: el recibo está prohibido.
 SE IL PATTO REGGE,SI EL PACTO RESISTE
@@ -1365,3 +1369,48 @@ Ultimo bando mancato: Lauro lo canta lo stesso.,Último bando fallido: Lauro lo 
 Bando chiuso. Conto chiuso.,Bando cerrado. Cuenta cerrada.
 Ultimo bando: chiuso.,Último bando: cerrado.
 Ultimo bando: mancato.,Último bando: fallido.
+Conto +%d Denari,Cuenta +%d denarios
+Una sola arena non fa prova.,Una arena no basta como prueba.
+Incassa ora e il bando è tuo.,Cobra ahora y cumples la cuota.
+Orvo legge la quietanza. Gloria mancante: %d.,Orvo lee el recibo. Gloria que falta: %d.
+Il conto è chiuso. Resta la Gloria.,La cuenta se cerró. Queda la Gloria.
+"LA GESTA PIÙ ALTA
+Gloria %d · Arene %d","LA GESTA MÁS ALTA
+Gloria %d · Arenas %d"
+"IL POSTO
+Hai pagato la copia di Nerio.","EL ASIENTO
+Pagaste la copia de Nerio."
+"IL POSTO
+Hai affidato il foglio a Dima.","EL ASIENTO
+Confiaste la hoja a Dima."
+"IL POSTO
+Hai dato la tua parola a Dima.","EL ASIENTO
+Le diste tu palabra a Dima."
+"IL POSTO
+Hai pagato per tenerlo libero.","EL ASIENTO
+Pagaste para dejarlo libre."
+Folla −%d,Grada −%d
+Bonus +%d,Bono +%d
+Quietanza %d/%d Gloria · Entro arena %d,Recibo %d/%d Gloria · Hasta arena %d
+ULTIMO BANDO,ÚLTIMO PREGÓN
+Lauro ne farà l'ultima strofa.,Lauro cantará la última estrofa.
+Rugo: Ancora quella piega?,Rugo: ¿Otra vez ese doblez?
+Dima: Sul foro. Guarda.,Dima: Sobre el agujero. Mira.
+Nerio: Copio la piega?,Nerio: ¿Copio el doblez?
+Dima: Lasciami il margine.,Dima: Déjame el margen.
+Rugo: Hai risentito la voce?,Rugo: ¿Volviste a oír la voz?
+Dima: Solo il legno della fila.,Dima: Solo crujió el banco.
+Nerio: Lascio una riga?,Nerio: ¿Dejo una línea?
+Dima: Lo spazio di un nome.,Dima: Espacio para un nombre.
+Lauro: Mi manca una rima.,Lauro: Me falta una rima.
+Rugo: Ti presto un passo.,Rugo: Te presto un paso.
+Rugo: Hai trovato la rima?,Rugo: ¿Tienes la rima?
+Lauro: Sì. Mi manca il fiato.,Lauro: Sí. Me falta el aire.
+Vessa: Sei Denari. Ricordi?,Vessa: Seis denarios. ¿Recuerdas?
+Dima: Li ho contati anch’io.,Dima: También los conté.
+Rugo: Custodisci la ricevuta?,Rugo: ¿Guardas el recibo?
+Dima: Tengo fermo il foglio.,Dima: Sujeto la hoja.
+Dima: Ho parlato davanti a tutti.,Dima: Hablé ante todos.
+Rugo: E la fila ha taciuto.,Rugo: Y la fila calló.
+Nerio: Il foglio finisce qui.,Nerio: La hoja acaba aquí.
+Dima: La voce andava oltre.,Dima: La voz iba más allá.

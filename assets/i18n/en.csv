@@ -1,6 +1,6 @@
 keys,en
 Prendi la quietanza,Take the receipt
-Raddoppia,Double
+Rilancia,Push on
 Ricevi il marchio,Receive the mark
 Gloria in posta,Glory at stake
 Quanto vale fermarsi?,What is stopping worth?
@@ -112,7 +112,7 @@ PRENDI LA QUIETANZA,TAKE THE RECEIPT
 RICEVI IL MARCHIO,RECEIVE THE BRAND
 CONDANNA,SENTENCE
 NESSUN REWARD,NO REWARD
-RADDOPPIA,DOUBLE
+RILANCIA,PUSH ON
 DETTAGLIO CICATRICI,SCAR DETAILS
 CHIUDI,CLOSE
 VERDETTO,VERDICT
@@ -200,7 +200,7 @@ CONDIZIONE: %s,CONDITION: %s
 PATTO: %s,PACT: %s
 NOTA: %s,NOTE: %s
 INCASSO BLOCCATO: %s,CASHOUT LOCKED: %s
-RADDOPPIO BLOCCATO: %s,DOUBLE LOCKED: %s
+RILANCIO BLOCCATO: %s,PUSH LOCKED: %s
 CONTESTO: %s,CONTEXT: %s
 MODIFICA INCASSO: %s,CASHOUT MODIFIER: %s
 Stato: in attesa di scelta.,Status: awaiting choice.
@@ -636,7 +636,11 @@ CREDITS_BODY,"GALLICUS
 
 A game about risk and the traces it leaves.
 
-Thank you to everyone taking part in the playtest."
+Thank you to everyone taking part in the playtest.
+
+Adapted audio · CC BY 3.0 · freesound.org
+Benboncan, Dynamicell, Erdie
+CC0 · Versilian, Sonic Pi, Minetest Game"
 PATTI DISPONIBILI,AVAILABLE PACTS
 Ogni rischio accettato lascia un segno.,Every accepted risk leaves a mark.
 Il Registro conserva le tue scelte.,The Registry preserves your choices.
@@ -833,7 +837,7 @@ Gloria %d,Glory %d
 Arena %d,Arena %d
 La quietanza si apre dall'arena %d.,The receipt opens from arena %d.
 Decima di Sangue: quietanza bloccata ancora per %d arena.,Blood Tithe: the receipt stays locked for %d more arena.
-Hai placato la folla: raddoppio bloccato.,You calmed the crowd: doubling is locked.
+Hai placato la folla: rilancio bloccato.,You calmed the crowd: you cannot push on.
 Ultima arena: prendi la quietanza.,Final arena: take the receipt.
 Arena del Disprezzo: quietanza vietata.,Arena of Contempt: the receipt is forbidden.
 SE IL PATTO REGGE,IF THE PACT HOLDS
@@ -1365,3 +1369,48 @@ Ultimo bando mancato: Lauro lo canta lo stesso.,Last bando missed: Lauro sings i
 Bando chiuso. Conto chiuso.,Bando closed. Account closed.
 Ultimo bando: chiuso.,Last bando: closed.
 Ultimo bando: mancato.,Last bando: missed.
+Conto +%d Denari,Account +%d Denarii
+Una sola arena non fa prova.,One arena is not evidence.
+Incassa ora e il bando è tuo.,Cash out now to meet the quota.
+Orvo legge la quietanza. Gloria mancante: %d.,Orvo reads the receipt. Glory still needed: %d.
+Il conto è chiuso. Resta la Gloria.,The account is closed. Glory remains.
+"LA GESTA PIÙ ALTA
+Gloria %d · Arene %d","THE GREATEST DEED
+Glory %d · Arenas %d"
+"IL POSTO
+Hai pagato la copia di Nerio.","THE SEAT
+You paid for Nerio’s copy."
+"IL POSTO
+Hai affidato il foglio a Dima.","THE SEAT
+You entrusted the sheet to Dima."
+"IL POSTO
+Hai dato la tua parola a Dima.","THE SEAT
+You gave Dima your word."
+"IL POSTO
+Hai pagato per tenerlo libero.","THE SEAT
+You paid to keep it empty."
+Folla −%d,Crowd −%d
+Bonus +%d,Bonus +%d
+Quietanza %d/%d Gloria · Entro arena %d,Receipt %d/%d Glory · By arena %d
+ULTIMO BANDO,LAST CALL
+Lauro ne farà l'ultima strofa.,Lauro will sing one last verse.
+Rugo: Ancora quella piega?,Rugo: That fold again?
+Dima: Sul foro. Guarda.,Dima: Over the hole. Look.
+Nerio: Copio la piega?,Nerio: Copy the fold too?
+Dima: Lasciami il margine.,Dima: Leave me the margin.
+Rugo: Hai risentito la voce?,Rugo: Heard that voice again?
+Dima: Solo il legno della fila.,Dima: Just the bench creaking.
+Nerio: Lascio una riga?,Nerio: Leave a line blank?
+Dima: Lo spazio di un nome.,Dima: Room for a name.
+Lauro: Mi manca una rima.,Lauro: I need a rhyme.
+Rugo: Ti presto un passo.,Rugo: Borrow a step.
+Rugo: Hai trovato la rima?,Rugo: Found your rhyme?
+Lauro: Sì. Mi manca il fiato.,Lauro: Yes. Now I need air.
+Vessa: Sei Denari. Ricordi?,Vessa: Six Denarii. Remember?
+Dima: Li ho contati anch’io.,Dima: I counted them too.
+Rugo: Custodisci la ricevuta?,Rugo: Keeping the receipt?
+Dima: Tengo fermo il foglio.,Dima: I hold the sheet still.
+Dima: Ho parlato davanti a tutti.,Dima: I spoke before them all.
+Rugo: E la fila ha taciuto.,Rugo: The row fell silent.
+Nerio: Il foglio finisce qui.,Nerio: The sheet ends here.
+Dima: La voce andava oltre.,Dima: The voice went further.

@@ -1,5 +1,16 @@
 # UI Boundary Model — Level 3
 
+## Quietanza e rilancio · 12 dicembre 2026
+
+La posta mostra la trattenuta della folla e il bonus quando presenti.
+Durante la scelta la fascia confronta la quietanza netta con la quota di
+Orvo e conserva la scadenza. La ricevuta indica anche i Denari complessivi
+incluso l'eventuale premio, salvo conto già chiuso. Prima di due arene
+superate avverte che una sola arena non fa prova. Vessa distingue blocco,
+quota raggiunta, scarto e conto chiuso. RILANCIA conserva la posta.
+Le stesse azioni e gli stessi blocchi restano accessibili dalla tastiera.
+L'ultimo bando annuncia la strofa. Dopo la sua uscita la fascia tace.
+
 ## Apertura autorevole del Registro del 3 novembre 2026
 
 `bet_ui_opened` contiene l'offerta completa del manager e apre il Registro
@@ -381,12 +392,12 @@ Rules:
 - Pressure HUD placement is the bottom `HUD/PressureRail`, not the top-left stat stack; the meter should read as ritual risk feedback, not debug telemetry.
 - Balance row (October 2026): `HUD/PressureRail` opens with `BalanceRow`, built in `ui_root.gd`, six cells in a fixed order shown in every run phase, betting and banco included: `In posta N Gloria`, `Pressione X/10`, `Favore +N`, `Segni N`, `Conto N Denari`, `Arena N di M`. Each cell carries a tooltip saying what the value does; Pressione 6+, negative Favore and debt take the lightened wax. The old `PRESSIONE X/10` caption line stays in the scene but hidden; `PressureStateLabel` below the bar keeps the crowd mood and the chain. The Push Your Luck corner label stays empty, since the row already carries its numbers. The right column (Bando, Gradinata, Segni) stays visible while choosing the pact.
 - `RunState.audience_pressure` remains runtime-internal push-your-luck policy state. It must not be presented as numeric `Pressione` in HUD, Push Your Luck, or END_RUN surfaces.
-- Player-facing text follows `docs/canon/GLOSSARY_ENTITIES.md`: `run`, `escalation`, `cashout`, and `double` remain technical terms; visible UI copy should use `percorso`, `pressione`, `incassa/incasso`, and `rilancia`/button `RADDOPPIA`.
+- Player-facing text follows `docs/canon/GLOSSARY_ENTITIES.md`: `run`, `escalation`, `cashout`, and `double` remain technical terms; visible UI copy should use `percorso`, `pressione`, `incassa/incasso`, and `rilancia`/button `RILANCIA`.
 - Pressure presentation thresholds are UI-only labels: `0-2` under control, `3-5` warming crowd, `6-8` high risk, `9-10` out of control. These labels do not define gameplay rules.
-- Push Your Luck must show current `PRESSIONE X/10` plus the threshold label and must describe `RADDOPPIA` as `Pressione +1`; `INCASSA` must state that it closes/records the result.
+- Push Your Luck must show current `PRESSIONE X/10` plus the threshold label and must describe `RILANCIA` as `Pressione +1`; `INCASSA` must state that it closes/records the result.
 - Push Your Luck must expose a compact receipt for `Posta` and `Gloria`. `Posta` is player-facing calculated value, not persisted state; it represents the Glory currently collectable from the active wager. `Corruzione` stays hidden (decided October 2026): it still moves under the hood and shapes the Registry's closing, but no Push Your Luck line, cashout note, or tooltip shows its number or its relief.
 - UI resta reattiva per la ricevuta Push Your Luck: `res://scripts/ui/ui_root.gd` consumes RunManager payload fields such as `stake_glory`, `cashout_glory_delta`, and `double_next_stake_glory`; it must not recompute reward tiers, cashout modifiers, or corruption relief.
-- Push Your Luck maps its three existing intents to object-first surfaces: cashout uses the quietanza, condanna uses the condemnation mark, and double uses the second-incision wax tablet. The double CTA remains `RADDOPPIA`; activation seals the presentational second-incision state synchronously before emitting the unchanged `request_pyl_double` intent and never delays the intent for motion.
+- Push Your Luck maps its three existing intents to object-first surfaces: cashout uses the quietanza, condanna uses the condemnation mark, and double uses the second-incision wax tablet. The double CTA remains `RILANCIA`; activation seals the presentational second-incision state synchronously before emitting the unchanged `request_pyl_double` intent and never delays the intent for motion.
 - END_RUN must show peak pressure as `Pressione massima: X/10`, derived from run stats `max_escalation` when available.
 - Motion Contract:
   - UI motion is presentational-only; it must not emit `GameEvents`, mutate run state, or create phase authority.

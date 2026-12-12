@@ -225,6 +225,32 @@ const SEAT_COPY_EXCHANGES: Dictionary = {
   "keep": ["Nerio: La mia copia non ha la nota.", "Dima: La tengo qui."]
 }
 
+const EARLY_ECHOES: Dictionary = {
+  "strophe": {
+    4: ["Lauro: Mi manca una rima.", "Rugo: Ti presto un passo."],
+    8: ["Rugo: Hai trovato la rima?", "Lauro: Sì. Mi manca il fiato."]
+  },
+  "reserve": {
+    4: ["Vessa: Sei Denari. Ricordi?", "Dima: Li ho contati anch’io."],
+    8: ["Rugo: Custodisci la ricevuta?", "Dima: Tengo fermo il foglio."]
+  },
+  "witness": {
+    4: ["Dima: Ho parlato davanti a tutti.", "Rugo: E la fila ha taciuto."],
+    8: ["Nerio: Il foglio finisce qui.", "Dima: La voce andava oltre."]
+  }
+}
+
+const INQUIRY_ECHOES: Dictionary = {
+  "reserve": {
+    4: ["Rugo: Ancora quella piega?", "Dima: Sul foro. Guarda."],
+    8: ["Nerio: Copio la piega?", "Dima: Lasciami il margine."]
+  },
+  "witness": {
+    4: ["Rugo: Hai risentito la voce?", "Dima: Solo il legno della fila."],
+    8: ["Nerio: Lascio una riga?", "Dima: Lo spazio di un nome."]
+  }
+}
+
 static func variant_count(context: String) -> int:
 	return DIALOGUES.get(context, []).size()
 

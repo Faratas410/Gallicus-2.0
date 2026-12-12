@@ -302,6 +302,17 @@ func _render_final_copy(view: Dictionary) -> void:
 	reserve.text = tr("IL POSTO\nNerio lo copia nell'ultimo foglio.")
 	witness.text = tr("LA GESTA PIÙ ALTA\nNerio la copia nell'ultimo foglio.")
 	defer_button.text = tr("I SEGNI\nNerio li copia nell'ultimo foglio.")
+	var best: Dictionary = view.get("best", {})
+	if int(best.get("glory", 0)) > 0:
+		witness.text = tr("LA GESTA PIÙ ALTA\nGloria %d · Arene %d") % [int(best.glory), int(best.arenas)]
+	match str(view.get("seat_copy", "")):
+		"copy": reserve.text = tr("IL POSTO\nHai pagato la copia di Nerio.")
+		"keep": reserve.text = tr("IL POSTO\nHai affidato il foglio a Dima.")
+		_:
+			if view.get("seat_choice", "") == "witness":
+				reserve.text = tr("IL POSTO\nHai dato la tua parola a Dima.")
+			elif view.get("seat_choice", "") == "reserve":
+				reserve.text = tr("IL POSTO\nHai pagato per tenerlo libero.")
 	for button: Button in [reserve, witness, defer_button]:
 		button.disabled = false
 	reserve.visible = options.has("seat")

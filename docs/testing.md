@@ -676,7 +676,7 @@ Obbligatorio da Campaign Spine in avanti:
 - ending e Archivio;
 - verifica del blocco terminale.
 
-Target prima campagna: 2-4 ore.
+Obiettivo della prima campagna di circa 10 ore di gioco significativo, da misurare con persone secondo la guida di playtest.
 
 ## Localizzazione e accessibilita'
 

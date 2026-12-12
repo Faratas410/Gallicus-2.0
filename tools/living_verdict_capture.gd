@@ -41,6 +41,9 @@ func _run() -> void:
 		var bet: StringName = circle.get("selected_bet_id")
 		circle.close()
 		var state: RefCounted = manager.get("_run_state")
+		state.set("bando_quota", 30)
+		state.set("bando_deadline", 4)
+		state.set("bando_status", "open")
 		state.set("stake_glory", 24)
 		state.set("seal_chain", 3)
 		ui.call("_on_crowd_favor_changed", {"favor": 3})
@@ -59,6 +62,13 @@ func _run() -> void:
 			ui.get("arena_theme_title_panel").hide()
 			ui.get("arena_theme_subtitle_panel").hide()
 			await _capture("choice_" + suffix, ui)
+			var receipt: Dictionary = payload.receipt_preview
+			if not ui.get("push_luck_cashout_note").text.contains(tr("Conto +%d Denari") % int(receipt.denari)):
+				failures.append(suffix + " wrong Denari forecast")
+			if ui.get("push_luck_double_button").get_node("PrintedTitle").text != tr("Rilancia"):
+				failures.append(suffix + " misleading push label")
+			if ui.get("bando_body").text != tr("Quietanza %d/%d Gloria · Entro arena %d") % [int(receipt.total), 30, 4]:
+				failures.append(suffix + " wrong bando preview")
 			ui.call("_show_scar_popup", {"name": "OSSA INCRINATE", "effect_text": "Avanzamento più lento e margine di errore ridotto."})
 			await process_frame
 			var notice: Control = ui.get("scar_popup_panel")

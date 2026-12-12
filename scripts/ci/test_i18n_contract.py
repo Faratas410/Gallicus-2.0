@@ -82,6 +82,11 @@ def main() -> int:
                 raise AssertionError(f"{source_path.relative_to(ROOT)}: uncatalogued tr key {key!r}")
     for locale, path in registry.items():
         keys = _csv_keys(path)
+        with path.open(encoding="utf-8-sig", newline="") as stream:
+            credits = dict(csv.reader(stream)).get("CREDITS_BODY", "")
+        for attribution in ("CC BY 3.0", "Benboncan", "Dynamicell", "Erdie"):
+            if attribution not in credits:
+                raise AssertionError(f"{locale} missing in-game audio credit {attribution}")
         key_set = set(keys)
         missing = sorted(default_key_set - key_set)
         extra = sorted(key_set - default_key_set)

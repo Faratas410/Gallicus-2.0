@@ -34,9 +34,9 @@ TEXTURE_RES_PATH = (
     "res://assets/ui/official/objects/second_incision/registry_second_incision_sealed.png"
 )
 EXPECTED_COPY = {
-    "it": "RADDOPPIA",
-    "en": "DOUBLE",
-    "es": "DOBLA",
+    "it": "RILANCIA",
+    "en": "PUSH ON",
+    "es": "ARRIESGA",
 }
 
 
@@ -88,7 +88,7 @@ def _assert_scene_binding() -> None:
         'theme_override_styles/pressed = ExtResource("46_registry_second_incision_pressed")',
         'theme_override_styles/disabled = ExtResource("48_registry_second_incision_disabled")',
         'custom_minimum_size = Vector2(0, 158)',
-        'text = "RADDOPPIA"',
+        'text = "RILANCIA"',
     ):
         if token not in block:
             raise AssertionError(f"second incision node missing token: {token}")
@@ -181,7 +181,7 @@ def main() -> int:
     _assert_runtime_contract()
     _assert_audio()
     _assert_visual_qa_matrix()
-    key = "RADDOPPIA"
+    key = "RILANCIA"
     for locale, expected in EXPECTED_COPY.items():
         actual = _csv_value(locale, key)
         if actual != expected:

@@ -1,6 +1,6 @@
 keys,it
 Prendi la quietanza,Prendi la quietanza
-Raddoppia,Raddoppia
+Rilancia,Rilancia
 Ricevi il marchio,Ricevi il marchio
 Gloria in posta,Gloria in posta
 Quanto vale fermarsi?,Quanto vale fermarsi?
@@ -112,7 +112,7 @@ PRENDI LA QUIETANZA,PRENDI LA QUIETANZA
 RICEVI IL MARCHIO,RICEVI IL MARCHIO
 CONDANNA,CONDANNA
 NESSUN REWARD,NESSUNA RICOMPENSA
-RADDOPPIA,RADDOPPIA
+RILANCIA,RILANCIA
 DETTAGLIO CICATRICI,DETTAGLIO CICATRICI
 CHIUDI,CHIUDI
 VERDETTO,VERDETTO
@@ -200,7 +200,7 @@ CONDIZIONE: %s,CONDIZIONE: %s
 PATTO: %s,PATTO: %s
 NOTA: %s,NOTA: %s
 INCASSO BLOCCATO: %s,INCASSO BLOCCATO: %s
-RADDOPPIO BLOCCATO: %s,RADDOPPIO BLOCCATO: %s
+RILANCIO BLOCCATO: %s,RILANCIO BLOCCATO: %s
 CONTESTO: %s,CONTESTO: %s
 MODIFICA INCASSO: %s,MODIFICA INCASSO: %s
 Stato: in attesa di scelta.,Stato: in attesa di scelta.
@@ -636,7 +636,11 @@ CREDITS_BODY,"GALLICUS
 
 Un gioco sul rischio e sulle tracce che lascia.
 
-Grazie a chi partecipa al playtest."
+Grazie a chi partecipa al playtest.
+
+Audio adattato · CC BY 3.0 · freesound.org
+Benboncan, Dynamicell, Erdie
+CC0 · Versilian, Sonic Pi, Minetest Game"
 PATTI DISPONIBILI,PATTI DISPONIBILI
 Ogni rischio accettato lascia un segno.,Ogni rischio accettato lascia un segno.
 Il Registro conserva le tue scelte.,Il Registro conserva le tue scelte.
@@ -833,7 +837,7 @@ Gloria %d,Gloria %d
 Arena %d,Arena %d
 La quietanza si apre dall'arena %d.,La quietanza si apre dall'arena %d.
 Decima di Sangue: quietanza bloccata ancora per %d arena.,Decima di Sangue: quietanza bloccata ancora per %d arena.
-Hai placato la folla: raddoppio bloccato.,Hai placato la folla: raddoppio bloccato.
+Hai placato la folla: rilancio bloccato.,Hai placato la folla: rilancio bloccato.
 Ultima arena: prendi la quietanza.,Ultima arena: prendi la quietanza.
 Arena del Disprezzo: quietanza vietata.,Arena del Disprezzo: quietanza vietata.
 SE IL PATTO REGGE,SE IL PATTO REGGE
@@ -1365,3 +1369,48 @@ Ultimo bando mancato: Lauro lo canta lo stesso.,Ultimo bando mancato: Lauro lo c
 Bando chiuso. Conto chiuso.,Bando chiuso. Conto chiuso.
 Ultimo bando: chiuso.,Ultimo bando: chiuso.
 Ultimo bando: mancato.,Ultimo bando: mancato.
+Conto +%d Denari,Conto +%d Denari
+Una sola arena non fa prova.,Una sola arena non fa prova.
+Incassa ora e il bando è tuo.,Incassa ora e il bando è tuo.
+Orvo legge la quietanza. Gloria mancante: %d.,Orvo legge la quietanza. Gloria mancante: %d.
+Il conto è chiuso. Resta la Gloria.,Il conto è chiuso. Resta la Gloria.
+"LA GESTA PIÙ ALTA
+Gloria %d · Arene %d","LA GESTA PIÙ ALTA
+Gloria %d · Arene %d"
+"IL POSTO
+Hai pagato la copia di Nerio.","IL POSTO
+Hai pagato la copia di Nerio."
+"IL POSTO
+Hai affidato il foglio a Dima.","IL POSTO
+Hai affidato il foglio a Dima."
+"IL POSTO
+Hai dato la tua parola a Dima.","IL POSTO
+Hai dato la tua parola a Dima."
+"IL POSTO
+Hai pagato per tenerlo libero.","IL POSTO
+Hai pagato per tenerlo libero."
+Folla −%d,Folla −%d
+Bonus +%d,Bonus +%d
+Quietanza %d/%d Gloria · Entro arena %d,Quietanza %d/%d Gloria · Entro arena %d
+ULTIMO BANDO,ULTIMO BANDO
+Lauro ne farà l'ultima strofa.,Lauro ne farà l'ultima strofa.
+Rugo: Ancora quella piega?,Rugo: Ancora quella piega?
+Dima: Sul foro. Guarda.,Dima: Sul foro. Guarda.
+Nerio: Copio la piega?,Nerio: Copio la piega?
+Dima: Lasciami il margine.,Dima: Lasciami il margine.
+Rugo: Hai risentito la voce?,Rugo: Hai risentito la voce?
+Dima: Solo il legno della fila.,Dima: Solo il legno della fila.
+Nerio: Lascio una riga?,Nerio: Lascio una riga?
+Dima: Lo spazio di un nome.,Dima: Lo spazio di un nome.
+Lauro: Mi manca una rima.,Lauro: Mi manca una rima.
+Rugo: Ti presto un passo.,Rugo: Ti presto un passo.
+Rugo: Hai trovato la rima?,Rugo: Hai trovato la rima?
+Lauro: Sì. Mi manca il fiato.,Lauro: Sì. Mi manca il fiato.
+Vessa: Sei Denari. Ricordi?,Vessa: Sei Denari. Ricordi?
+Dima: Li ho contati anch’io.,Dima: Li ho contati anch’io.
+Rugo: Custodisci la ricevuta?,Rugo: Custodisci la ricevuta?
+Dima: Tengo fermo il foglio.,Dima: Tengo fermo il foglio.
+Dima: Ho parlato davanti a tutti.,Dima: Ho parlato davanti a tutti.
+Rugo: E la fila ha taciuto.,Rugo: E la fila ha taciuto.
+Nerio: Il foglio finisce qui.,Nerio: Il foglio finisce qui.
+Dima: La voce andava oltre.,Dima: La voce andava oltre.

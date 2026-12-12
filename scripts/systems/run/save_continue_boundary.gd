@@ -48,6 +48,10 @@ func validate_continue_payload(payload: Dictionary) -> Dictionary:
 
 
 
+# Preflight the full checkpoint before rotating or touching the live run.
+func check_resume_candidate(payload: Dictionary) -> Dictionary:
+	return apply_payload_to_state(RunStateScript.new(), payload)
+
 func apply_payload_to_state(run_state: RunState, payload: Dictionary) -> Dictionary:
 	if run_state == null:
 		return {"ok": false, "reason": "missing_run_state_instance", "applied_runtime": {}}

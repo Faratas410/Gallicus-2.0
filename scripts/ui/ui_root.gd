@@ -3142,11 +3142,13 @@ func _format_push_luck_receipt_text(meta: Dictionary) -> String:
 	# Gloria is banked only by the quietanza, so the live posta is the run's value.
 	return tr("%d GLORIA IN POSTA") % stake_glory
 
-func _format_cashout_note(cashout_glory_delta: int, _cashout_corruption_delta: int) -> String:
+func _format_cashout_note(cashout_glory_delta: int, _cashout_corruption_delta: int, preview: Dictionary = {}) -> String:
 	var parts: Array[String] = []
 	parts.append(tr("Ottieni +%d Gloria") % maxi(cashout_glory_delta, 0))
 	# Corruzione stays hidden: it shapes the Registry's closing, not the player's arithmetic.
-	parts.append(tr("chiudi il registro"))
+	if not preview.is_empty() and not preview.ledger_closed:
+		parts.append(tr("Conto +%d Denari") % int(preview.denari))
+	parts.append(tr("Una sola arena non fa prova.") if preview.get("short_path", false) else tr("chiudi il registro"))
 	return "\n".join(parts)
 
 func _format_double_note(double_next_stake_glory: int, double_pressure_delta: int) -> String:
@@ -3201,7 +3203,7 @@ func _apply_push_luck_payload(payload: RunUiPayload) -> void:
 	if cashout_locked and cashout_reason != "":
 		lines.append(tr("INCASSO BLOCCATO: %s") % cashout_reason)
 	if double_locked and double_reason != "":
-		lines.append(tr("RADDOPPIO BLOCCATO: %s") % double_reason)
+		lines.append(tr("RILANCIO BLOCCATO: %s") % double_reason)
 	if audience_reason != "":
 		lines.append(tr("CONTESTO: %s") % audience_reason)
 	if cashout_modifier_text != "":
@@ -3235,7 +3237,7 @@ func _apply_push_luck_payload(payload: RunUiPayload) -> void:
 			push_luck_cashout_note.text = _format_lock_note(cashout_reason, tr("Disponibile dopo l'arena in corso."))
 			push_luck_cashout_note.visible = true
 		else:
-			push_luck_cashout_note.text = _format_cashout_note(cashout_glory_delta, cashout_corruption_delta)
+			push_luck_cashout_note.text = _format_cashout_note(cashout_glory_delta, cashout_corruption_delta, meta.get("receipt_preview", {}))
 			push_luck_cashout_note.visible = true
 	# The marchio is the way out only when the crowd or a pact blocks the quietanza.
 	if push_luck_condanna_button != null:
@@ -3257,11 +3259,18 @@ func _apply_push_luck_payload(payload: RunUiPayload) -> void:
 		else:
 			push_luck_double_note.text = _format_double_note(double_next_stake_glory, double_pressure_delta)
 			push_luck_double_note.visible = true
+	var receipt: Dictionary = meta.get("receipt_preview", {})
+	_render_bando_panel()
+	if not cashout_locked and int(receipt.get("bando_gap", -1)) >= 0 and bando_body != null:
+		if bando_bar != null:
+			bando_bar.value = mini(int(receipt.total), int(receipt.quota))
+		bando_body.text = tr("Quietanza %d/%d Gloria · Entro arena %d") % [int(receipt.total), int(receipt.quota), int(receipt.deadline)]
 	_set_push_luck_modal(true)
 	_refresh_push_luck_button_visuals()
 	push_luck_panel.call("present_payload", meta)
 
 func _on_push_luck_closed() -> void:
+	_render_bando_panel()
 	_reset_pyl_lock_state()
 	_set_push_luck_modal(false)
 

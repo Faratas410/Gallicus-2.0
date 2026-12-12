@@ -49,7 +49,11 @@ def main() -> int:
             raise AssertionError(f"run_manager.gd missing bando token: {token}")
 
     settle = _function_body(run_manager, "_settle_bando_at_run_end")
-    for token in ('reason == "CASH_OUT"', "bando_deadline", "bando_quota", "set_bando_step", "set_bando_acclaim(true)", "_ledger_change(BANDO_DENARI"):
+    gap = _function_body(run_manager, "_bando_gap")
+    for field in ("bando_deadline", "bando_quota", "bando_status"):
+        if field not in gap:
+            raise AssertionError(f"bando preview missing {field}")
+    for token in ('reason == "CASH_OUT"', "_bando_gap(_run_state.glory)", "set_bando_step", "set_bando_acclaim(true)", "_ledger_change(BANDO_DENARI"):
         if token not in settle:
             raise AssertionError(f"_settle_bando_at_run_end missing: {token}")
     ledger = _function_body(run_manager, "_settle_ledger_at_run_end")

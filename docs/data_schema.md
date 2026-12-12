@@ -1,5 +1,19 @@
 # Gallicus Data Schema
 
+## Recupero e tempi del 12 dicembre 2026
+
+Il profilo e il percorso conservano i formati precedenti. Si prova il file
+principale, poi `.bak`, poi `.bak2`. Una copia scartata viene isolata.
+La ricostruzione del principale mancante conserva la copia di origine.
+Una scrittura temporanea fallita non deve ruotare i backup. Continue
+valida anche il contenuto e la fase su uno stato separato prima di ripristinare.
+Un profilo terminale valido continua a impedire nuove partenze.
+
+Nel registro locale `session_log.jsonl`, oltre ai secondi interi restano
+i millisecondi attivi `active_msec`, le arene superate `cleared`, la quota
+`bando_quota`, la Gloria `glory` e `ledger_closed`. Il residuo inferiore
+al millisecondo vive solo fra fotogrammi. Il report legge anche i vecchi log.
+
 ## Checkpoint completion - 12 settembre 2026
 
 Le versioni dei contenitori restano invariate. BET_OFFER viene scritto anche al primo ingresso nel

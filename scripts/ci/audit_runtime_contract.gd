@@ -289,6 +289,19 @@ func _check_menu_continue(scene: Node) -> void:
 	_expect(int((manager.get("_run_state") as RunState).run_seed) == saved_seed, "resume button replaced the saved run")
 	manager.request_quit_to_menu()
 	await process_frame
+	# Valid JSON alone cannot prove a checkpoint is playable. Exercise both
+	# fallback levels through the actual menu and full boundary validation.
+	var store: SaveSystem = manager.get("_save_system")
+	var original := store.load_run_payload()
+	_expect(not original.is_empty(), "missing round-trip fixture")
+	_expect(store.save_run_payload(original), "could not stage valid checkpoint")
+	_expect(store.save_run_payload({"run_state": {}}), "could not stage incomplete checkpoint")
+	_expect(store.save_run_payload({"run": {"level3_schema": 99}}), "could not stage incompatible checkpoint")
+	resume.pressed.emit()
+	await create_timer(0.1).timeout
+	_expect(not menu.visible and manager.get("_run_state").run_seed == saved_seed, "menu failed to recover second playable checkpoint")
+	manager.request_quit_to_menu()
+	await process_frame
 	# The file can disappear between rendering the available action and pressing it.
 	(manager.get("_save_system") as SaveSystem).clear_run()
 	resume.pressed.emit()

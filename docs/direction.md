@@ -155,7 +155,7 @@ Valgono per ogni superficie gameplay e utility.
    nel testo player-facing.
 7. **Comando = verbo del gesto.** `FIRMA`, `COLPISCI`, `ALZA LA MANO`,
    `MOSTRA UN SEGNO`, `LASCIA CEDERE`,
-   `PRENDI LA QUIETANZA`, `RICEVI IL MARCHIO`, `RADDOPPIA`. Non `CONTINUA` o `CONFERMA` quando esiste
+   `PRENDI LA QUIETANZA`, `RICEVI IL MARCHIO`, `RILANCIA`. Non `CONTINUA` o `CONFERMA` quando esiste
    un gesto specifico.
 8. **Un posto per ogni informazione persistente.** Il rail in basso porta il
    bilancio, sempre nello stesso ordine e in ogni fase del percorso: posta,

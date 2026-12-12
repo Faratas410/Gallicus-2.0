@@ -1,5 +1,17 @@
 # Gallicus Content Bible
 
+## Il margine e la voce · 12 dicembre 2026
+
+Dopo quattro o otto prove raccolte, il primo gesto può richiamare la rima
+di Lauro in Era 0, la ricevuta o la testimonianza in Era 1. Serve sempre
+la scena di origine già vista. In Era 2 il primo gesto riprende la piega
+o la voce solo dopo la risposta all'indagine, prima della copia e del congedo.
+Uno scambio breve sostituisce quello ordinario. La riapertura dello stesso
+checkpoint conserva le parole. Se il percorso non produce una prova, la
+stessa battuta può tornare. Dima non identifica l'assente.
+Sul foglio finale Nerio richiama la destinazione della copia o il gesto
+iniziale e riporta Gloria e arene della gesta migliore, quando disponibile.
+
 ## Voce
 
 Nella fascia GDR la nota intermedia del Favore usa la forma breve

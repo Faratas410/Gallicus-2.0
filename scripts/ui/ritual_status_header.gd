@@ -139,7 +139,11 @@ func _process(_delta: float) -> void:
 	# A shorter localized caption for this narrow surface; same band/meaning.
 	crowd.text = tr("Ben disposta: aiuta un po' il sigillo.") if band == "Ben disposta: il sigillo regge un po' di più." else tr(band)
 	crowd.tooltip_text = favor.tooltip_text
-	bando.text = tr("BANDO DI ORVO") + "  " + ui.get("bando_body").text
+	var call_view: Dictionary = ui.get("_bando_view")
+	bando.visible = str(call_view.get("status", "")) != ""
+	if bando.visible:
+		var heading := tr("ULTIMO BANDO") if call_view.get("last", false) else tr("BANDO DI ORVO")
+		bando.text = heading + "  " + ui.get("bando_body").text
 	bando.tooltip_text = ui.get("bando_note").text
 	var source_title: Label = ui.get_node("HUD/ScarsPanel/ScarsVBox/ScarsTitlePanel/ScarsTitle")
 	scar_count.text = str(int(source_title.get_meta("scar_count", 0)))

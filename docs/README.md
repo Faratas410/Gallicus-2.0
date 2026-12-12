@@ -1,5 +1,9 @@
 # Gallicus Documentation Operating System
 
+12 dicembre 2026 · [Dal recupero alla rifinitura audiovisiva](support/pass_2026-12-12.md).
+La build è in Core Playable Candidate. Per la prova su Windows aprire
+`PLAYTEST_GALLICUS.cmd` e seguire la [guida](playtest_guide.md).
+
 Due patch dopo il confronto sui test automatici del 3 novembre:
 [test di sigillo e movimento](support/patch_test_semantici_2026-11-03.md), poi
 [apertura e conferma dell'offerta](support/patch_offerta_autorevole_2026-11-03.md).

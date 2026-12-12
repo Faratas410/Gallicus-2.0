@@ -1350,7 +1350,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	if _counts_active_time():
-		_run_state.active_msec += roundi(delta * 1000.0)
+		_run_state.count_active_time(delta)
 	_watchdog_tick()
 	if _is_smoke_mode():
 		_smoke_tick(Time.get_ticks_msec())
@@ -1671,7 +1671,7 @@ func request_load_continue() -> void:
 	if _phase != RunPhase.MAIN_MENU and _phase != RunPhase.NONE:
 		push_error("RunManager: request_load_continue in wrong phase %s\nSNAPSHOT:\n%s" % [_phase_to_name(_phase), _flow_snapshot("request_load_continue")])
 		return
-	var load_result: Dictionary = _save_system.load_run_payload_result()
+	var load_result: Dictionary = _save_system.load_run_payload_result(_save_continue_boundary.check_resume_candidate)
 	if not bool(load_result.get("ok", false)):
 		_reject_invalid_continue_payload(str(load_result.get("reason", "invalid_continue_payload")))
 		return
@@ -2356,7 +2356,8 @@ func _autosave_run_checkpoint(flow_step: StringName, bet_id: StringName) -> void
 	runtime_fields["scars"] = _serialize_run_scars(_run_state.scars)
 	runtime_fields["pacts_log"] = pacts_log
 	runtime_fields["scars_detail"] = _serialize_scars_detail()
-	_save_system.save_run_payload(_save_continue_boundary.build_save_payload(_run_state, runtime_fields))
+	if not _save_system.save_run_payload(_save_continue_boundary.build_save_payload(_run_state, runtime_fields)):
+		push_warning("RUN_WRITE_FAILED: checkpoint not updated")
 
 func _apply_run_save_payload(payload: Dictionary) -> bool:
 	_closure_ending_id = &""
@@ -2436,7 +2437,8 @@ func _reject_invalid_continue_payload(reason: String) -> void:
 		final_reason = "invalid_continue_payload"
 	_flow_log("continue_rejected", final_reason)
 	push_warning("RUN_SAVE_REJECTED: %s" % final_reason)
-	_save_system.quarantine_run_set(final_reason)
+	if final_reason != "backup_recovery_write_failed":
+		_save_system.quarantine_run_set(final_reason)
 	_set_phase(RunPhase.MAIN_MENU, "continue_rejected_invalid_save")
 	if GameEvents != null and GameEvents.has_signal("continue_rejected"):
 		GameEvents.continue_rejected.emit(final_reason)
@@ -2681,14 +2683,35 @@ func _open_ledger_for_run() -> void:
 		return
 	_emit_ledger("", 0)
 
+func _receipt_deposit(glory: int, in_debt: bool) -> int:
+	var base := floori(float(maxi(glory, 0)) / float(LEDGER_CASHOUT_GLORY_PER_DENARO))
+	return base * LEDGER_DEBT_DEPOSIT_MULTIPLIER if in_debt else base
+
+# Use the same net amount and deadline as settlement. -1 means no live bando.
+func _receipt_preview(net_glory: int) -> Dictionary:
+	var total := maxi(_run_state.glory + net_glory, 0)
+	var closed := _final_ledger_closed()
+	var gap := _bando_gap(total)
+	var income := _receipt_deposit(total, _ledger_balance() < 0)
+	return {
+		"denari": 0 if closed else income + (BANDO_DENARI if gap == 0 else 0),
+		"ledger_closed": closed,
+		"bando_gap": gap,
+		"total": total,
+		"bonus": int(_compute_cashout_reward_bonus().glory_bonus),
+		"deadline": _run_state.bando_deadline,
+		"quota": _run_state.bando_quota,
+		"short_path": _run_state.arenas_cleared < REGISTRY_EVIDENCE_MIN_ARENAS,
+	}
+
 func _settle_ledger_at_run_end(reason: String) -> void:
 	# Determine debt relief before the bando reward can cross the zero boundary.
 	var debt_at_settlement: bool = _ledger_balance() < 0
 	_settle_bando_at_run_end(reason)
 	if reason == "CASH_OUT":
-		var deposit: int = floori(float(maxi(_run_state.glory, 0)) / float(LEDGER_CASHOUT_GLORY_PER_DENARO))
+		var deposit := _receipt_deposit(_run_state.glory, debt_at_settlement)
 		if deposit > 0 and debt_at_settlement:
-			_ledger_change(deposit * LEDGER_DEBT_DEPOSIT_MULTIPLIER, "Quietanza versata contro il debito: Denari +%d, il doppio.")
+			_ledger_change(deposit, "Quietanza versata contro il debito: Denari +%d, il doppio.")
 		elif deposit > 0:
 			_ledger_change(deposit, "Quietanza versata: Denari +%d.")
 		return
@@ -2793,10 +2816,15 @@ func _refresh_bando_deadline() -> void:
 		return
 	_emit_bando("")
 
+func _bando_gap(total: int) -> int:
+	if _run_state.bando_status != "open" or _run_state.arena_index > _run_state.bando_deadline:
+		return -1
+	return maxi(_run_state.bando_quota - total, 0)
+
 func _settle_bando_at_run_end(reason: String) -> bool:
 	if _run_state.bando_status != "open":
 		return false
-	var met: bool = reason == "CASH_OUT" and _run_state.arena_index <= _run_state.bando_deadline and _run_state.glory >= _run_state.bando_quota
+	var met: bool = reason == "CASH_OUT" and _bando_gap(_run_state.glory) == 0
 	if not met:
 		# Non abbastanza: the percorso closed while the bando was still in reach.
 		_run_state.bando_reachable_at_close = reason != "CASH_OUT"
@@ -3944,6 +3972,9 @@ func _build_push_luck_payload(bet_id: StringName) -> Dictionary:
 	var stake_glory: int = maxi(_run_state.stake_glory, 0)
 	var double_next_stake_glory: int = stake_glory
 	var double_pressure_delta: int = 1 + pending_echo_bonus
+	var net_glory := _compute_cashout_glory()
+	var preview := _receipt_preview(net_glory)
+	preview["withheld"] = maxi(stake_glory + int(preview.bonus) - net_glory, 0)
 	return _betting_payload_factory.build_pyl_offer_payload({
 		"bet_id": String(bet_id),
 		"bet_data": bet_data,
@@ -3967,7 +3998,8 @@ func _build_push_luck_payload(bet_id: StringName) -> Dictionary:
 		"current_glory": _run_state.glory,
 		"current_corruption": current_corruption,
 		"stake_glory": stake_glory,
-		"cashout_glory_delta": _compute_cashout_glory(),
+		"cashout_glory_delta": net_glory,
+		"receipt_preview": preview,
 		"cashout_corruption_delta": cashout_corruption_delta,
 		"double_next_stake_glory": double_next_stake_glory,
 		"double_pressure_delta": double_pressure_delta,
@@ -4151,7 +4183,7 @@ func _get_cashout_lock_reason() -> String:
 
 func _get_double_lock_reason() -> String:
 	if _run_state.intermediate_double_disabled_once:
-		return tr("Hai placato la folla: raddoppio bloccato.")
+		return tr("Hai placato la folla: rilancio bloccato.")
 	if _run_state.arena_index >= _run_state.level3_target_arenas and _run_state.level3_target_arenas > 0:
 		return tr("Ultima arena: prendi la quietanza.")
 	return ""
@@ -4599,7 +4631,33 @@ func get_character_dialogue(context: String) -> Array[String]:
 		for line: String in catalog.SEAT_COPY_EXCHANGES[copy_choice]:
 			remembered.append(line)
 		return remembered
+	if not silent and context == "gesture" and _run_state.arena_index == 1 and _registry_era < 3 and copy_choice == "":
+		var echo := _campaign_gesture_echo()
+		if not echo.is_empty():
+			return echo
 	return catalog.lines(context, posmod(_run_state.run_seed, variants) + _run_state.arena_index, _registry_effect_progress() >= 2.0, silent)
+
+# Replace one ordinary exchange at each milestone, only after the scene it
+# recalls. Reopening the same checkpoint never draws again or consumes a flag.
+func _campaign_gesture_echo() -> Array[String]:
+	const Characters = preload("res://scripts/content/arena_characters.gd")
+	var result: Array[String] = []
+	var evidence := int(SaveManager.get_registry_evolution().era_runs)
+	if evidence not in [4, 8] or SaveManager.has_seen_campaign_dialogue("departure"):
+		return result
+	var choice := str(SaveManager.get_seat_case().choice)
+	var source := Characters.EARLY_ECHOES
+	var prerequisite := "first_strophe"
+	if _registry_era == 0:
+		choice = "strophe"
+	elif _registry_era == 1:
+		prerequisite = "seat_reserved_followup" if choice == "reserve" else "seat_witness_followup"
+	else:
+		source = Characters.INQUIRY_ECHOES
+		prerequisite = "seat_receipt_after_inquiry" if choice == "reserve" else "seat_voice_after_inquiry"
+	if source.has(choice) and SaveManager.has_seen_campaign_dialogue(prerequisite):
+		result.assign(source[choice][evidence])
+	return result
 
 const SESSION_LOG_PATH: String = "user://session_log.jsonl"
 
@@ -4616,6 +4674,11 @@ func _append_session_log(era: int) -> void:
 		"era": era,
 		"silence": _run_state.registry_silence_active,
 		"active_seconds": int(_run_state.active_msec / 1000),
+		"active_msec": _run_state.active_msec,
+		"cleared": _run_state.arenas_cleared,
+		"bando_quota": _run_state.bando_quota,
+		"glory": _run_state.glory,
+		"ledger_closed": _final_ledger_closed(),
 		"reason": _run_state.run_end_reason,
 		"arenas": _run_state.arena_index,
 		"scenes": _run_state.campaign_scenes_heard.duplicate(),
@@ -4742,7 +4805,12 @@ func _final_copy_options() -> Array[String]:
 func get_final_copy() -> Dictionary:
 	if not _final_entry_open() or not SaveManager.has_seen_campaign_dialogue("final_copy") or str(SaveManager.get_final_era().copy) != "":
 		return {}
-	return {"options": _final_copy_options()}
+	return {
+		"options": _final_copy_options(),
+		"best": SaveManager.get_gesta_best(),
+		"seat_choice": str(SaveManager.get_seat_case().choice),
+		"seat_copy": SaveManager.get_seat_copy(),
+	}
 
 func _on_request_final_copy_choice(choice: String) -> void:
 	var view := get_final_copy()

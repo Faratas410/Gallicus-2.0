@@ -1,5 +1,8 @@
 extends Node
 
+const Checkpoints = preload("res://scripts/systems/run/save_system.gd")
+var _profile_write_blocked := false
+
 const PROFILE_VERSION: int = 5
 const RegistryEvolutionScript = preload("res://scripts/systems/run/registry_evolution.gd")
 const CampaignDialogues = preload("res://scripts/content/campaign_dialogues.gd")
@@ -51,30 +54,23 @@ func load_profile() -> void:
 	_settings = _get_default_settings()
 	_meta = _get_default_meta()
 	_profile_dirty = false
-	if FileAccess.file_exists(PROFILE_PATH):
-		if _load_profile_from_path(PROFILE_PATH):
-			if _profile_dirty:
-				save_profile()
-			return
-		_backup_corrupt_profile()
-		if FileAccess.file_exists(BAK_PATH) and _load_profile_from_path(BAK_PATH):
-			_profile_dirty = true
+	for path: String in [PROFILE_PATH, BAK_PATH, BAK2_PATH]:
+		if not FileAccess.file_exists(path):
+			continue
+		if _load_profile_from_path(path):
+			_profile_dirty = _profile_dirty or path != PROFILE_PATH
 			save_profile()
 			return
-		_profile_dirty = true
-		save_profile()
-		return
-	if FileAccess.file_exists(BAK_PATH) and _load_profile_from_path(BAK_PATH):
-		_profile_dirty = true
-		save_profile()
-		return
+		if not _backup_corrupt_profile(path):
+			_profile_write_blocked = true
+			push_warning("PROFILE_RECOVERY: cannot preserve unreadable file, writes suspended")
 	_profile_dirty = true
 	save_profile()
 
 func save_profile() -> void:
 	if not _profile_loaded:
 		load_profile()
-	if not _profile_dirty:
+	if not _profile_dirty or _profile_write_blocked:
 		return
 	var payload: Dictionary = {
 		"version": PROFILE_VERSION,
@@ -82,29 +78,10 @@ func save_profile() -> void:
 		"settings": _serialize_settings(),
 		"meta": _serialize_meta(),
 	}
-	var json_text: String = JSON.stringify(payload)
-	var file: FileAccess = FileAccess.open(TMP_PATH, FileAccess.WRITE)
-	if file == null:
-		return
-	file.store_string(json_text)
-	file.close()
-	var tmp_abs: String = ProjectSettings.globalize_path(TMP_PATH)
-	var profile_abs: String = ProjectSettings.globalize_path(PROFILE_PATH)
-	var bak_abs: String = ProjectSettings.globalize_path(BAK_PATH)
-	var bak2_abs: String = ProjectSettings.globalize_path(BAK2_PATH)
-	if FileAccess.file_exists(BAK2_PATH):
-		DirAccess.remove_absolute(bak2_abs)
-	if FileAccess.file_exists(BAK_PATH):
-		DirAccess.rename_absolute(bak_abs, bak2_abs)
-	var can_replace: bool = true
-	if FileAccess.file_exists(PROFILE_PATH):
-		var move_err: Error = DirAccess.rename_absolute(profile_abs, bak_abs)
-		if move_err != OK:
-			can_replace = false
-	if can_replace:
-		var replace_err: Error = DirAccess.rename_absolute(tmp_abs, profile_abs)
-		if replace_err == OK:
-			_profile_dirty = false
+	if Checkpoints.write_with_backups(PROFILE_PATH, JSON.stringify(payload)):
+		_profile_dirty = false
+	else:
+		push_warning("PROFILE_WRITE_FAILED: previous copies retained")
 
 func has_unlocked(id: StringName) -> bool:
 	if not _profile_loaded:
@@ -624,14 +601,9 @@ func _serialize_settings() -> Dictionary:
 func _serialize_meta() -> Dictionary:
 	return _meta.duplicate(true)
 
-func _backup_corrupt_profile() -> void:
-	if not FileAccess.file_exists(PROFILE_PATH):
-		return
-	var timestamp: int = int(Time.get_unix_time_from_system())
-	var corrupt_path: String = "user://profile.corrupt.%d.save" % timestamp
-	var profile_abs: String = ProjectSettings.globalize_path(PROFILE_PATH)
-	var corrupt_abs: String = ProjectSettings.globalize_path(corrupt_path)
-	DirAccess.rename_absolute(profile_abs, corrupt_abs)
+func _backup_corrupt_profile(path: String) -> bool:
+	var target := "%s.corrupt.%d.%d.save" % [path, int(Time.get_unix_time_from_system()), Time.get_ticks_usec()]
+	return DirAccess.rename_absolute(ProjectSettings.globalize_path(path), ProjectSettings.globalize_path(target)) == OK
 
 func _load_profile_from_path(path: String) -> bool:
 	var file: FileAccess = FileAccess.open(path, FileAccess.READ)
@@ -668,6 +640,9 @@ func _load_profile_from_path(path: String) -> bool:
 	return true
 
 func _validate_profile_dict(data: Dictionary) -> bool:
+	var version: Variant = data.get("version", data.get("schema_version", PROFILE_VERSION))
+	if data.is_empty() or not (version is int or version is float) or float(version) != floorf(float(version)) or int(version) > PROFILE_VERSION:
+		return false
 	if data.has("unlocked_ids") and not (data["unlocked_ids"] is Array):
 		return false
 	if data.has("meta") and not (data["meta"] is Dictionary):
@@ -925,122 +900,14 @@ func _load_meta_from_profile(data: Dictionary) -> void:
 		_profile_dirty = true
 
 func has_run_save() -> bool:
-	return FileAccess.file_exists(RUN_PATH) or FileAccess.file_exists(RUN_BAK_PATH)
+	return Checkpoints.new().has_run_save()
 
 func load_run() -> Dictionary:
-	var payload: Dictionary = {}
-	if FileAccess.file_exists(RUN_PATH):
-		if _load_run_from_path(RUN_PATH, payload):
-			return payload
-		_backup_corrupt_run()
-		if FileAccess.file_exists(RUN_BAK_PATH) and _load_run_from_path(RUN_BAK_PATH, payload):
-			return payload
-		return {}
-	if FileAccess.file_exists(RUN_BAK_PATH) and _load_run_from_path(RUN_BAK_PATH, payload):
-		return payload
-	return {}
+	return Checkpoints.new().load_run_payload()
 
 func save_run(data: Dictionary) -> void:
-	var payload: Dictionary = {
-		"schema_version": RUN_SCHEMA_VERSION,
-		"saved_at_unix": int(Time.get_unix_time_from_system()),
-		"payload": data,
-	}
-	var json_text: String = JSON.stringify(payload)
-	var file: FileAccess = FileAccess.open(RUN_TMP_PATH, FileAccess.WRITE)
-	if file == null:
-		return
-	file.store_string(json_text)
-	file.close()
-	var tmp_abs: String = ProjectSettings.globalize_path(RUN_TMP_PATH)
-	var run_abs: String = ProjectSettings.globalize_path(RUN_PATH)
-	var bak_abs: String = ProjectSettings.globalize_path(RUN_BAK_PATH)
-	var bak2_abs: String = ProjectSettings.globalize_path(RUN_BAK2_PATH)
-	if FileAccess.file_exists(RUN_BAK2_PATH):
-		DirAccess.remove_absolute(bak2_abs)
-	if FileAccess.file_exists(RUN_BAK_PATH):
-		DirAccess.rename_absolute(bak_abs, bak2_abs)
-	var can_replace: bool = true
-	if FileAccess.file_exists(RUN_PATH):
-		var move_err: Error = DirAccess.rename_absolute(run_abs, bak_abs)
-		if move_err != OK:
-			can_replace = false
-	if can_replace:
-		DirAccess.rename_absolute(tmp_abs, run_abs)
+	if not Checkpoints.new().save_run_payload(data):
+		push_warning("RUN_WRITE_FAILED")
 
 func clear_run() -> void:
-	var tmp_abs: String = ProjectSettings.globalize_path(RUN_TMP_PATH)
-	var run_abs: String = ProjectSettings.globalize_path(RUN_PATH)
-	var bak_abs: String = ProjectSettings.globalize_path(RUN_BAK_PATH)
-	var bak2_abs: String = ProjectSettings.globalize_path(RUN_BAK2_PATH)
-	if FileAccess.file_exists(RUN_TMP_PATH):
-		DirAccess.remove_absolute(tmp_abs)
-	if FileAccess.file_exists(RUN_PATH):
-		DirAccess.remove_absolute(run_abs)
-	if FileAccess.file_exists(RUN_BAK_PATH):
-		DirAccess.remove_absolute(bak_abs)
-	if FileAccess.file_exists(RUN_BAK2_PATH):
-		DirAccess.remove_absolute(bak2_abs)
-
-func _backup_corrupt_run() -> void:
-	if not FileAccess.file_exists(RUN_PATH):
-		return
-	var timestamp: int = int(Time.get_unix_time_from_system())
-	var corrupt_path: String = "user://run.corrupt.%d.save" % timestamp
-	var run_abs: String = ProjectSettings.globalize_path(RUN_PATH)
-	var corrupt_abs: String = ProjectSettings.globalize_path(corrupt_path)
-	DirAccess.rename_absolute(run_abs, corrupt_abs)
-
-func _load_run_from_path(path: String, out_payload: Dictionary) -> bool:
-	var file: FileAccess = FileAccess.open(path, FileAccess.READ)
-	if file == null:
-		return false
-	var text: String = file.get_as_text()
-	file.close()
-	var json := JSON.new()
-	var parsed: Variant = json.data if json.parse(text) == OK else null
-	if typeof(parsed) != TYPE_DICTIONARY:
-		return false
-	var data: Dictionary = parsed as Dictionary
-	if not _validate_run_dict(data):
-		return false
-	var version_value: Variant = data.get("schema_version", RUN_SCHEMA_VERSION)
-	if typeof(version_value) != TYPE_INT:
-		return false
-	var from_version: int = int(version_value)
-	if from_version <= 0:
-		from_version = 1
-	if from_version < RUN_SCHEMA_VERSION:
-		data = _migrate_run(data, from_version)
-	var payload_value: Variant = data.get("payload", {})
-	if not (payload_value is Dictionary):
-		return false
-	out_payload.clear()
-	out_payload.merge(payload_value as Dictionary, true)
-	return true
-
-func _validate_run_dict(data: Dictionary) -> bool:
-	if not data.has("schema_version"):
-		return false
-	if typeof(data["schema_version"]) != TYPE_INT:
-		return false
-	if not data.has("payload"):
-		return false
-	if not (data["payload"] is Dictionary):
-		return false
-	return true
-
-func _migrate_run(data: Dictionary, from_version: int) -> Dictionary:
-	var current: Dictionary = data
-	var working_version: int = from_version
-	while working_version < RUN_SCHEMA_VERSION:
-		match working_version:
-			1:
-				current = _migrate_run_v1_to_v2(current)
-			_:
-				break
-		working_version += 1
-	return current
-
-func _migrate_run_v1_to_v2(data: Dictionary) -> Dictionary:
-	return data
+	Checkpoints.new().clear_run()

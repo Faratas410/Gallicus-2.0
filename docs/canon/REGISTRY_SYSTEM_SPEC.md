@@ -454,9 +454,10 @@ for two runs; exit <0.40. Saturation requires all of: fixed signature; three
 stable samples (mean axis distance <0.16 + era*0.02); at least 8/7/6/5 runs in
 eras 0/1/2/3; three distinct fingerprints; three observed path families; three
 consecutive equal ending identities. Fingerprints contain path counts, glory,
-corruption and double count. Identical repetition alone cannot advance.
-These development parameters require human balance and anti-farming validation;
-accelerated fixtures do not certify a 2-4 hour campaign.
+corruption and double count. Identical repetition alone cannot trigger early convergence. Exhaustion
+still ends each Era after 12/11/10/9 qualifying runs respectively.
+Human sessions must verify balance, resistance to farming and the target
+of approximately ten hours of meaningful play.
 
 Silence increments era once and resets era history and ramp. The next three
 runs expose strengths 1/3, 2/3, 1; Quick Cut is blocked in the first two.

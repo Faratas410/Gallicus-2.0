@@ -1,5 +1,12 @@
 # Gallicus Layout Rules
 
+## Incasso e crediti · 12 dicembre 2026
+
+Il foglio della posta ospita le rettifiche sotto la cifra, la quietanza
+fino a tre righe. Conteggio di 0,22 s, importo immediato in Movimento
+ridotto. I crediti del menu riprendono la carta del Banco e Fondamento,
+con pulsante scuro e focus nativo.
+
 Il caso del posto usa un foglio centrato e comandi nativi su ricevute: testo,
 conto, scelte e rinvio devono restare leggibili alle risoluzioni supportate e
 nelle tre lingue. Il focus non deve uscire dalle scelte visibili.

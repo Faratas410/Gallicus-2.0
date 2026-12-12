@@ -26,7 +26,7 @@ Gallicus 1.0 e' una campagna rituale finita:
 - l'Assenza del Registro chiude definitivamente la campagna;
 - nessun New Game+ o postgame riattiva il Registro.
 
-La prima campagna completa ha target operativo di 2-4 ore. Windows x64 e'
+La prima campagna completa ha target operativo di circa 10 ore di gioco significativo. Windows x64 e'
 la superficie di release; italiano, inglese e spagnolo sono lingue di
 prodotto. Questi vincoli guidano produzione e QA senza cambiare ownership,
 determinismo o regole meccaniche canoniche.

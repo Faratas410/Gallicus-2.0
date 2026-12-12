@@ -5,6 +5,14 @@ func _initialize() -> void:
 
 func _run() -> void:
 	var bus := root.get_node("SfxBus")
+	bus._on_crowd_favor_changed({"favor": 1, "note": "up"})
+	bus._on_crowd_favor_changed({"favor": -1, "note": "down"})
+	await create_timer(0.45).timeout
+	if bus._last_cue_ms.has(&"crowd_favor_up") or not bus._last_cue_ms.has(&"crowd_favor_down"):
+		push_error("AUDIO_SHUTDOWN: obsolete crowd reaction or missing final reaction")
+		quit(1)
+		return
+	bus.stop_all()
 	bus.play_cue(&"coins_gain")
 	bus._play_later(&"crowd_triumph", 0.08)
 	var players: Array = bus.get("_players")

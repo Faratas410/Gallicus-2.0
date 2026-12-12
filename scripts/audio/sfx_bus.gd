@@ -6,9 +6,9 @@ const POOL_SIZE: int = 6
 const HOVER_INTERVAL_MS: int = 120
 # Files are levelled by family in tools/audio/compose.py; these gains only trim.
 const CUE_VOLUME_DB: Dictionary = {
-	&"button_hover": -11.0,
+	&"button_hover": -15.0,
 	&"button_click": -11.0,
-	&"cursor_move": -11.0,
+	&"cursor_move": -15.0,
 	&"cursor_select": -11.0,
 	&"player_damage": -11.0,
 	&"enemy_hit": -12.0,
@@ -107,6 +107,7 @@ var _last_hover_ms: int = -120
 var _last_favor: int = 0
 var _last_cue_ms: Dictionary = {}
 var _silence_generation: int = 0
+var _crowd_revision := 0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -144,6 +145,7 @@ func _exit_tree() -> void:
 
 func stop_all() -> void:
 	_silence_generation += 1
+	_last_cue_ms.clear()
 	for player: AudioStreamPlayer in _players:
 		player.stop()
 		player.stream = null
@@ -256,6 +258,7 @@ func _on_crowd_favor_changed(payload: Dictionary) -> void:
 	var previous: int = _last_favor
 	_last_favor = favor
 	if not moved:
+		_crowd_revision += 1
 		return
 	var cue: StringName = &""
 	if event == "triumph":
@@ -266,8 +269,20 @@ func _on_crowd_favor_changed(payload: Dictionary) -> void:
 		cue = &"crowd_favor_up"
 	elif favor < previous:
 		cue = &"crowd_favor_down"
-	if cue != &"":
+	# A reversal during the response delay supersedes the pending murmur.
+	# Triumphs and riots remain distinct outcomes and take precedence.
+	if cue == &"":
+		return
+	_crowd_revision += 1
+	if event in ["triumph", "riot"]:
 		_play_later(cue, CROWD_REACTION_DELAY)
+		return
+	var revision := _crowd_revision
+	var generation := _silence_generation
+	await get_tree().create_timer(CROWD_REACTION_DELAY).timeout
+	if revision == _crowd_revision and generation == _silence_generation and is_inside_tree():
+		if not _played_recently([&"crowd_triumph", &"crowd_riot", cue], 650):
+			play_cue(cue)
 
 func _on_ledger_changed(payload: Dictionary) -> void:
 	var delta: int = int(payload.get("delta", 0))

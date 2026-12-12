@@ -15,6 +15,7 @@ var active := false
 var pressure := 0
 var saved_hud: Dictionary = {}
 var choices: HBoxContainer
+var breakdown: Label
 var caption: Label
 var context: Label
 var bando: Label
@@ -50,6 +51,9 @@ func _ready() -> void:
 	move_child(amount_paper, 1)
 	voice_paper = _paper()
 	caption = _label("StakeCaption", 20)
+	breakdown = _label("ReceiptBreakdown", 16)
+	breakdown.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_ink(breakdown)
 	context = _label("ArenaContext", 15)
 	bando = _label("BandoContext", 15)
 	purse = _label("CoinContext", 15)
@@ -175,14 +179,22 @@ func present_payload(meta: Dictionary) -> void:
 		count_tween.kill()
 	stake.text = str(amount)
 	stake.add_theme_color_override("font_color", IVORY)
-	if not ui.call("_is_reduced_motion"):
+	if amount > 0 and not ui.call("_is_reduced_motion"):
 		count_tween = create_tween()
-		count_tween.tween_method(func(value: float) -> void: stake.text = str(roundi(value)), 0.0, float(amount), 0.45).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		count_tween.tween_method(func(value: float) -> void: stake.text = str(roundi(value)), 0.0, float(amount), 0.22).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	caption.text = tr("Gloria in posta")
 	ui.get("push_luck_title").text = tr("Quanto vale fermarsi?")
 	ui.get("push_luck_audience_reason").text = str(meta.get("state_line", ""))
 	voice_name.text = tr("VESSA, AL BANCO")
-	voice.text = tr("Posso scriverle adesso. Dopo, chissà. Anche lo zero si scrive.") if not bool(meta.get("cashout_locked", false)) else tr("Il banco è qui. Il permesso, oggi, lo tiene la gradinata.")
+	var receipt: Dictionary = meta.get("receipt_preview", {})
+	var adjustments: Array[String] = []
+	if int(receipt.get("withheld", 0)) > 0:
+		adjustments.append(tr("Folla −%d") % int(receipt.withheld))
+	if int(receipt.get("bonus", 0)) > 0:
+		adjustments.append(tr("Bonus +%d") % int(receipt.bonus))
+	breakdown.text = "  ·  ".join(adjustments)
+	breakdown.visible = not bool(meta.get("cashout_locked", false)) and not adjustments.is_empty()
+	voice.text = _receipt_voice(meta)
 	pressure = int(ui.get("_escalation_level"))
 	if pending_outcome >= 0:
 		atmosphere.call("present_outcome", pending_outcome == 1)
@@ -191,6 +203,19 @@ func present_payload(meta: Dictionary) -> void:
 	refresh_buttons()
 	_layout()
 	_settle_layout()
+
+func _receipt_voice(meta: Dictionary) -> String:
+	if bool(meta.get("cashout_locked", false)):
+		return tr("Il banco è qui. Il permesso, oggi, lo tiene la gradinata.")
+	var preview: Dictionary = meta.get("receipt_preview", {})
+	var gap := int(preview.get("bando_gap", -1))
+	if gap == 0:
+		return tr("Incassa ora e il bando è tuo.")
+	if gap > 0:
+		return tr("Orvo legge la quietanza. Gloria mancante: %d.") % gap
+	if preview.get("ledger_closed", false):
+		return tr("Il conto è chiuso. Resta la Gloria.")
+	return tr("Posso scriverle adesso. Dopo, chissà. Anche lo zero si scrive.")
 
 func _settle_layout() -> void:
 	await get_tree().process_frame
@@ -329,7 +354,7 @@ func _layout() -> void:
 	var h := size.y / factor
 	_place(get_node(ROOT_PATH), Rect2(0, 0, w, h))
 	_place(atmosphere, Rect2(0, 0, w, h))
-	for label in [caption, context, bando, purse, voice, voice_name, chain, pressure_label]:
+	for label in [caption, breakdown, context, bando, purse, voice, voice_name, chain, pressure_label]:
 		label.add_theme_font_size_override("font_size", roundi(float(label.get_meta("base_size")) * factor))
 	_place(context, Rect2(36, 18, 175, 30))
 	_place(bando, Rect2(230, 18, w - 700, 52))
@@ -351,6 +376,7 @@ func _layout() -> void:
 	stake.add_theme_font_override("font", TYPE)
 	stake.add_theme_font_size_override("font_size", roundi(font_size * factor))
 	_place(caption, Rect2(150, 232, 250, 30))
+	_place(breakdown, Rect2(142, 327, 266, 28))
 	_place(chain, Rect2(340, 225, 230, 46))
 	_place(get_node(ROOT_PATH + "Lbl_PUSH_YOUR_LUCK_BODYPanel"), Rect2(150, 329, 250, 27))
 	Kit.apply_label(ui.get("push_luck_info"), &"body")
@@ -399,7 +425,7 @@ func _layout_cards() -> void:
 		var taken := key == "cashout" and bool(button.get_meta(&"registry_receipt_taken", false))
 		if taken: note_rect = Rect2(left, 84, text_width, 78)
 		_place(title, title_rect)
-		title.text = tr("Prendi la quietanza") if key == "cashout" else tr("Raddoppia") if seal else tr("Ricevi il marchio")
+		title.text = tr("Prendi la quietanza") if key == "cashout" else tr("Rilancia") if seal else tr("Ricevi il marchio")
 		title.add_theme_font_override("font", TYPE)
 		title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		title.add_theme_font_size_override("font_size", roundi((22 if dense else 24) * factor))

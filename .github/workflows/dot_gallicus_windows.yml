@@ -1,0 +1,70 @@
+name: Gallicus Windows candidate check
+
+on:
+  push:
+    branches:
+      - Dot/gallicus-verifica-windows
+    paths:
+      - .github/workflows/dot_gallicus_windows.yml
+
+permissions:
+  contents: read
+
+jobs:
+  windows-headless:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    env:
+      CANDIDATE_SHA: d1eccfebe35b1f09d2240f8f0362228e102defa8
+      GODOT_WINDOWS_SHA256: 731980f9608d61333e5baf54a2ef17210acc7a538446c0cb9969f002aca1e953
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: d1eccfebe35b1f09d2240f8f0362228e102defa8
+          persist-credentials: false
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install verified Godot 4.7.2 and check candidate
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $head = (git rev-parse HEAD).Trim()
+          if ($LASTEXITCODE -ne 0 -or $head -ne $env:CANDIDATE_SHA) { throw 'Unexpected candidate SHA' }
+          Write-Host "Candidate: $head on $env:RUNNER_OS"
+          $zip = Join-Path $env:RUNNER_TEMP 'godot-4.7.2.zip'
+          $unpacked = Join-Path $env:RUNNER_TEMP 'godot-4.7.2'
+          $download = 'https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_win64.exe.zip'
+          Invoke-WebRequest -Uri $download -OutFile $zip
+          $actual = (Get-FileHash -Path $zip -Algorithm SHA256).Hash
+          if ($actual -ne $env:GODOT_WINDOWS_SHA256) { throw 'Godot archive hash mismatch' }
+          Expand-Archive -LiteralPath $zip -DestinationPath $unpacked
+          $bins = @(Get-ChildItem -LiteralPath $unpacked -Filter 'Godot_v4.7.2-stable_win64_console.exe' -Recurse -File)
+          if ($bins.Count -ne 1) { throw 'Expected one Godot console executable' }
+          $version = & $bins[0].FullName --version
+          if ($LASTEXITCODE -ne 0 -or $version -notmatch '^4\.7\.2\.stable') { throw "Unexpected Godot version: $version" }
+          Write-Host "Godot: $version"
+          "GALLICUS_GODOT=$($bins[0].FullName)" >> $env:GITHUB_ENV
+      - name: Import assets
+        shell: pwsh
+        run: |
+          python scripts/ci/run_godot_import.py --godot-bin "$env:GALLICUS_GODOT"
+          exit $LASTEXITCODE
+      - name: Check save recovery and autosave feedback
+        shell: pwsh
+        run: |
+          python scripts/ci/run_cp02_runtime_contract.py --godot-bin "$env:GALLICUS_GODOT"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python scripts/ci/run_audit_runtime_contract.py --godot-bin "$env:GALLICUS_GODOT"
+          exit $LASTEXITCODE
+      - name: Check Quietanza, campaign echoes and terminal restart
+        shell: pwsh
+        run: |
+          $out = Join-Path $env:RUNNER_TEMP 'gallicus-windows-campaign'
+          python scripts/ci/run_campaign_runtime_contract.py --godot-bin "$env:GALLICUS_GODOT" --output-dir "$out"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (-not (Select-String -Quiet -SimpleMatch 'QUIETANZA_UI_CONTRACT_OK' (Join-Path $out 'quietanza_ui.log'))) { throw 'Quietanza marker missing' }
+          if (-not (Select-String -Quiet -SimpleMatch 'CAMPAIGN_GESTURE_ECHO_ONCE_OK' (Join-Path $out 'campaign_gesture_echo_once.log'))) { throw 'Campaign echo marker missing' }
+          Write-Host 'QUIETANZA_UI_CONTRACT_OK'
+          Write-Host 'CAMPAIGN_GESTURE_ECHO_ONCE_OK'

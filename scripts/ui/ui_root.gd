@@ -334,6 +334,7 @@ var bando_bar: ProgressBar = null
 var bando_body: Label = null
 var bando_note: Label = null
 var _bando_view: Dictionary = {}
+var _bando_receipt_preview: Dictionary = {}
 var scars_label: Label = null
 var scars_detail_panel: Control = null
 var scars_detail_text: RichTextLabel = null
@@ -451,6 +452,7 @@ var _lbl_intro_body: Label = null
 var _lbl_intro_body_stake: Label = null
 var _lbl_intro_footer: Label = null
 
+var _checkpoint_save_failed := false
 var scar_popup_panel: Control = null
 var scar_popup: RichTextLabel = null
 
@@ -458,6 +460,7 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_run_manager_port = RunManagerUiPort.new(get_tree())
 	_bind_scene_nodes()
+	GameEvents.run_checkpoint_save_status_changed.connect(_on_run_checkpoint_save_status_changed)
 	_impact = ImpactFeedbackScript.new()
 	_impact.name = "ImpactFeedback"
 	add_child(_impact)
@@ -775,6 +778,9 @@ func _verify_phase_paths() -> void:
 
 func show_phase(phase: int) -> void:
 	_last_shown_phase = phase
+	if phase != RunPhaseContract.PUSH_YOUR_LUCK and not _bando_receipt_preview.is_empty():
+		_bando_receipt_preview.clear()
+		_render_bando_panel()
 	if _phase_node_map.is_empty():
 		push_error("UI: missing phase mapping for %s" % RunPhaseContract.get_phase_name(phase))
 		return
@@ -2354,10 +2360,20 @@ func _render_bando_panel() -> void:
 	var status: String = str(_bando_view.get("status", ""))
 	var quota: int = maxi(int(_bando_view.get("quota", 0)), 1)
 	var posta: int = int(_bando_view.get("posta", 0))
+	var deadline: int = int(_bando_view.get("deadline", 0))
+	# Keep the quoted net while this exact offer is on screen, even if the
+	# general Bando status refreshes separately with the gross stake.
+	var quoting := status == "open" and _last_shown_phase == RunPhaseContract.PUSH_YOUR_LUCK \
+		and int(_bando_receipt_preview.get("quota", -1)) == quota \
+		and int(_bando_receipt_preview.get("deadline", -1)) == deadline \
+		and int(_bando_receipt_preview.get("arena", -1)) == int(_bando_view.get("arena", 0))
+	var displayed: int = int(_bando_receipt_preview.get("total", posta)) if quoting else posta
 	if bando_bar != null:
 		bando_bar.max_value = float(quota)
-		bando_bar.value = float(quota if status == "closed" else mini(posta, quota))
-	if bando_body != null and bool(_bando_view.get("last", false)) and status != "open":
+		bando_bar.value = float(quota if status == "closed" else mini(displayed, quota))
+	if bando_body != null and quoting:
+		bando_body.text = tr("Quietanza %d/%d Gloria · Entro arena %d") % [displayed, quota, deadline]
+	elif bando_body != null and bool(_bando_view.get("last", false)) and status != "open":
 		# The status sign holds one short line; the dossier tells Lauro's part.
 		bando_body.text = tr("Ultimo bando: chiuso.") if status == "closed" else tr("Ultimo bando: mancato.")
 	elif bando_body != null:
@@ -3260,17 +3276,16 @@ func _apply_push_luck_payload(payload: RunUiPayload) -> void:
 			push_luck_double_note.text = _format_double_note(double_next_stake_glory, double_pressure_delta)
 			push_luck_double_note.visible = true
 	var receipt: Dictionary = meta.get("receipt_preview", {})
+	_bando_receipt_preview = {}
+	if not cashout_locked and int(receipt.get("bando_gap", -1)) >= 0:
+		_bando_receipt_preview = receipt.duplicate()
+		_bando_receipt_preview["arena"] = int(meta.get("arena_index", 0))
 	_render_bando_panel()
-	if not cashout_locked and int(receipt.get("bando_gap", -1)) >= 0 and bando_body != null:
-		if bando_bar != null:
-			bando_bar.value = mini(int(receipt.total), int(receipt.quota))
-		bando_body.text = tr("Quietanza %d/%d Gloria · Entro arena %d") % [int(receipt.total), int(receipt.quota), int(receipt.deadline)]
 	_set_push_luck_modal(true)
 	_refresh_push_luck_button_visuals()
 	push_luck_panel.call("present_payload", meta)
 
 func _on_push_luck_closed() -> void:
-	_render_bando_panel()
 	_reset_pyl_lock_state()
 	_set_push_luck_modal(false)
 
@@ -4461,6 +4476,9 @@ func _set_intermediate_choice_modal(active: bool) -> void:
 		call_deferred("_focus_first_available", [intermediate_choice_placa_button, intermediate_choice_provoca_button])
 
 func _set_push_luck_modal(active: bool) -> void:
+	if not active:
+		_bando_receipt_preview.clear()
+		_render_bando_panel()
 	if push_luck_panel != null:
 		push_luck_panel.call("set_manifesto_active", active)
 	if active:
@@ -4520,6 +4538,9 @@ func _notification(what: int) -> void:
 		# The dossier (and Lauro's strophe) is composed text: rebuild it in the new language.
 		if game_over_modal != null and game_over_modal.visible:
 			_refresh_verdict_panel()
+
+func _on_run_checkpoint_save_status_changed(failed: bool) -> void:
+	_checkpoint_save_failed = failed
 
 func _on_settings_changed(payload: Dictionary) -> void:
 	_update_escalation_bar()

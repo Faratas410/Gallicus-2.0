@@ -16,6 +16,9 @@ risoluzioni maggiori; la scala non aggiunge animazioni o nuove decisioni.
 ## Incasso/Rilancio dopo la revisione utente
 
 Quietanza massima 360 x 180 px a 720p; testo con 24 px di margine laterale.
+La fascia del Bando conserva l'anteprima netta della Quietanza quando lo
+stesso Bando riceve un aggiornamento della posta lorda. Mostra il dato
+ordinario appena l'offerta si chiude, è bloccata o il Bando è scaduto.
 Rilancio su cartiglio distinto dal sigillo, con tutti gli effetti leggibili.
 Importo a 42 px adattabile, Vessa e banco in un unico sprite poggiato sul
 parapetto. Il timbro registrato ha spazio sotto le conseguenze. Dettagli:

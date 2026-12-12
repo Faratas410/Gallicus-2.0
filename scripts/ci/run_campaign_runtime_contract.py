@@ -83,6 +83,22 @@ def main() -> int:
     if ledger_check.returncode != 0 or "LEDGER_SETTLEMENT_CONTRACT_OK" not in ledger_log or "ERROR:" in ledger_log:
         print(ledger_log)
         return 1
+    for name, marker in (
+        ("quietanza_ui", "QUIETANZA_UI_CONTRACT_OK"),
+        ("campaign_gesture_echo_once", "CAMPAIGN_GESTURE_ECHO_ONCE_OK"),
+    ):
+        case_dir = Path(tempfile.mkdtemp(prefix=f"{name}_profile_", dir=output))
+        case_environment = {**env, **{key: str(case_dir) for key in ("APPDATA", "LOCALAPPDATA", "XDG_DATA_HOME")}}
+        case_result = subprocess.run(
+            [str(Path(args.godot_bin).resolve()), "--headless", "--audio-driver", "Dummy",
+             "--path", str(ROOT), "--script", f"res://scripts/ci/{name}_contract.gd"],
+            cwd=ROOT, env=case_environment, capture_output=True, text=True, timeout=30,
+        )
+        case_output = case_result.stdout + case_result.stderr
+        (output / f"{name}.log").write_text(case_output, encoding="utf-8")
+        if case_result.returncode != 0 or marker not in case_output or "ERROR:" in case_output:
+            print(case_output)
+            return 1
     case_profile = Path(tempfile.mkdtemp(prefix="seat_profile_", dir=output))
     case_env = env.copy()
     case_env["APPDATA"] = str(case_profile)

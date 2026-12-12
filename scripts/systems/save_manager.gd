@@ -332,6 +332,20 @@ func get_seat_copy_era() -> int:
 		load_profile()
 	return int(_meta.get("seat_copy_era", -1))
 
+func has_answered_campaign_gesture_echo(slot: int) -> bool:
+	if slot < 0 or slot >= 6:
+		return false
+	if not _profile_loaded:
+		load_profile()
+	return (int(_meta.get("campaign_gesture_echo_mask", 0)) & (1 << slot)) != 0
+
+func mark_campaign_gesture_echo_answered(slot: int) -> void:
+	if slot < 0 or slot >= 6 or has_answered_campaign_gesture_echo(slot):
+		return
+	_meta["campaign_gesture_echo_mask"] = int(_meta.get("campaign_gesture_echo_mask", 0)) | (1 << slot)
+	_profile_dirty = true
+	save_profile()
+
 func get_seat_copy_echoed() -> bool:
 	if not _profile_loaded:
 		load_profile()
@@ -719,6 +733,7 @@ func _get_default_meta() -> Dictionary:
 		"seat_copy": "",
 		"seat_copy_era": -1,
 		"seat_copy_echoed": false,
+		"campaign_gesture_echo_mask": 0,
 		"bando_step": 0,
 		"bando_acclaim": false,
 		"gesta_best": {"glory": 0, "arenas": 0},
@@ -837,6 +852,9 @@ func _load_meta_from_profile(data: Dictionary) -> void:
 	else:
 		needs_save = true
 	var sanitized: Dictionary = _get_default_meta()
+	var echo_mask: Variant = meta_value.get("campaign_gesture_echo_mask", 0)
+	if (echo_mask is int or echo_mask is float) and echo_mask >= 0 and echo_mask <= 63 and echo_mask == floorf(float(echo_mask)):
+		sanitized["campaign_gesture_echo_mask"] = int(echo_mask)
 	var evolution: Variant = meta_value.get("registry_evolution", {})
 	sanitized["registry_evolution"] = RegistryEvolutionScript.sanitize(evolution if evolution is Dictionary else {})
 	if evolution != sanitized["registry_evolution"]:

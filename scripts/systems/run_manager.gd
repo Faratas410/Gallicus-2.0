@@ -2356,8 +2356,10 @@ func _autosave_run_checkpoint(flow_step: StringName, bet_id: StringName) -> void
 	runtime_fields["scars"] = _serialize_run_scars(_run_state.scars)
 	runtime_fields["pacts_log"] = pacts_log
 	runtime_fields["scars_detail"] = _serialize_scars_detail()
-	if not _save_system.save_run_payload(_save_continue_boundary.build_save_payload(_run_state, runtime_fields)):
+	var saved := _save_system.save_run_payload(_save_continue_boundary.build_save_payload(_run_state, runtime_fields))
+	if not saved:
 		push_warning("RUN_WRITE_FAILED: checkpoint not updated")
+	GameEvents.run_checkpoint_save_status_changed.emit(not saved)
 
 func _apply_run_save_payload(payload: Dictionary) -> bool:
 	_closure_ending_id = &""
@@ -2444,6 +2446,7 @@ func _reject_invalid_continue_payload(reason: String) -> void:
 		GameEvents.continue_rejected.emit(final_reason)
 
 func _resume_run_from_save(flow_step: StringName, bet_id: StringName) -> void:
+	GameEvents.run_checkpoint_save_status_changed.emit(false)
 	_emit_crowd_favor("", "")
 	_emit_ledger("", 0)
 	_emit_bando("")
@@ -3586,6 +3589,8 @@ func _apply_intermediate_choice(choice_id: String) -> void:
 	var normalized_choice: String = choice_id.strip_edges().to_lower()
 	if normalized_choice != "placa" and normalized_choice != "provoca":
 		return
+	if _run_state.arena_index == 1 and _run_state.campaign_gesture_echo_slot >= 0:
+		SaveManager.mark_campaign_gesture_echo_answered(_run_state.campaign_gesture_echo_slot)
 	_waiting_for_intermediate_choice = false
 	if _run_state.crowd_intent == "":
 		_start_crowd_exchanges()
@@ -3868,6 +3873,8 @@ func _apply_intermediate_loss_penalty_if_needed() -> void:
 
 # FLOW ANCHOR hookup: see POST-BET SEQUENCE section.
 func _open_intermediate_choice(bet_id: StringName) -> void:
+	if _run_state.campaign_gesture_echo_slot < 0 and _can_present_campaign_gesture_echo() and not _campaign_gesture_echo().is_empty():
+		_run_state.campaign_gesture_echo_slot = _campaign_gesture_echo_slot()
 	_run_state.intermediate_pending_bet_id = bet_id
 	if _run_state.crowd_intent == "":
 		_start_crowd_exchanges()
@@ -4631,20 +4638,31 @@ func get_character_dialogue(context: String) -> Array[String]:
 		for line: String in catalog.SEAT_COPY_EXCHANGES[copy_choice]:
 			remembered.append(line)
 		return remembered
-	if not silent and context == "gesture" and _run_state.arena_index == 1 and _registry_era < 3 and copy_choice == "":
+	if context == "gesture" and _can_present_campaign_gesture_echo():
 		var echo := _campaign_gesture_echo()
 		if not echo.is_empty():
 			return echo
 	return catalog.lines(context, posmod(_run_state.run_seed, variants) + _run_state.arena_index, _registry_effect_progress() >= 2.0, silent)
 
-# Replace one ordinary exchange at each milestone, only after the scene it
-# recalls. Reopening the same checkpoint never draws again or consumes a flag.
+func _can_present_campaign_gesture_echo() -> bool:
+	return can_start_run() and not _run_state.registry_silence_active and _run_state.arena_index == 1 \
+		and _registry_era < 3 and SaveManager.get_seat_copy() == ""
+
+func _campaign_gesture_echo_slot() -> int:
+	var evidence := int(SaveManager.get_registry_evolution().era_runs)
+	return _registry_era * 2 + (1 if evidence == 8 else 0) if evidence in [4, 8] else -1
+
+# Remember the answered milestone in the profile; the active checkpoint
+# carries its own slot so reopening that percorso still presents the same text.
 func _campaign_gesture_echo() -> Array[String]:
 	const Characters = preload("res://scripts/content/arena_characters.gd")
 	var result: Array[String] = []
-	var evidence := int(SaveManager.get_registry_evolution().era_runs)
-	if evidence not in [4, 8] or SaveManager.has_seen_campaign_dialogue("departure"):
+	var slot := _campaign_gesture_echo_slot()
+	if slot < 0 or SaveManager.has_seen_campaign_dialogue("departure"):
 		return result
+	if _run_state.campaign_gesture_echo_slot != slot and SaveManager.has_answered_campaign_gesture_echo(slot):
+		return result
+	var evidence := 8 if slot % 2 == 1 else 4
 	var choice := str(SaveManager.get_seat_case().choice)
 	var source := Characters.EARLY_ECHOES
 	var prerequisite := "first_strophe"

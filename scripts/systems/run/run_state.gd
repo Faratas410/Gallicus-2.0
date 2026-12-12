@@ -115,6 +115,7 @@ var seat_inquiry_deferred: bool = false
 var seat_copy_deferred: bool = false
 # This percorso's first arena recalls where the seat annotation went (once per campaign).
 var seat_copy_echo: bool = false
+var campaign_gesture_echo_slot: int = -1
 # Campaign scenes dismissed at this percorso's entry: a seat step recall opens
 # only an entry that has not told another scene yet.
 var campaign_scenes_heard: Array[String] = []
@@ -254,6 +255,7 @@ func reset() -> void:
 	seat_inquiry_deferred = false
 	seat_copy_deferred = false
 	seat_copy_echo = false
+	campaign_gesture_echo_slot = -1
 	campaign_scenes_heard = []
 	bando_quota = 0
 	bando_deadline = 0
@@ -373,6 +375,7 @@ func to_dict() -> Dictionary:
 		"seat_inquiry_deferred": seat_inquiry_deferred,
 		"seat_copy_deferred": seat_copy_deferred,
 		"seat_copy_echo": seat_copy_echo,
+		"campaign_gesture_echo_slot": campaign_gesture_echo_slot,
 		"campaign_scenes_heard": campaign_scenes_heard.duplicate(),
 		"bando_quota": bando_quota,
 		"bando_deadline": bando_deadline,
@@ -493,6 +496,10 @@ func from_dict(d: Dictionary) -> void:
 	seat_inquiry_deferred = d.get("seat_inquiry_deferred", false) is bool and bool(d.get("seat_inquiry_deferred", false))
 	seat_copy_deferred = d.get("seat_copy_deferred", false) is bool and bool(d.get("seat_copy_deferred", false))
 	seat_copy_echo = d.get("seat_copy_echo", false) is bool and bool(d.get("seat_copy_echo", false))
+	var echo_slot: Variant = d.get("campaign_gesture_echo_slot", -1)
+	campaign_gesture_echo_slot = -1
+	if (echo_slot is int or echo_slot is float) and echo_slot in [0, 1, 2, 3, 4, 5]:
+		campaign_gesture_echo_slot = int(echo_slot)
 	campaign_scenes_heard = []
 	var heard: Variant = d.get("campaign_scenes_heard", [])
 	if heard is Array:

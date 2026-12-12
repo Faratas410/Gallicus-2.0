@@ -1018,3 +1018,23 @@ runtime contract e smoke `KEYBOARD_FULL_RUN` verdi; `test_ui_motion_contract`
 ora vieta la scala hover del menu e richiede la guardia del tween d'accento.
 La revisione visiva a 720p/1080p (catture kit/counter, campionario sezione 5)
 resta da eseguire in locale: il pass non e' validato finche' non e' fatta.
+
+### Riscontro di mancato salvataggio del percorso
+
+Il contratto runtime Audit blocca il file temporaneo e separatamente la
+rinomina finale in un profilo isolato. Verifica che il checkpoint precedente
+resti leggibile e che la fascia dell'arena mostri l'avviso nelle tre lingue.
+Un salvataggio riuscito o la ripresa di un checkpoint valido azzera l'avviso.
+L'avviso non blocca il gioco e non modifica il percorso di recupero.
+
+### Ripresa di Quietanza e ricordi di campagna
+
+Il contratto campagna confronta posta 24, trattenuta 5, quota 30 e saldo +6
+prima della scelta, dopo un evento Bando, dopo Continua e all'incasso.
+Controlla anche scadenza, blocco e rimozione del checkpoint concluso.
+
+Due percorsi brevi alla soglia di quattro prove verificano che il ricordo
+resti uguale tornando allo stesso checkpoint e che non torni in un nuovo
+percorso dopo una risposta. Il profilo conserva solo le soglie gia' risposte;
+i checkpoint precedenti senza indicatore restano compatibili. Il ricordo non
+conta come scena e non modifica il conteggio delle prove.

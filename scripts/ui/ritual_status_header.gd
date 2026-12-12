@@ -15,6 +15,7 @@ var bando: Label
 var crowd: Label
 var scars: Button
 var scar_count: Label
+var checkpoint_warning: Label
 var captions: Dictionary[String, Label] = {}
 var factor := 1.0
 var _pressure_level := 0
@@ -36,6 +37,11 @@ func _ready() -> void:
 	bando = _label(INK)
 	crowd = _label()
 	scar_count = _label(INK)
+	checkpoint_warning = _label(Color("ffe7bd"))
+	checkpoint_warning.name = "CheckpointSaveWarning"
+	checkpoint_warning.add_theme_color_override("font_outline_color", Color("251510"))
+	checkpoint_warning.add_theme_constant_override("outline_size", 6)
+	checkpoint_warning.hide()
 	for key: String in ["ARENA", "CATENA", "DENARI", "FAVORE", "SEGNI"]:
 		captions[key] = _label(INK if key == "SEGNI" else IVORY)
 	bando.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -105,6 +111,7 @@ func _layout() -> void:
 	_place(captions["SEGNI"], Rect2(1158, 58, 87, 25), 17)
 	_place(scar_count, Rect2(1158, 80, 87, 42), 34)
 	_place(scars, Rect2(1138, 12, 118, 126), 1)
+	_place(checkpoint_warning, Rect2(220, 133, 840, 29), 18)
 	_fitted = ""
 	queue_redraw()
 
@@ -120,6 +127,9 @@ func _process(_delta: float) -> void:
 		_menu = ui.get_parent().get_node("MenuLayer/MainMenu")
 	visible = not _menu.is_visible_in_tree() and not bool(ui.get("_ending_mode_active")) and not ui.get("game_over_panel").is_visible_in_tree()
 	if not visible: return
+	checkpoint_warning.visible = bool(ui.get("_checkpoint_save_failed"))
+	if checkpoint_warning.visible:
+		checkpoint_warning.text = tr("Salvataggio non riuscito. I progressi recenti non sono registrati.")
 	if TranslationServer.get_locale() != _locale:
 		_locale = TranslationServer.get_locale()
 		for key: String in captions:

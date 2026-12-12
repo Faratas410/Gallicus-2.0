@@ -287,6 +287,7 @@ func _check_menu_continue(scene: Node) -> void:
 	_expect(not menu.visible, "resume button did not leave the menu")
 	_expect(int((manager.get("_run_state") as RunState).glory) == saved_glory, "resume button did not restore saved resources")
 	_expect(int((manager.get("_run_state") as RunState).run_seed) == saved_seed, "resume button replaced the saved run")
+	await _check_autosave_feedback(scene, manager)
 	manager.request_quit_to_menu()
 	await process_frame
 	# Valid JSON alone cannot prove a checkpoint is playable. Exercise both
@@ -311,6 +312,58 @@ func _check_menu_continue(scene: Node) -> void:
 	_expect(message.text == str(menu.call("_format_continue_reject_reason", "missing_run_save")), "failed resume lost the actionable save reason")
 	_expect(not resume.visible, "missing save left an available resume action")
 	print("AUDIT_MENU_CONTINUE_OK")
+
+func _check_autosave_feedback(scene: Node, manager: Node) -> void:
+	var checkpoint := ProjectSettings.globalize_path(SaveSystem.RUN_PATH)
+	var temp := ProjectSettings.globalize_path(SaveSystem.RUN_TMP_PATH)
+	var original := FileAccess.get_file_as_string(checkpoint)
+	_expect(not original.is_empty(), "autosave feedback fixture needs a checkpoint")
+	var notice := scene.get_node_or_null("UI/HUD/RitualStatusHeader/CheckpointSaveWarning") as Label
+	var previous_locale := TranslationServer.get_locale()
+	var messages := {
+		"it": "Salvataggio non riuscito. I progressi recenti non sono registrati.",
+		"en": "Could not save. Recent progress has not been saved.",
+		"es": "No se pudo guardar. El progreso reciente no se ha guardado.",
+	}
+	_expect(notice != null and not notice.is_visible_in_tree(), "clean autosave must not show a warning")
+	_expect(DirAccess.make_dir_absolute(temp) == OK, "could not block autosave temporary file")
+	manager.call("_autosave_run_checkpoint", &"BET_OFFER", &"")
+	await process_frame
+	_expect(FileAccess.get_file_as_string(checkpoint) == original, "write failure changed the last checkpoint")
+	for locale: String in messages:
+		TranslationServer.set_locale(locale)
+		await process_frame
+		await process_frame
+		_expect(notice != null and notice.is_visible_in_tree() and notice.text == messages[locale], "failed autosave did not show a localized warning: %s (%s)" % [locale, _autosave_test_state(scene, notice)])
+	TranslationServer.set_locale(previous_locale)
+	_expect(DirAccess.remove_absolute(temp) == OK, "could not unblock autosave temporary file")
+	# Preserve a known-good checkpoint and let the final rename hit a directory.
+	var backup := ProjectSettings.globalize_path(SaveSystem.RUN_BAK_PATH)
+	var file := FileAccess.open(backup, FileAccess.WRITE)
+	_expect(file != null, "could not write backup before testing rename failure")
+	if file == null:
+		return
+	file.store_string(original)
+	file.close()
+	manager.call("_autosave_run_checkpoint", &"BET_OFFER", &"")
+	await process_frame
+	_expect(notice != null and not notice.is_visible_in_tree(), "successful retry left the old warning visible")
+	_expect(DirAccess.remove_absolute(checkpoint) == OK, "could not remove isolated primary")
+	_expect(DirAccess.make_dir_absolute(checkpoint) == OK, "could not block autosave destination")
+	manager.call("_autosave_run_checkpoint", &"BET_OFFER", &"")
+	await process_frame
+	_expect(notice != null and notice.is_visible_in_tree(), "failed final rename did not show the warning")
+	_expect(FileAccess.get_file_as_string(backup) == original, "failed final rename changed the backup")
+	_expect(DirAccess.remove_absolute(checkpoint) == OK, "could not unblock autosave destination")
+	manager.call("_autosave_run_checkpoint", &"BET_OFFER", &"")
+	await process_frame
+	_expect(FileAccess.file_exists(checkpoint) and notice != null and not notice.is_visible_in_tree(), "successful retry did not restore the primary and clear the warning")
+
+
+func _autosave_test_state(scene: Node, notice: Label) -> String:
+	var ui: Node = scene.get_node("UI")
+	return str([notice != null, ui.get("_checkpoint_save_failed"), ui.get("_ending_mode_active"), ui.get("game_over_panel").is_visible_in_tree(), scene.get_node("MenuLayer/MainMenu").is_visible_in_tree(), notice.text if notice != null else "", notice.is_visible_in_tree() if notice != null else false])
+
 
 func _check_contract_readability(scene: Node) -> void:
 	_expect(scene.get_node("RunManager").get_available_level3_pacts() == Catalog.level3_active_bet_ids(), "archive differs from the actual offer catalogue")

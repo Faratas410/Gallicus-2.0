@@ -70,6 +70,7 @@ signal request_continue_run
 signal request_reset_campaign
 signal campaign_reset
 signal continue_rejected(reason: String)
+signal run_checkpoint_save_status_changed(failed: bool)
 signal request_intro_select_bet(bet_id: String)
 signal request_intro_confirm
 signal request_mid_choice_select(index: int)

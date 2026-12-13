@@ -577,6 +577,12 @@ La prova viene dalla viewport/finestra Godot, non dal desktop intero.
 Se il runtime Windows non raggiunge il bootstrap, il job Linux `visual_stage`
 produce l'evidenza canonica mirata. Per OF-11 sono richieste le 36 catture
 `08_dossier_*` del fascicolo.
+Prima di catturare il Registro, lo strumento chiude il prologo e l'eventuale
+foglio del posto tramite i comandi visibili e verifica che siano chiusi.
+La matrice del Marchio mostra temporaneamente la variante con Quietanza
+bloccata. Ripristinata l'offerta, la cattura del fascicolo passa da Incassa
+se disponibile o da Condanna se bloccata. Se la transizione fallisce, la
+prova si interrompe prima di generare immagini del fascicolo.
 Le catture desktop intere non sostituiscono la viewport Godot.
 Il job esegue lo stesso capture tool sotto Xvfb e pubblica l'artifact
 `visual_qa_evidence`. Il profilo manuale `full` conserva la matrice storica:

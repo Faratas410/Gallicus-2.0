@@ -144,6 +144,10 @@ func _run() -> void:
 	await _wait_visible("Main/UI/UI_RunRoot/BettingCircle", true, 4.0)
 	_disable_capture_overrides()
 	await _settle(12)
+	await _dismiss_opening_overlays()
+	if not _failures.is_empty():
+		await _finish_capture_run()
+		return
 	if not targeted_section:
 		await _capture_registry_table_matrix()
 		await _capture("02_register_closed")
@@ -201,14 +205,36 @@ func _run() -> void:
 		await _capture_condemnation_mark_matrix()
 		await _capture_second_incision_matrix()
 
-	await _press_when_ready("Main/UI/UI_RunRoot/Phase_PUSH_YOUR_LUCK/Panel_PUSH_YOUR_LUCK/Box_PUSH_YOUR_LUCK/Box_PUSH_YOUR_LUCK_CHOICES/Box_PUSH_YOUR_LUCK_CHOICE_1/Btn_PUSH_YOUR_LUCK_CONDANNA", 4.0)
+	# Follow the live offer after restoring the illustrative card states.
+	var receipt := get_tree().root.get_node_or_null(RECEIPT_BUTTON_PATH) as Button
+	var exit_path := MARK_BUTTON_PATH if receipt != null and receipt.disabled else RECEIPT_BUTTON_PATH
+	await _press_when_ready(exit_path, 4.0)
 	await _wait_visible("Main/UI/UI_RunRoot/Phase_END_RUN", true, 5.0)
+	if not _failures.is_empty():
+		await _finish_capture_run()
+		return
 	await _settle(240)
 	await _capture_final_dossier_matrix()
 	if not targeted_section:
 		await _capture("08_end_run")
 
 	await _finish_capture_run()
+
+func _dismiss_opening_overlays() -> void:
+	var prologue := _main.get_node("OpeningPrologue")
+	var sheet := prologue.get_node("SeatCase")
+	var deadline := Time.get_ticks_msec() + 5000
+	while bool(prologue.get("_active")) or bool(sheet.get("active")):
+		if Time.get_ticks_msec() >= deadline:
+			_failures.append("Opening dialogue or seat sheet still covers the registry")
+			return
+		for action in ["SkipPrologue", "Btn_Seat_Defer", "Btn_Seat_Continue"]:
+			var button := prologue.find_child(action, true, false) as Button
+			if button != null and button.is_visible_in_tree() and not button.disabled:
+				button.pressed.emit()
+				break
+		await get_tree().process_frame
+	await _settle(4)
 
 func _capture_accessibility_settings_matrix() -> void:
 	var previous_resolution: String = SaveManager.get_window_resolution()
@@ -958,6 +984,17 @@ func _capture_condemnation_mark_matrix() -> void:
 	var previous_note_text: String = note.text
 	var previous_note_visible: bool = note.visible
 
+	# The favorable route normally hides the mark. Stage its locked-receipt
+	# variant only for this matrix, then restore the actual offer.
+	var card := button.get_parent() as Control
+	var receipt := get_tree().root.get_node(RECEIPT_BUTTON_PATH) as Button
+	var previous_receipt_disabled := receipt.disabled
+	var previous_card_visible := card.visible
+	var previous_button_visible := button.visible
+	receipt.disabled = true
+	card.show()
+	button.show()
+	note.show()
 	for locale: String in MARK_LOCALES:
 		TranslationServer.set_locale(locale)
 		await _settle(8)
@@ -989,6 +1026,9 @@ func _capture_condemnation_mark_matrix() -> void:
 			ui_root.call("_apply_push_luck_button_visual", button)
 			await _capture("%s_registered" % prefix, viewport_size)
 
+	receipt.disabled = previous_receipt_disabled
+	card.visible = previous_card_visible
+	button.visible = previous_button_visible
 	button.disabled = previous_disabled
 	note.text = previous_note_text
 	note.visible = previous_note_visible

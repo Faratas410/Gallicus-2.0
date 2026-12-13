@@ -1,0 +1,2 @@
+# Multiline translation keys must match the LF used in GDScript strings.
+assets/i18n/*.csv text eol=lf

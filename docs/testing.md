@@ -406,6 +406,11 @@ Il runner locale e' la fonte unica dell'inventario statico: include ogni
 GameEvents e formato scene. Il contratto CI fallisce se un test presente su
 disco non compare esattamente una volta nel playbook.
 
+I CSV in `assets/i18n/` usano LF anche nei checkout Windows, come stabilito
+in `.gitattributes`. I ritorni a capo interni alle chiavi devono coincidere
+con quelli delle stringhe GDScript. Dopo una modifica ai cataloghi eseguire
+`python scripts/ci/test_i18n_contract.py` e l'import di Godot.
+
 ```powershell
 python scripts/ci/run_testing_playbook.py --godot-bin ".\tools\godot\Godot_v4.7.2-stable_win64_console.exe" --scenario FULL_RUN
 ```

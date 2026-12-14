@@ -380,8 +380,16 @@ def validate_log_text(log_text: str, scenario: str) -> list[str]:
             if "SMOKE:REQ=request_pyl_double" not in log_text:
                 failures.append("missing route request token: request_pyl_double")
         elif scenario == SCENARIO_ROUTE_CASHOUT:
-            if "SMOKE:REQ=request_pyl_cashout" not in log_text:
-                failures.append("missing route request token: request_pyl_cashout")
+            cashout = "SMOKE:REQ=request_pyl_cashout"
+            ending = "SMOKE:MILESTONE=END_RUN"
+            final_quit = "SMOKE:QUIT_REQUESTED reason=smoke_gate_complete"
+            evidence = [line.strip() for line in lines]
+            positions = [
+                evidence.index(marker) if marker in evidence else -1
+                for marker in (cashout, ending, final_quit)
+            ]
+            if not 0 <= positions[0] < positions[1] < positions[2]:
+                failures.append("cashout route requires request, END_RUN and quit in order")
         elif (
             "SMOKE:REQ=request_pyl_double" not in log_text
             and "SMOKE:REQ=request_pyl_cashout" not in log_text

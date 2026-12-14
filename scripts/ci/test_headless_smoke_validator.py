@@ -215,6 +215,19 @@ def main() -> int:
         if route_failures:
             return fail(f"expected {route_scenario} sample log to pass, got: {route_failures}")
 
+    cashout_log = _build_route_log(SCENARIO_ROUTE_CASHOUT, "request_pyl_cashout")
+    request = "SMOKE:REQ=request_pyl_cashout"
+    ending = "SMOKE:MILESTONE=END_RUN"
+    for invalid_log in (
+        cashout_log.replace(request + "\n" + ending, ending + "\n" + request),
+        cashout_log.replace(ending, ending + "_FINAL ending_key=ending_glory"),
+    ):
+        if not any(
+            "cashout route requires" in failure
+            for failure in validate_log_text(invalid_log, SCENARIO_ROUTE_CASHOUT)
+        ):
+            return fail("expected cashout route to reject missing or premature END_RUN")
+
     continuity_failures = validate_log_text(_build_core_continuity_log(), SCENARIO_CORE_CONTINUITY)
     if continuity_failures:
         return fail(f"expected CORE_CONTINUITY sample log to pass, got: {continuity_failures}")

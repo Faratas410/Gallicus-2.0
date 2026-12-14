@@ -74,3 +74,12 @@ These rules apply to all coding agents working in this repository.
 - Suggested command:
   - `rg -n -P "\\x{00C3}|\\x{00C2}|\\x{FFFD}" .`
 - If matches are real encoding errors, correct them and re-run the scan until clean.
+
+<!-- gameforge-session-v1 -->
+## Task completion and temporary files
+
+- Open work never expires. A pause, crash, restart, inactivity, disk pressure, agent change, end of chat or passing test does not authorize cleanup. When uncertain, retain everything. Include the session ID and resume point in the handoff.
+- Isolate temporary attempts per task. When available, run the local GameForge launcher (`..\GameForge Tool\gameforge.cmd`) from the repository root with "apri-sessione". Place each attempt under "temporanei/NAME" in the returned directory. Use "elenca-sessioni" for discovery and "pausa" or "riprendi" with "-Sessione ID" to pause or resume. There is no time or attempt limit. If unavailable or a different location is needed, continue working and track artifacts separately.
+- Only after verified task completion, with no pending review or running job, record findings and preserve useful evidence. Register only your own superseded, reproducible attempts with "registra -Sessione ID -Tentativo NAME". Review "finalizza -Sessione ID", then add "-Applica -Risultato OUTCOME" to close. Verify final outputs and report recovered space and leftovers. If cleanup fails, retain data and report it without blocking delivery.
+- Preserve sources, original assets, saves, required evidence, archives, tools, checkpoints, deliverables, tracked files, .keep, existing or shared data and parallel work. Follow stricter project rules. Never delete in bulk or based on age.
+<!-- /gameforge-session-v1 -->

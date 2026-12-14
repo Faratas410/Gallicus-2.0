@@ -43,3 +43,5 @@ Controllare a 1280×720 e 1920×1080, poi nella finestra 960×540. Provare testi
 ## Consegna attesa da Dot
 
 Per ogni difetto indica commit, profilo isolato, seme quando disponibile, percorso, input, atteso, osservato e gravità. Aggiungi la prova che falliva, la correzione minima, i controlli rieseguiti e una cattura comparabile per i cambi visivi. Aggiorna il documento del dominio interessato. Riporta a parte le decisioni di bilanciamento e i risultati umani ancora mancanti. Il pass si conclude prima della preparazione Steam.
+
+[Cloud handoff · 14 December 2026](HANDOFF_2026-12-14.md)

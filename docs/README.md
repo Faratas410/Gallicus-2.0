@@ -6,6 +6,7 @@
 
 Siamo al **Core Playable Candidate**. La campagna è già percorribile fino alla fine. La prossima decisione è se il rituale si capisce e invita a rigiocare senza che qualcuno lo spieghi. Il [piano attivo](development_plan.md) identifica il candidato, le prove mancanti e le condizioni per proseguire.
 
+- **Per il redesign dopo la prima prova**, seguire il [mandato per Neon](Neon/README.md) e il [registro CP-03](playtest_feedback_log.md). Conservare il profilo 1 come evidenza.
 - **Per CP-03 su Windows**, estrai il pacchetto e apri `AVVIA_CP03.cmd`. Scegli un profilo nuovo per ciascuna prova da 2–3 minuti.
 - **Per giocare dai sorgenti**, apri [PLAYTEST_GALLICUS.cmd](../PLAYTEST_GALLICUS.cmd) e scegli un profilo dedicato. Per una prima esperienza evita i documenti sulla trama.
 - **Per condurre CP-03**, prepara la build identificata, segui la [guida alle prove](playtest_guide.md) e registra le osservazioni nel [diario](playtest_feedback_log.md).

@@ -14,6 +14,7 @@
 
 ## Decisioni operative
 
+- **Dopo la prova 1 · 17 dicembre.** Riapriamo il flusso completo e la sceneggiatura. La difficoltà di capire cosa fare ha priorità sulle precedenti approvazioni visive. [Neon](Neon/README.md) parte dalla prima firma e porta la stessa regia fino all’Assenza. Codex revisiona l’implementazione. Le soluzioni proposte vanno provate. Restano in vigore il canone e le regole del rito.
 - **CP-03 · 17 dicembre.** Tre giri da 2–3 minuti per capire se il ciclo iniziale funziona. Si conserva il ritmo di gioco. Le prove tecniche e di accessibilità si completano a parte. Il tempo di una campagna e la fatica sul lungo periodo restano da misurare con sessioni dedicate.
 
 - **Campagna esistente.** Le autorizzazioni di settembre e ottobre hanno permesso di implementare la struttura e di espanderla. Il prossimo passaggio è il giudizio umano CP-03. La [cronologia](support/cronologia_sviluppo_2026-12-16.md) conserva il precedente congelamento e le eccezioni.

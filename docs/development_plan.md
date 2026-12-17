@@ -2,20 +2,18 @@
 
 ## Stato corrente
 
-**17 dicembre 2026 · Core Playable Candidate · CP-03 aperto.** Il gioco arriva all'Assenza del Registro. Manca una decisione umana sul rituale di base. La priorità è capire se una persona sa perché rischiare, riconosce le conseguenze e sceglie spontaneamente di riprovare.
+**17 dicembre 2026 · Core Playable Candidate · CP-03 aperto, go bloccato.** La prima prova si è interrotta prima della firma. Il giocatore ha segnalato una rottura fra intro, dialogo e scelta e non ha capito cosa fare. La prova non permette ancora di giudicare il rischio o la voglia di ripetere il giro.
 
 | Evidenza | A cosa si riferisce | Cosa resta da fare |
 | --- | --- | --- |
-| Foundation Reset e Object-First Interaction Pass | FR-01 e OF-01…11 chiusi, compresi OF-06, OF-09 e OF-11 | Riprovare la comprensione senza aiuti sul candidato attuale |
-| CP-01 e CP-02 | Stabilità e firma tecnica storiche. Export CP-02 su `51eba5b` | Identificare e provare l'eseguibile destinato alle persone |
-| [CI completa Linux](https://github.com/Faratas410/Gallicus-2.0/actions/runs/49088206065) | `b86d12f`, otto scenari e 289 catture. Il job di gioco è passato al secondo tentativo dopo un arresto in importazione | Conservare il log se l'arresto si ripete. Il risultato appartiene a questo commit |
-| [Consegna successiva](qa/2026-12-14-dot-cashout.md) | Base locale di questa revisione `bb8a694`. Dopo `b86d12f` sono cambiati documenti e validatore dell'incasso. Codice di gioco invariato | Eseguire il profilo completo sul commit scelto per CP-03 |
-| Campagna, contenuti e presentazione | Implementati in misura sufficiente per percorrere la campagna in simulazione | Mancano prove umane registrate, accettazione CS-04 e chiusure successive |
+| Foundation Reset, OF-01…11, CP-01 e CP-02 | Chiusure storiche, incluso export CP-02 su `51eba5b` | Rivedere la leggibilità delle interazioni sul nuovo candidato |
+| [Consegna Dot](qa/2026-12-14-dot-cashout.md) e [Linux full](https://github.com/Faratas410/Gallicus-2.0/actions/runs/50041620603) | Il checkpoint completo è passato sulla base CP-03 `8633875` | Ripetere sul candidato modificato |
+| [CP03-P1](playtest_feedback_log.md) | Windows, profilo 1, prima offerta senza patto attivo | Risolvere il problema Important e riprovare. Campagna completa e CS-04 restano aperti |
 
 ## Prossimo step operativo
 
-1. **Preparare CP-03.** Identificare commit, diff, manifest e hash dell'export Windows x64. Avviare fuori dall'editor su profilo pulito. `PLAYTEST_GALLICUS.cmd` esegue il progetto dai sorgenti con Godot. Registrare separatamente questa prova e quella sull'eseguibile esportato.
-2. **Verificare il candidato.** Sullo stesso commit eseguire il checkpoint Linux `full` tramite `workflow_dispatch`. Conservare esiti di `static_contracts`, `runtime_routes` e `visual_stage`. Seguire il [piano dei test](testing.md) per input, ripresa, lingue e accessibilità.
+1. **Riprogettare il percorso con Neon.** Seguire il [mandato](Neon/README.md). Prima rendere giocabile l’ingresso fino alla risposta della firma. Poi completare rito, campagna, sceneggiatura e rifinitura audiovisiva. Codex revisiona il diff e le prove rispetto alla base. Conservare il profilo 1.
+2. **Identificare e verificare il nuovo candidato.** Registrare commit, diff, manifest e hash dell’export Windows x64. Provare l’EXE fuori dall’editor. Separare le prove da sorgenti con `PLAYTEST_GALLICUS.cmd`. Sullo stesso commit eseguire il checkpoint Linux `full` tramite `workflow_dispatch`. Conservare esiti di `static_contracts`, `runtime_routes` e `visual_stage`. Seguire il [piano dei test](testing.md) per input, ripresa, lingue e accessibilità.
 3. **Osservare tre sessioni da 2–3 minuti.** Verificare il primo giro dalla firma al responso e alla scelta sulla posta. Annotare anche i passaggi non raggiunti. Completare a parte mouse e tastiera, 1280×720 e 1920×1080, IT/EN/ES, movimento ridotto e ripresa. Usare la [guida](playtest_guide.md). Raccogliere anche abbandoni e aiuti nel [registro](playtest_feedback_log.md). La preparazione può procedere mentre gira la CI.
 4. **Registrare la decisione.** Per il go servono le prove tecniche e umane richieste, con esito esplicito. Se il giocatore si blocca, fraintende una scelta decisiva o perde progressi, classificare il problema, correggerlo e ripetere il tratto interessato prima di decidere. In assenza di prove CP-03 resta aperto. Con no-go si torna al nucleo. Con go si passa alla campagna.
 

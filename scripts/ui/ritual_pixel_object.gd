@@ -91,6 +91,11 @@ func _process(_delta: float) -> void:
 func _draw() -> void:
 	# Tile -1 is an inscription on an existing physical support.
 	if tile >= 0:
+		# Opaque parchment backing inside plaques so sunlit arena never bleeds through text.
+		if tile >= 2:
+			draw_rect(Rect2(size * Vector2(0.09, 0.22), size * Vector2(0.82, 0.62)), Palette.IVORY)
+		elif tile == 0:
+			draw_rect(Rect2(size * Vector2(0.14, 0.22), size * Vector2(0.72, 0.62)), Palette.IVORY)
 		var half := ATLAS.get_size() * 0.5
 		draw_texture_rect_region(ATLAS, Rect2(Vector2.ZERO, size), Rect2(Vector2(tile % 2, tile / 2) * half, half))
 	if button == null: return

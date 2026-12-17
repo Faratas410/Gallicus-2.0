@@ -1219,23 +1219,25 @@ func _style_credits_sheet() -> void:
 	Kit.apply_primary_button(credits_back_button)
 
 func _apply_manifesto_skin() -> void:
-	# Unified archway composition: restrained sign under the arch, single clear
-	# entry invitation, and understated typographic utilities on the lower margin.
+	# Soglia dell'arena composition: sign tucked near the keystone of the arch,
+	# open sunlit arena in the center, entry invitation anchored at the lower
+	# threshold, and understated utilities grounded along the bottom margin.
 	var title_panel := get_node_or_null("CenterContainer/MenuVBox/TitlePanel") as Control
 	if title_panel != null:
-		title_panel.custom_minimum_size = Vector2(520, 136)
+		title_panel.custom_minimum_size = Vector2(460, 116)
 	if menu_vbox != null:
-		menu_vbox.custom_minimum_size = Vector2(680, 0)
-		menu_vbox.add_theme_constant_override("separation", 14)
+		menu_vbox.custom_minimum_size = Vector2(700, 640)
+		menu_vbox.alignment = BoxContainer.ALIGNMENT_BEGIN
+		menu_vbox.add_theme_constant_override("separation", 10)
 	var action_space := get_node_or_null("CenterContainer/MenuVBox/ActionSpace") as Control
 	if action_space != null:
-		action_space.custom_minimum_size = Vector2(0, 28)
+		action_space.custom_minimum_size = Vector2(0, 196)
 	var utility_space := get_node_or_null("CenterContainer/MenuVBox/UtilitySpace") as Control
 	if utility_space != null:
-		utility_space.custom_minimum_size = Vector2(0, 74)
+		utility_space.custom_minimum_size = Vector2(0, 128)
 	var utility_row := get_node_or_null("CenterContainer/MenuVBox/UtilityRow") as HBoxContainer
 	if utility_row != null:
-		utility_row.add_theme_constant_override("separation", 18)
+		utility_row.add_theme_constant_override("separation", 16)
 	if tagline_label != null:
 		Kit.apply_body(tagline_label, Palette.IVORY)
 		tagline_label.add_theme_font_size_override("font_size", 18)

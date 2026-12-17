@@ -43,19 +43,21 @@ func setup() -> void:
 	elif kind == "MID_CHOICE":
 		_action(ui.get("intermediate_choice_placa_button"), 2)
 		_action(ui.get("intermediate_choice_provoca_button"), 3)
-		# A parchment voice strip beneath the banner; never a black modal.
-		var voice_support := TextureRect.new()
+		# Opaque parchment voice card beneath the banner; eliminates bleed-through.
+		var voice_support := Panel.new()
 		voice_support.name = "AudienceParchment"
-		var region := AtlasTexture.new()
-		region.atlas = ObjectArt.ATLAS
-		region.region = Rect2(95, 176, 460, 235)
-		voice_support.texture = region
-		voice_support.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		voice_support.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		voice_support.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+		var voice_style := StyleBoxFlat.new()
+		voice_style.bg_color = Color("e7d7b5", 0.96)
+		voice_style.border_color = Color("594738", 0.90)
+		voice_style.border_width_left = 3
+		voice_style.border_width_right = 3
+		voice_style.border_width_top = 2
+		voice_style.border_width_bottom = 3
+		voice_support.add_theme_stylebox_override("panel", voice_style)
 		panel.add_child(voice_support)
 		panel.move_child(voice_support, 0)
-		_place(voice_support, Rect2(325, 92, 630, 118))
+		_place(voice_support, Rect2(315, 86, 650, 122))
 	else:
 		_object(panel, "JudgmentRecord", 2, Rect2(550, 66, 714, 510))
 		_action(ui.get("resolve_ritual_strike_button"), 1)

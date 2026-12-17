@@ -490,8 +490,9 @@ func _check_bet_commit_flow(scene: Node) -> void:
 		circle.open()
 		circle.open_book_button.pressed.emit()
 		await create_timer(0.45).timeout
-		# Pass 2: no preselected promise on entry; focus alone does not select.
+		# Pass 2/3: no preselected promise on entry; both buttons say SCEGLI.
 		_expect(circle.selected_bet_id == &"", "entry preselected a promise before player choice: " + input)
+		_expect(circle.left_sign_button.text == TranslationServer.translate("SCEGLI") and circle.right_sign_button.text == TranslationServer.translate("SCEGLI"), "initial CTA must be SCEGLI on both pages: " + input)
 		var id: String = str(circle.call("_offer_id_at", 0))
 		var right_id: String = str(circle.call("_offer_id_at", 1))
 		var history_before: int = state.bets_history.size()
@@ -499,6 +500,52 @@ func _check_bet_commit_flow(scene: Node) -> void:
 		if input == "intro_alias":
 			events.request_intro_select_bet.emit(id)
 		else:
+			if input == "mouse" and right_id != "":
+				# Codex Pass 2 repro: single click + wait 200ms + system double_click=true
+				# on right signature must NOT submit a bet (request or accept).
+				var requested_bets: Array[String] = []
+				var req_obs: Callable = func(bet_id: String, _stake: int) -> void: requested_bets.append(bet_id)
+				events.request_place_bet.connect(req_obs)
+				var rbtn: Button = circle.right_sign_button
+				for down: bool in [true, false]:
+					var c1 := InputEventMouseButton.new()
+					c1.position = rbtn.get_global_rect().get_center()
+					c1.global_position = c1.position
+					c1.button_index = MOUSE_BUTTON_LEFT
+					c1.pressed = down
+					root.push_input(c1, true)
+				_expect(circle.selected_bet_id == StringName(right_id) and rbtn.text == TranslationServer.translate("FIRMA") and circle.left_sign_button.text == TranslationServer.translate("SCEGLI"), "selecting right did not switch right CTA to FIRMA")
+				await create_timer(0.21).timeout
+				for down: bool in [true, false]:
+					var c2 := InputEventMouseButton.new()
+					c2.position = rbtn.get_global_rect().get_center()
+					c2.global_position = c2.position
+					c2.button_index = MOUSE_BUTTON_LEFT
+					c2.double_click = down
+					c2.pressed = down
+					root.push_input(c2, true)
+				_expect(requested_bets.is_empty() and accepted.is_empty(), "system double_click=true at 200ms committed signature")
+				events.request_place_bet.disconnect(req_obs)
+				# Codex Pass 2 repro: Registro -> Banco -> Menu -> Continua must clear selection.
+				var bbtn: Button = circle.get("_banco_toggle_button")
+				if bbtn != null and bbtn.visible:
+					bbtn.pressed.emit()
+					await process_frame
+				events.request_show_main_menu.emit()
+				await process_frame
+				menu.get("continue_button").pressed.emit()
+				await create_timer(0.45).timeout
+				_expect(circle.selected_bet_id == &"", "Banco -> Menu -> Continua leaked preserved selection")
+				# Parallel path: Registro -> Menu -> Continua must also clear selection.
+				circle.right_select_button.pressed.emit()
+				_expect(circle.selected_bet_id == StringName(right_id), "right select failed before Menu -> Continua")
+				events.request_show_main_menu.emit()
+				await process_frame
+				menu.get("continue_button").pressed.emit()
+				await create_timer(0.45).timeout
+				_expect(circle.selected_bet_id == &"", "Registro -> Menu -> Continua leaked selection")
+				id = str(circle.call("_offer_id_at", 0))
+				right_id = str(circle.call("_offer_id_at", 1))
 			# Verify Tab & Shift+Tab reach Banco and Ascolta (when visible) without altering selection.
 			if input == "keyboard" and right_id != "":
 				circle.left_sign_button.grab_focus()

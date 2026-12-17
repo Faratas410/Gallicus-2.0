@@ -95,6 +95,9 @@ var _last_select_msec: int = 0
 var _pending_sign_button: Button = null
 var _signature_accepted: bool = false
 var _preserved_selection_for_banco: StringName = &""
+var _returning_from_banco: bool = false
+var _swallow_double_click_release: bool = false
+var _ui_scale_factor: float = 1.0
 
 func _ready() -> void:
 	_nodes_ready = true
@@ -138,6 +141,16 @@ func _ready() -> void:
 		var settings_callable: Callable = Callable(self, "_on_settings_changed")
 		if not GameEvents.settings_changed.is_connected(settings_callable):
 			GameEvents.settings_changed.connect(settings_callable)
+	if GameEvents != null and GameEvents.has_signal("request_show_main_menu"):
+		GameEvents.request_show_main_menu.connect(_clear_banco_preserved_selection)
+	if GameEvents != null and GameEvents.has_signal("run_started"):
+		GameEvents.run_started.connect(_clear_banco_preserved_selection)
+	if GameEvents != null and GameEvents.has_signal("run_ended"):
+		GameEvents.run_ended.connect(_clear_banco_preserved_selection.unbind(2))
+
+func _clear_banco_preserved_selection() -> void:
+	_preserved_selection_for_banco = &""
+	_returning_from_banco = false
 
 func _apply_manifesto_surfaces() -> void:
 	Kit.apply_document(open_book_bg, &"ink")
@@ -302,13 +315,29 @@ func _build_volume_presentation() -> void:
 		Handwriting.apply(label)
 
 func _layout_volume_stage() -> void:
-	var inset: float = preload("res://scripts/ui/ritual_status_header.gd").CONTENT_TOP * minf(size.x / 1280.0, size.y / 720.0)
+	var factor: float = minf(size.x / 1280.0, size.y / 720.0)
+	var factor_changed: bool = not is_equal_approx(factor, _ui_scale_factor)
+	_ui_scale_factor = maxf(factor, 0.5)
+	var inset: float = preload("res://scripts/ui/ritual_status_header.gd").CONTENT_TOP * factor
 	(book_frame.get_parent() as Control).offset_top = inset
 	arena_background.offset_top = inset
 	if banco_title != null:
-		var factor := minf(size.x / 1280.0, size.y / 720.0)
 		banco_title.custom_minimum_size.y = 50 * factor
 		banco_title.add_theme_font_size_override("font_size", roundi(21 * factor))
+	if header_label != null:
+		preload("res://scripts/ui/registry_lettering.gd").apply(header_label, roundi(25 * _ui_scale_factor))
+	if _banco_toggle_button != null:
+		_banco_toggle_button.add_theme_font_size_override("font_size", roundi(15 * _ui_scale_factor))
+	if _selection_prompt != null:
+		_selection_prompt.add_theme_font_size_override("font_size", roundi(15 * _ui_scale_factor))
+	if factor_changed and _nodes_ready:
+		for label: RichTextLabel in [left_contract_label, right_contract_label]:
+			if label != null:
+				var body_px: int = roundi(Handwriting.BODY_SIZE * _ui_scale_factor)
+				for role: String in ["normal_font_size", "bold_font_size", "italics_font_size", "bold_italics_font_size", "mono_font_size"]:
+					label.add_theme_font_size_override(role, body_px)
+		_render_pages()
+		_update_sigilla_state()
 
 func _place_on_book(control: Control, rect: Rect2) -> void:
 	control.set_anchor(SIDE_LEFT, rect.position.x)
@@ -424,6 +453,7 @@ func _on_banco_toggle_pressed() -> void:
 	if _opening_locked or _submit_locked or _awaiting_open_request:
 		return
 	_preserved_selection_for_banco = selected_bet_id
+	_returning_from_banco = false
 	_play_sfx(&"button_click")
 	_show_closed_intro()
 	call_deferred("_focus_open_book")
@@ -474,6 +504,7 @@ func _render_banco() -> void:
 		banco_note.text = note
 
 func set_offers(bets: Array[Dictionary]) -> void:
+	_clear_banco_preserved_selection()
 	_has_authoritative_offer = true
 	var reopen: bool = visible and _nodes_ready
 	if _open_tween != null and _open_tween.is_valid():
@@ -500,6 +531,7 @@ func set_offers(bets: Array[Dictionary]) -> void:
 		_show_closed_intro()
 
 func open() -> void:
+	_clear_banco_preserved_selection()
 	reset()
 	visible = true
 	_show_closed_intro()
@@ -514,6 +546,8 @@ func open() -> void:
 		GameEvents.modal_opened.emit("betting_circle")
 
 func close() -> void:
+	_clear_banco_preserved_selection()
+	_swallow_double_click_release = false
 	if _open_tween != null and _open_tween.is_valid():
 		_open_tween.kill()
 	if _contract_write_tween != null and _contract_write_tween.is_valid():
@@ -615,6 +649,7 @@ func _hide_closed_intro() -> void:
 func _on_open_book_pressed() -> void:
 	if not _awaiting_open_request:
 		return
+	_returning_from_banco = _preserved_selection_for_banco != &""
 	_play_sfx(&"registry_table_open")
 	_awaiting_open_request = false
 	_play_open_animation()
@@ -781,10 +816,10 @@ func _finish_open_animation() -> void:
 	if _selection_prompt != null:
 		_selection_prompt.visible = true
 		_update_selection_prompt()
-	if _preserved_selection_for_banco != &"":
+	if _returning_from_banco and _preserved_selection_for_banco != &"":
 		if _offer_index_of(_preserved_selection_for_banco) >= 0:
 			selected_bet_id = _preserved_selection_for_banco
-		_preserved_selection_for_banco = &""
+	_clear_banco_preserved_selection()
 	_apply_selection_visual()
 	_update_sigilla_state()
 	_set_book_input_enabled(true)
@@ -924,6 +959,19 @@ func restore_focus_preserving_selection() -> void:
 func _input(event: InputEvent) -> void:
 	if not visible or _awaiting_open_request or _opening_locked:
 		return
+	# Consume system-recognized double-clicks (both press and release) on pages
+	# and signature buttons so a double-click never confirms a signature.
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		if event.pressed and event.double_click:
+			for target: Button in [left_sign_button, right_sign_button, left_select_button, right_select_button]:
+				if target != null and target.is_visible_in_tree() and target.get_global_rect().has_point(event.position):
+					_swallow_double_click_release = true
+					get_viewport().set_input_as_handled()
+					return
+		elif not event.pressed and _swallow_double_click_release:
+			_swallow_double_click_release = false
+			get_viewport().set_input_as_handled()
+			return
 	# Prevent held Enter/Space auto-repeat from triggering a second confirm act.
 	if event is InputEventKey and event.echo and (event.is_action("ui_accept") or event.keycode == KEY_ENTER or event.keycode == KEY_KP_ENTER or event.keycode == KEY_SPACE):
 		get_viewport().set_input_as_handled()
@@ -974,9 +1022,9 @@ func _update_selection_prompt() -> void:
 			chosen_name = tr(str(offer.get("name", "")))
 			break
 	if chosen_name == "":
-		_selection_prompt.text = tr("Scegli una pagina per esaminare la firma.")
+		_selection_prompt.text = tr("Scegli una promessa.")
 	else:
-		_selection_prompt.text = tr("Promessa scelta: %s — Premi FIRMA per vincolarti.") % chosen_name
+		_selection_prompt.text = tr("%s — Conferma con FIRMA.") % chosen_name
 
 func _reset_button_state() -> void:
 	left_select_button.disabled = _opening_locked or _betting_circle_options.size() < 1
@@ -1049,14 +1097,15 @@ func _set_promise_signature_state(button: Button, state: StringName) -> void:
 	if button == null:
 		return
 	button.set_meta(PROMISE_SIGNATURE_STATE_META, state)
-	button.text = "FIRMA"
+	var is_ready_to_sign: bool = state == PROMISE_SIGNATURE_STATE_SELECTED or state == PROMISE_SIGNATURE_STATE_SIGNED
+	button.text = tr("FIRMA") if is_ready_to_sign else tr("SCEGLI")
 	# Native accessible text and hit rectangle, with only an ink rule on paper.
 	for style: String in ["normal", "hover", "pressed", "disabled", "focus"]:
 		button.add_theme_stylebox_override(style, StyleBoxEmpty.new())
 	for color: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color", "font_disabled_color"]:
 		button.add_theme_color_override(color, Color("45271c"))
 	button.add_theme_font_override("font", Handwriting.FONT)
-	button.add_theme_font_size_override("font_size", 24)
+	button.add_theme_font_size_override("font_size", roundi(24 * _ui_scale_factor))
 	if button.material == null:
 		button.material = Handwriting.material()
 	button.add_theme_constant_override("outline_size", 0)
@@ -1191,7 +1240,7 @@ func _format_contract_body(title: String, _subtitle: String, doom_text: String, 
 	var lines: Array[String] = []
 	var title_text: String = tr(title.strip_edges())
 	if title_text != "":
-		lines.append("[center]%s[/center]" % Handwriting.heading(title_text, CONTRACT_TITLE_SIZE, CONTRACT_TITLE_COLOR))
+		lines.append("[center]%s[/center]" % Handwriting.heading(title_text, roundi(CONTRACT_TITLE_SIZE * _ui_scale_factor), CONTRACT_TITLE_COLOR))
 	var stake_terms: Dictionary = _stake_terms(bet_id, stake_gain)
 	if not stake_terms.is_empty():
 		var odds_line: String = str(stake_terms.get("odds", ""))
@@ -1274,7 +1323,7 @@ func _stake_terms(bet_id: StringName, stake_gain: int = -1) -> Dictionary:
 	return {"odds": odds, "reward": reward, "holds": holds, "breaks": breaks}
 
 func _contract_heading(text: String, color: Color) -> String:
-	return Handwriting.heading(text, CONTRACT_HEADING_SIZE, color)
+	return Handwriting.heading(text, roundi(CONTRACT_HEADING_SIZE * _ui_scale_factor), color)
 
 func _translated_lines(source: String) -> Array[String]:
 	var result: Array[String] = []

@@ -138,7 +138,7 @@ def _assert_runtime_contract() -> None:
     for token in (
         'button.add_theme_stylebox_override(style, StyleBoxEmpty.new())',
         'button.add_theme_color_override(color, Color("45271c"))',
-        'button.text = "FIRMA"',
+        'tr("FIRMA") if is_ready_to_sign else tr("SCEGLI")',
         "set_meta(PROMISE_SIGNATURE_STATE_META, state)",
     ):
         if token not in state_helper:

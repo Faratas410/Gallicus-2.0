@@ -23,7 +23,7 @@ func _ready() -> void:
 	if draw_background:
 		_backdrop = TextureRect.new()
 		_backdrop.name = "SharedArenaBackdrop"
-		_backdrop.texture = preload("res://assets/ui/generated/verdict_arena_v2.png") if pixel_arena else ARENA
+		_backdrop.texture = preload("res://assets/ui/generated/registry_counter_unified.png") if pixel_arena else ARENA
 		_backdrop.texture_filter = TEXTURE_FILTER_LINEAR
 		_backdrop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		_backdrop.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED

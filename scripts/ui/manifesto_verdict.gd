@@ -68,8 +68,8 @@ func _ready() -> void:
 	voice = _label("VessaVoice", 19)
 	portrait = TextureRect.new()
 	portrait.name = "VessaPortrait"
-	portrait.texture = preload("res://assets/ui/generated/vessa_counter_pixel.png")
-
+	portrait.texture = preload("res://assets/ui/generated/dialogue_vessa_cutout.png")
+	portrait.material = preload("res://assets/ui/official/portrait_grounding.tres")
 	portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -363,6 +363,11 @@ func _layout() -> void:
 	scars.add_theme_font_size_override("font_size", roundi(16 * factor))
 	scars.add_theme_font_override("font", TYPE)
 	_place(get_node(ROOT_PATH + "Lbl_PUSH_YOUR_LUCK_TITLEPanel"), Rect2(365, 108, 550, 48))
+	var title_badge := StyleBoxFlat.new()
+	title_badge.bg_color = Color(Kit.Palette.PORTICO, 0.88)
+	title_badge.border_color = Color(Kit.Palette.BRASS, 0.45)
+	title_badge.border_width_bottom = 2
+	(get_node(ROOT_PATH + "Lbl_PUSH_YOUR_LUCK_TITLEPanel") as PanelContainer).add_theme_stylebox_override("panel", title_badge)
 	Kit.apply_label(ui.get("push_luck_title"), &"title")
 	ui.get("push_luck_title").horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	ui.get("push_luck_title").set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -387,7 +392,7 @@ func _layout() -> void:
 	_place(voice_paper, Rect2(w - 350, 232, 292, 148))
 	for written: Label in [stake, caption, voice, voice_name, ui.get("push_luck_info")]: _ink(written)
 	for centered: Label in [stake, caption, ui.get("push_luck_info")]: centered.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_place(portrait, Rect2(w - 660, 195, 615, 300))
+	_place(portrait, Rect2(w - 575, 165, 220, 320))
 	_place(voice_name, Rect2(w - 326, 246, 244, 26))
 	_place(voice, Rect2(w - 326, 279, 244, 82))
 	if active:

@@ -489,16 +489,44 @@ func _check_bet_commit_flow(scene: Node) -> void:
 		circle.set_offers(offer)
 		circle.open()
 		circle.open_book_button.pressed.emit()
-		await create_timer(0.4).timeout
-		var id: String = str(circle.selected_bet_id)
+		await create_timer(0.45).timeout
+		# Pass 2: no preselected promise on entry; focus alone does not select.
+		_expect(circle.selected_bet_id == &"", "entry preselected a promise before player choice: " + input)
+		var id: String = str(circle.call("_offer_id_at", 0))
+		var right_id: String = str(circle.call("_offer_id_at", 1))
 		var history_before: int = state.bets_history.size()
 		var pacts_before: int = state.pacts_log.size()
 		if input == "intro_alias":
 			events.request_intro_select_bet.emit(id)
 		else:
+			# Verify Tab & Shift+Tab reach Banco and Ascolta (when visible) without altering selection.
+			if input == "keyboard" and right_id != "":
+				circle.left_sign_button.grab_focus()
+				var banco_btn: Button = circle.get("_banco_toggle_button")
+				_expect(circle.left_sign_button.focus_next == circle.left_sign_button.get_path_to(circle.right_sign_button), "Tab from left did not target right")
+				if banco_btn != null and banco_btn.visible:
+					_expect(circle.right_sign_button.focus_next == circle.right_sign_button.get_path_to(banco_btn), "Tab from right did not target Banco")
+					_expect(banco_btn.focus_previous == banco_btn.get_path_to(circle.right_sign_button), "Shift+Tab from Banco did not target right")
+				# Select right offer, roundtrip through Banco, and confirm selection + focus survive.
+				circle.right_select_button.pressed.emit()
+				_expect(circle.selected_bet_id == StringName(right_id) and accepted.is_empty(), "selecting right page committed prematurely")
+				# Double-clicking the page body must never sign.
+				circle.right_select_button.pressed.emit()
+				_expect(accepted.is_empty(), "double-clicking page body committed a signature")
+				if banco_btn != null and banco_btn.visible:
+					banco_btn.pressed.emit()
+					await process_frame
+					circle.open_book_button.pressed.emit()
+					await create_timer(0.45).timeout
+					_expect(circle.selected_bet_id == StringName(right_id), "Banco roundtrip lost right selection")
+					_expect(root.gui_get_focus_owner() == circle.right_sign_button, "Banco roundtrip lost focus on right signature")
+				# Change mind back to left before signing.
+				circle.left_sign_button.grab_focus()
+				_expect(circle.selected_bet_id == StringName(right_id), "focus change mutated selected_bet_id")
 			var button: Button = circle.left_sign_button
 			button.grab_focus()
 			_expect(button.is_visible_in_tree() and not button.disabled, "native signature target unavailable: " + input)
+			# First deliberate act selects left without emitting bet_placed.
 			if input == "mouse":
 				for down: bool in [true, false]:
 					var click := InputEventMouseButton.new()
@@ -513,6 +541,31 @@ func _check_bet_commit_flow(scene: Node) -> void:
 					key.keycode = KEY_ENTER
 					key.pressed = down
 					root.push_input(key, true)
+			_expect(circle.selected_bet_id == StringName(id) and accepted.is_empty(), "first act did not stop at selection: " + input)
+			# Held Enter (echo) and immediate double-click must NOT confirm.
+			if input == "keyboard":
+				var echo_key := InputEventKey.new()
+				echo_key.keycode = KEY_ENTER
+				echo_key.pressed = true
+				echo_key.echo = true
+				root.push_input(echo_key, true)
+				_expect(accepted.is_empty(), "held Enter echo confirmed signature")
+			await create_timer(0.16).timeout
+			# Second deliberate act confirms the selected offer.
+			if input == "mouse":
+				for down: bool in [true, false]:
+					var click2 := InputEventMouseButton.new()
+					click2.position = button.get_global_rect().get_center()
+					click2.global_position = click2.position
+					click2.button_index = MOUSE_BUTTON_LEFT
+					click2.pressed = down
+					root.push_input(click2, true)
+			else:
+				for down: bool in [true, false]:
+					var key2 := InputEventKey.new()
+					key2.keycode = KEY_ENTER
+					key2.pressed = down
+					root.push_input(key2, true)
 		_expect(accepted == [id] and rituals.size() == 1, "signature did not commit once: " + input)
 		_expect(state.active_bet_id == StringName(id) and state.bets_history.size() == history_before + 1 and state.pacts_log.size() == pacts_before + 1, "signature history changed more than once: " + input)
 		var disk: Dictionary = manager.get("_save_system").load_run_payload()

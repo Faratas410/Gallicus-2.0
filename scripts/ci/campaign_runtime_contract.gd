@@ -175,7 +175,10 @@ func _run() -> void:
 					if weight > score:
 						score = weight
 						best = side
-				_press("Btn_Sign_Left" if best == 0 else "Btn_Sign_Right")
+				var side_btn := "Btn_Sign_Left" if best == 0 else "Btn_Sign_Right"
+				_press(side_btn)
+				await create_timer(0.16).timeout
+				_press(side_btn)
 				continue
 			# A held seal asks again: strike once more while the posta is thin,
 			# otherwise raise the hand and keep what the wax has held.

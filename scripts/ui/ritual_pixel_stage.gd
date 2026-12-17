@@ -4,7 +4,10 @@ const ObjectArt = preload("res://scripts/ui/ritual_pixel_object.gd")
 const Writing = preload("res://scripts/ui/registry_handwriting.gd")
 const StatusHeader = preload("res://scripts/ui/ritual_status_header.gd")
 const DISPLAY = preload("res://assets/ui/fonts/font_verdict.tres")
-const ARENA = preload("res://assets/ui/generated/registry_volume_arena.png")
+const COUNTER_BG = preload("res://assets/ui/generated/registry_counter_unified.png")
+const CROWD_BG = preload("res://assets/ui/generated/crowd_unified.png")
+const ARENA_BG = preload("res://assets/ui/generated/arena_unified.png")
+const ARENA = ARENA_BG
 var panel: Control
 var ui: CanvasLayer
 var kind: String
@@ -31,7 +34,7 @@ func setup() -> void:
 		if "BackdropShade" in item.name: (item as CanvasItem).hide()
 		elif "Backdrop" in item.name and item is TextureRect:
 			backdrop = item
-			backdrop.texture = ARENA
+			backdrop.texture = COUNTER_BG if kind == "FIRST_REACTION" else (CROWD_BG if kind == "MID_CHOICE" else ARENA_BG)
 			backdrop.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 			backdrop.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	if kind == "FIRST_REACTION":

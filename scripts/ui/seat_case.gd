@@ -505,9 +505,9 @@ func _close(open_followup: bool = false) -> void:
 		call_deferred("_release_story_if_closed")
 		return
 	_hold_story(false)
-	var left_sign := get_node_or_null("../../UI/UI_RunRoot/BettingCircle/CenterContainer/BookFrame/LeftPage/Btn_Sign_Left") as Control
-	if left_sign != null and left_sign.is_visible_in_tree() and not (left_sign as Button).disabled:
-		left_sign.grab_focus()
+	var circle := get_node_or_null("../../UI/UI_RunRoot/BettingCircle")
+	if circle != null and circle.has_method("restore_focus_preserving_selection"):
+		circle.call("restore_focus_preserving_selection")
 		return
 	var registry := get_node_or_null("../../UI/UI_RunRoot/BettingCircle/CenterContainer/BookFrame/ClosedIntro/Btn_Open_Book") as Control
 	if registry != null and registry.is_visible_in_tree():

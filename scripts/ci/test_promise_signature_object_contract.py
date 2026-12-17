@@ -97,17 +97,23 @@ def _assert_scene_binding() -> None:
 def _assert_runtime_contract() -> None:
     source = _read(BETTING_UI)
     submit = _function_body(source, "_submit_selected_offer")
-    ordered = (
-        "_set_promise_signature_state(button, PROMISE_SIGNATURE_STATE_SIGNED)",
+    ordered_submit = (
         "_submit_locked = true",
         "_update_sigilla_state()",
-        '_play_sfx(&"registry_promise_sign")',
         "GameEvents.request_place_bet.emit(String(selected_bet_id), 0)",
+    )
+    positions = [submit.find(token) for token in ordered_submit]
+    if any(position < 0 for position in positions) or positions != sorted(positions):
+        raise AssertionError("sign handler must lock, refresh state, then emit request_place_bet")
+    accepted = _function_body(source, "_on_signature_accepted")
+    ordered_accept = (
+        "_set_promise_signature_state(_pending_sign_button, PROMISE_SIGNATURE_STATE_SIGNED)",
+        '_play_sfx(&"registry_promise_sign")',
         "close()",
     )
-    positions = [submit.find(token) for token in ordered]
-    if any(position < 0 for position in positions) or positions != sorted(positions):
-        raise AssertionError("sign handler must sign, lock, cue, emit request_place_bet, then close")
+    accept_pos = [accepted.find(token) for token in ordered_accept]
+    if any(position < 0 for position in accept_pos) or accept_pos != sorted(accept_pos):
+        raise AssertionError("signature confirmation sound, ink, and close must wait for authoritative acceptance")
     if "await " in submit:
         raise AssertionError("promise signing must not await presentation")
     executable = "\n".join(line.split("#", 1)[0] for line in submit.splitlines())

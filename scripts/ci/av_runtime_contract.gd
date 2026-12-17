@@ -137,9 +137,11 @@ func _verify_presentation(scene: Node) -> void:
 	await process_frame
 	await process_frame
 	_expect(not intro.get("_active") and intro.get("_companion_active"), "first menu entry did not show non-blocking companion")
-	intro.call("open_extended_conversation")
+	var listen_btn: Button = intro.get("_companion_listen")
+	_expect(listen_btn != null and listen_btn.is_visible_in_tree(), "companion listen button unavailable")
+	listen_btn.pressed.emit()
 	await process_frame
-	_expect(intro.get("_active"), "extended entry conversation did not open on request")
+	_expect(intro.get("_active"), "extended entry conversation did not open on button press")
 	root.get_node("SaveManager").call("load_profile")
 	_expect(not root.get_node("SaveManager").call("has_seen_opening_prologue"), "unfinished dialogue marked as seen")
 	var event: InputEventAction = InputEventAction.new()
@@ -168,7 +170,7 @@ func _verify_presentation(scene: Node) -> void:
 	settings["opening_prologue_seen"] = false
 	settings["campaign_dialogues_seen"] = []
 	intro.call("_try_open")
-	intro.call("open_extended_conversation")
+	intro.get("_companion_listen").pressed.emit()
 	await create_timer(0.6).timeout
 	intro.get("_next").pressed.emit()
 	await create_timer(1.0).timeout
@@ -176,7 +178,7 @@ func _verify_presentation(scene: Node) -> void:
 	_expect(intro.get("_image").scale == Vector2.ONE, "reduced motion moved prologue image")
 	menu.call("_on_language_selected", 1)
 	await create_timer(0.1).timeout
-	_expect(intro.get("_caption").text == "And of me, when Orvo drowned out my voice, what reached your desk?", "dialogue locale switch stale")
+	_expect(intro.get("_caption").text == "The signature.", "dialogue locale switch stale")
 	intro.get("_skip").pressed.emit()
 	_expect(not intro.get("_active") and (root.gui_get_focus_owner() == left_sign_button or root.gui_get_focus_owner() == open_button), "dialogue completion blocked input")
 	menu.call("_on_language_selected", 0)
@@ -259,6 +261,8 @@ func _verify_music_route(scene: Node) -> void:
 	await create_timer(0.5).timeout
 	var circle: Node = scene.get_node("UI/UI_RunRoot/BettingCircle")
 	var side: String = "Right" if str(circle.call("_offer_id_at", 0)) == "BET_DOUBLE_OR_DIE" else "Left"
+	await _press_route(scene, "Btn_Sign_" + side)
+	await create_timer(0.16).timeout
 	await _press_route(scene, "Btn_Sign_" + side)
 	await create_timer(0.3).timeout
 	_expect_score(scene, "tense", "sealed pact")

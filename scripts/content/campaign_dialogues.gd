@@ -34,10 +34,6 @@ const SEQUENCES: Dictionary = {
     "title": "La prima copia",
     "lines": [
       {
-        "speaker": "nerio",
-        "text": "Due promesse. Ho posto per una firma."
-      },
-      {
         "speaker": "rugo",
         "text": "E di me, quand'Orvo mi copriva la voce, che cosa ti arrivava?"
       },
@@ -47,7 +43,7 @@ const SEQUENCES: Dictionary = {
       },
       {
         "speaker": "rugo",
-        "text": "Qui mi bruciava per tre giorni."
+        "text": "La gola mi bruciava per tre giorni."
       },
       {
         "speaker": "nerio",
@@ -202,7 +198,7 @@ const SEQUENCES: Dictionary = {
     "lines": [
       {
         "speaker": "rugo",
-        "text": "Orvo sta provando il richiamo. Lo sento anche quando crede di parlare piano."
+        "text": "Orvo prova il richiamo sottovoce. Lo sento lo stesso."
       },
       {
         "speaker": "dima",
@@ -210,7 +206,7 @@ const SEQUENCES: Dictionary = {
       },
       {
         "speaker": "rugo",
-        "text": "Chiamavo sopra tutti. Questa tacca me la porto da allora."
+        "text": "Chiamavo sopra tutti. Questa tacca nella cresta viene da allora."
       },
       {
         "speaker": "nerio",
@@ -218,7 +214,7 @@ const SEQUENCES: Dictionary = {
       },
       {
         "speaker": "rugo",
-        "text": "Allora scrivi questo: oggi ho scelto di tacere."
+        "text": "Allora scrivi che oggi ho scelto di tacere."
       },
       {
         "speaker": "nerio",

@@ -16,7 +16,7 @@ const SCREEN_SUBTITLE: String = "Confronta premio, perdita e Segno. Poi firma."
 const CLOSED_SCREEN_TITLE: String = "BANCO E REGISTRO"
 const CLOSED_SCREEN_SUBTITLE: String = "Apertura del verbale"
 const Palette = preload("res://scripts/ui/manifesto_palette.gd")
-const REGISTRY_RITUAL_BACKGROUND: Texture2D = preload("res://assets/ui/generated/registry_volume_arena.png")
+const REGISTRY_RITUAL_BACKGROUND: Texture2D = preload("res://assets/ui/generated/registry_counter_unified.png")
 const Volume = preload("res://scripts/ui/registry_volume.gd")
 const InkAction = preload("res://scripts/ui/registry_ink_action.gd")
 const SignatureOverlay = preload("res://scripts/ui/registry_signature_overlay.gd")
@@ -91,6 +91,10 @@ var _banco_note_text: String = ""
 var _banco_toggle_button: Button = null
 var _selection_prompt: Label = null
 var _closed_bando_nodes: Array[CanvasItem] = []
+var _last_select_msec: int = 0
+var _pending_sign_button: Button = null
+var _signature_accepted: bool = false
+var _preserved_selection_for_banco: StringName = &""
 
 func _ready() -> void:
 	_nodes_ready = true
@@ -103,8 +107,6 @@ func _ready() -> void:
 	right_select_button.pressed.connect(_on_select_right_pressed)
 	left_sign_button.pressed.connect(_on_sign_left_pressed)
 	right_sign_button.pressed.connect(_on_sign_right_pressed)
-	left_sign_button.focus_entered.connect(_on_sign_focus_entered.bind(0))
-	right_sign_button.focus_entered.connect(_on_sign_focus_entered.bind(1))
 	if open_book_button != null:
 		open_book_button.pressed.connect(_on_open_book_pressed)
 		open_book_button.mouse_entered.connect(_on_open_book_focus_entered)
@@ -317,12 +319,18 @@ func _place_on_book(control: Control, rect: Rect2) -> void:
 		control.set_offset(side, 0)
 
 func _on_signature_accepted(bet_id: String, _stake: int, _odds: float) -> void:
-	# Acceptance, not hover or optimistic selection, creates the ink trace.
+	# Acceptance, not hover or optimistic selection, creates the ink trace, sound, and close.
 	if not _submit_locked or bet_id != String(selected_bet_id):
 		return
+	_signature_accepted = true
+	if _pending_sign_button != null:
+		_set_promise_signature_state(_pending_sign_button, PROMISE_SIGNATURE_STATE_SIGNED)
+	_update_sigilla_state()
+	_play_sfx(&"registry_promise_sign")
 	var overlay := SignatureOverlay.new()
 	get_tree().current_scene.add_child(overlay)
 	overlay.present(self, 0 if selected_bet_id == _offer_id_at(0) else 1)
+	close()
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_TRANSLATION_CHANGED:
@@ -415,6 +423,7 @@ func _on_banco_pressed(item_id: String) -> void:
 func _on_banco_toggle_pressed() -> void:
 	if _opening_locked or _submit_locked or _awaiting_open_request:
 		return
+	_preserved_selection_for_banco = selected_bet_id
 	_play_sfx(&"button_click")
 	_show_closed_intro()
 	call_deferred("_focus_open_book")
@@ -766,16 +775,21 @@ func _finish_open_animation() -> void:
 	if book_frame != null:
 		_set_book_drop(0.0)
 		book_frame.scale = _book_base_scale
-	_apply_selection_visual()
-	_update_sigilla_state()
-	_set_book_input_enabled(true)
 	if _banco_toggle_button != null:
 		_banco_toggle_button.visible = not bool(_banco_view.get("closed", false))
 		_banco_toggle_button.disabled = false
 	if _selection_prompt != null:
 		_selection_prompt.visible = true
 		_update_selection_prompt()
-	call_deferred("_focus_first_signature")
+	if _preserved_selection_for_banco != &"":
+		if _offer_index_of(_preserved_selection_for_banco) >= 0:
+			selected_bet_id = _preserved_selection_for_banco
+		_preserved_selection_for_banco = &""
+	_apply_selection_visual()
+	_update_sigilla_state()
+	_set_book_input_enabled(true)
+	_configure_open_focus_ring()
+	call_deferred("restore_focus_preserving_selection")
 
 func _update_page_idle_motion() -> void:
 	if _is_reduced_motion():
@@ -856,46 +870,97 @@ func _focus_first_signature() -> void:
 			button.grab_focus()
 			return
 
+func _offer_index_of(bet_id: StringName) -> int:
+	if bet_id == &"":
+		return -1
+	for i: int in range(_betting_circle_options.size()):
+		if _offer_id_at(i) == bet_id:
+			return i
+	return -1
+
+func _configure_open_focus_ring() -> void:
+	var ring: Array[Control] = []
+	for btn: Button in [left_sign_button, right_sign_button, _banco_toggle_button]:
+		if btn != null and btn.visible and not btn.disabled:
+			ring.append(btn)
+	var root_scene := get_tree().current_scene if is_inside_tree() else null
+	if root_scene != null:
+		var listen := root_scene.get_node_or_null("OpeningPrologue/EntryCompanion/HBoxContainer/CompanionListen") as Button
+		if listen == null:
+			var prologue := root_scene.get_node_or_null("OpeningPrologue")
+			if prologue != null:
+				listen = prologue.get("_companion_listen") as Button
+		if listen != null and listen.is_visible_in_tree() and not listen.disabled:
+			ring.append(listen)
+	if ring.is_empty():
+		return
+	for i: int in range(ring.size()):
+		var cur: Control = ring[i]
+		var nxt: Control = ring[(i + 1) % ring.size()]
+		var prv: Control = ring[(i - 1 + ring.size()) % ring.size()]
+		cur.focus_next = cur.get_path_to(nxt)
+		cur.focus_previous = cur.get_path_to(prv)
+	if left_sign_button != null and right_sign_button != null:
+		left_sign_button.focus_neighbor_right = left_sign_button.get_path_to(right_sign_button)
+		right_sign_button.focus_neighbor_left = right_sign_button.get_path_to(left_sign_button)
+
+func restore_focus_preserving_selection() -> void:
+	if not visible or _opening_locked or _is_covered_by_overlay():
+		return
+	if _awaiting_open_request:
+		_focus_open_book()
+		return
+	var idx: int = _offer_index_of(selected_bet_id)
+	if idx < 0 and selected_bet_id != &"":
+		selected_bet_id = &""
+		_apply_selection_visual()
+		_update_sigilla_state()
+	_configure_open_focus_ring()
+	if idx == 1 and right_sign_button != null and right_sign_button.visible and not right_sign_button.disabled:
+		right_sign_button.grab_focus()
+		return
+	_focus_first_signature()
+
+func _input(event: InputEvent) -> void:
+	if not visible or _awaiting_open_request or _opening_locked:
+		return
+	# Prevent held Enter/Space auto-repeat from triggering a second confirm act.
+	if event is InputEventKey and event.echo and (event.is_action("ui_accept") or event.keycode == KEY_ENTER or event.keycode == KEY_KP_ENTER or event.keycode == KEY_SPACE):
+		get_viewport().set_input_as_handled()
+
 func _reset_interaction_lock() -> void:
 	selected_bet_id = &""
 	_submit_locked = false
+	_pending_sign_button = null
+	_signature_accepted = false
+	_last_select_msec = 0
 	_set_promise_signature_state(left_sign_button, PROMISE_SIGNATURE_STATE_NORMAL)
 	_set_promise_signature_state(right_sign_button, PROMISE_SIGNATURE_STATE_NORMAL)
 
 func _apply_default_selection() -> void:
-	if _betting_circle_options.is_empty():
-		selected_bet_id = &""
-		return
-	selected_bet_id = _offer_id_at(0)
+	# No promise is preselected on entry; the player examines and chooses first.
+	selected_bet_id = &""
 
 func _on_select_left_pressed() -> void:
-	if _opening_locked:
+	if _opening_locked or _submit_locked:
 		return
 	_select_offer_index(0)
 	if left_sign_button != null and not left_sign_button.disabled:
 		left_sign_button.grab_focus()
 
 func _on_select_right_pressed() -> void:
-	if _opening_locked:
+	if _opening_locked or _submit_locked:
 		return
 	_select_offer_index(1)
 	if right_sign_button != null and not right_sign_button.disabled:
 		right_sign_button.grab_focus()
-
-func _on_sign_focus_entered(index: int) -> void:
-	if _opening_locked or _submit_locked:
-		return
-	var target_id: StringName = _offer_id_at(index)
-	if target_id != &"" and selected_bet_id != target_id:
-		selected_bet_id = target_id
-		_apply_selection_visual()
-		_update_sigilla_state()
 
 func _select_offer_index(index: int) -> void:
 	if index < 0 or index >= _betting_circle_options.size():
 		selected_bet_id = &""
 	else:
 		selected_bet_id = StringName(str(_betting_circle_options[index].get("id", "")))
+	_last_select_msec = Time.get_ticks_msec()
 	_play_sfx(&"cursor_move")
 	_apply_selection_visual()
 	_update_sigilla_state()
@@ -951,24 +1016,34 @@ func _on_sign_right_pressed() -> void:
 	_submit_offer_index(1, right_sign_button)
 
 func _submit_offer_index(index: int, button: Button) -> void:
+	if _opening_locked or _submit_locked:
+		return
 	var offer_id: StringName = _offer_id_at(index)
 	if offer_id == &"":
 		return
-	selected_bet_id = offer_id
-	_apply_selection_visual()
-	_update_sigilla_state()
+	# First deliberate act selects the promise; a second deliberate act confirms.
+	if selected_bet_id != offer_id:
+		_select_offer_index(index)
+		return
+	# Guard against accidental double-click / held-Enter bleed immediately after selecting.
+	if Time.get_ticks_msec() - _last_select_msec < 120:
+		return
 	_submit_selected_offer(button)
 
 func _submit_selected_offer(button: Button) -> void:
 	if _opening_locked or _submit_locked or selected_bet_id == &"":
 		return
-	_set_promise_signature_state(button, PROMISE_SIGNATURE_STATE_SIGNED)
 	_submit_locked = true
+	_pending_sign_button = button
+	_signature_accepted = false
 	_update_sigilla_state()
-	_play_sfx(&"registry_promise_sign")
 	if GameEvents.has_signal("request_place_bet"):
 		GameEvents.request_place_bet.emit(String(selected_bet_id), 0)
-	close()
+	# If RunManager did not accept the bet synchronously, unlock without sound or ink.
+	if not _signature_accepted:
+		_submit_locked = false
+		_pending_sign_button = null
+		_update_sigilla_state()
 
 func _set_promise_signature_state(button: Button, state: StringName) -> void:
 	if button == null:

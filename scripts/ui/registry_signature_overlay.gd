@@ -16,8 +16,8 @@ func present(source: Control, side: int) -> void:
 	var background := TextureRect.new()
 	background.texture = source.arena_background.texture
 	background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	background.stretch_mode = TextureRect.STRETCH_SCALE
-	background.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	background.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	background.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	surface.add_child(background)
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -47,10 +47,20 @@ func present(source: Control, side: int) -> void:
 			copy = rich
 		else:
 			var label := Label.new()
-			label.text = original.text
+			var signed_offer: Dictionary = source.call("_offer_or_empty", side)
+			var signed_name: String = tr(str(signed_offer.get("name", "")))
+			label.text = ("%s · %s" % [tr("PATTO FIRMATO"), signed_name]) if signed_name != "" and signed_name != "---" else tr("PATTO FIRMATO")
 			label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 			Kit.apply_label(label, &"title", Kit.Palette.IVORY)
+			preload("res://scripts/ui/registry_lettering.gd").apply(label, 24)
+			var badge := StyleBoxFlat.new()
+			badge.bg_color = Color(Kit.Palette.PORTICO, 0.88)
+			badge.border_color = Color(Kit.Palette.BRASS, 0.50)
+			badge.border_width_bottom = 2
+			badge.content_margin_left = 14
+			badge.content_margin_right = 14
+			label.add_theme_stylebox_override("normal", badge)
 			copy = label
 		copy.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		stage.add_child(copy)

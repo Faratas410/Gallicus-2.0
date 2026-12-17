@@ -257,6 +257,7 @@ func _show_entry_companion(payload: Dictionary) -> void:
 	_companion_active = true
 	_refresh_companion()
 	_companion.show()
+	_sync_registry_focus_ring()
 
 func _refresh_companion() -> void:
 	if _companion == null:
@@ -270,6 +271,12 @@ func _hide_companion() -> void:
 	_companion_payload = {}
 	if _companion != null:
 		_companion.hide()
+	_sync_registry_focus_ring()
+
+func _sync_registry_focus_ring() -> void:
+	var circle := get_node_or_null("../UI/UI_RunRoot/BettingCircle")
+	if circle != null and circle.has_method("_configure_open_focus_ring"):
+		circle.call_deferred("_configure_open_focus_ring")
 
 func open_extended_conversation() -> void:
 	if _active:
@@ -344,9 +351,9 @@ func _finish() -> void:
 	_restore_registry_focus()
 
 func _restore_registry_focus() -> void:
-	var left_sign: Control = get_node_or_null("../UI/UI_RunRoot/BettingCircle/CenterContainer/BookFrame/LeftPage/Btn_Sign_Left") as Control
-	if left_sign != null and left_sign.is_visible_in_tree() and not (left_sign as Button).disabled:
-		left_sign.grab_focus()
+	var circle := get_node_or_null("../UI/UI_RunRoot/BettingCircle")
+	if circle != null and circle.has_method("restore_focus_preserving_selection"):
+		circle.call("restore_focus_preserving_selection")
 		return
 	var registry: Control = get_node_or_null("../UI/UI_RunRoot/BettingCircle/CenterContainer/BookFrame/ClosedIntro/Btn_Open_Book") as Control
 	if registry != null and registry.is_visible_in_tree():

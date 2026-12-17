@@ -712,6 +712,8 @@ func _run_pact_crowd_flow(menu: Node, circle: Node, dialogue: Node, ui: Node, ma
 	_check(not sign.is_visible_in_tree() or sign.disabled, "Registry allowed signing before opening completed")
 	await create_timer(0.5).timeout
 	_enter(sign)
+	await create_timer(0.18).timeout
+	_enter(sign)
 	_check(await _wait_visible(ui.get("pact_sealed_panel")), "live signing did not reach pact")
 	await _capture("live_signature_to_pact")
 	var pact: Button = ui.get("pact_sealed_advance_button")

@@ -83,7 +83,9 @@ func _new_entry(id: String) -> void:
 	if id == "entry":
 		_check(not view.get("_active") and view.get("_companion_active"), "entry should open non-blocking companion instead of full modal")
 		_check(not save.has_seen_campaign_dialogue("entry"), "entry companion must not mark dialogue completed")
-		view.call("open_extended_conversation")
+		var listen_btn: Button = view.get("_companion_listen")
+		_check(listen_btn != null and listen_btn.is_visible_in_tree(), "entry companion listen button not visible")
+		listen_btn.pressed.emit()
 		await process_frame
 	_check(view.get("_active") and view.get("_payload").get("id") == id, "entry point did not open " + id)
 
@@ -112,7 +114,14 @@ func _run() -> void:
 	await process_frame
 	await process_frame
 	_check(not view.get("_active") and view.get("_companion_active"), "interrupted entry did not restore companion strip on Continue")
-	view.call("open_extended_conversation")
+	# Select right offer BEFORE opening Ascolta, then verify return preserves right selection + focus.
+	await create_timer(0.45).timeout
+	var circle: Node = scene.get_node("UI/UI_RunRoot/BettingCircle")
+	var right_id: StringName = circle.call("_offer_id_at", 1)
+	if right_id != &"":
+		circle.get("right_select_button").pressed.emit()
+		_check(circle.get("selected_bet_id") == right_id, "right selection failed before Ascolta")
+	view.get("_companion_listen").pressed.emit()
 	await process_frame
 	_check(view.get("_active") and view.get("_beat") == 0, "interrupted conversation did not resume from its beginning")
 	var resumed: Dictionary = _gameplay_state()
@@ -120,6 +129,9 @@ func _run() -> void:
 		_check(snapshot[key] == resumed[key], "dialogue resume changed " + key)
 	await create_timer(0.55).timeout
 	await _input_action("ui_cancel")
+	if right_id != &"":
+		_check(circle.get("selected_bet_id") == right_id, "closing Ascolta lost right promise selection")
+		_check(root.gui_get_focus_owner() == circle.get("right_sign_button"), "closing Ascolta did not restore focus to right signature")
 	save.set("_profile_loaded", false)
 	save.load_profile()
 	_check(save.has_seen_campaign_dialogue("entry"), "skip completion did not survive disk reload")

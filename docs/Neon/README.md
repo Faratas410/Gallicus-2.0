@@ -1,6 +1,6 @@
 # Gallicus · Mandato di redesign per Neon
 
-**Seconda passata · CP-03 aperto.** Il codice della prima passata è su `main`. Riparti dalla [revisione indipendente per Neo](04_REVISIONE_NEO.md), con le catture e i casi da riprodurre. La base indicata sotto identifica la prova originale.
+**Terza passata · CP-03 aperto.** Riparti dalla [revisione della seconda passata](06_REVISIONE_PASSATA_2.md) e dal codice su `main`. Correggi prima la firma e la ripresa, poi rifinisci il primo giro. Conserva il [confronto delle 25 sequenze](05_CONFRONTO_25_SEQUENZE.md) e usa la [prima revisione](04_REVISIONE_NEO.md) per controllare le regressioni. La base indicata sotto identifica la prova originale.
 
 17 dicembre 2026 · CP-03 · Base `86338750a911e64dcc452f5df230a3db006bd60a` · Windows x64, Godot 4.7.2.
 

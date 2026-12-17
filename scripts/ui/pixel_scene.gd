@@ -1,7 +1,7 @@
 extends RefCounted
-## Pixel-art presentation trial (25 October 2026): the scene is snapped to a
-## 640x360 grid with a closed palette; titles use the pixel title face, while
-## reading text keeps the regular serif. Presentation only, no gameplay state.
+## Unified illustrated presentation adapter: applies warm stone/paper aging
+## without harsh 640x360 quantization and keeps shared serif display typography.
+## Presentation only, no gameplay state.
 const RitualEnvironment = preload("res://scripts/ui/ritual_environment.gd")
 const PALETTE = preload("res://assets/ui/official/pixel_palette.png")
 const TITLE_FONT = preload("res://assets/ui/fonts/font_verdict.tres")

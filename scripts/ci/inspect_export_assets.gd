@@ -25,17 +25,27 @@ func _inspect() -> void:
 		return
 	var allowed_imports: Array[String] = []
 	var allowed_textures: Array[String] = []
-	for asset: Dictionary in manifest["assets"]:
+	const PALETTE := "res://assets/ui/official/pixel_palette.png"
+	var images: Array = manifest["assets"].duplicate()
+	images.append({"path": PALETTE})
+	for asset: Dictionary in images:
 		var source: String = str(asset.get("path", ""))
 		var imported: ConfigFile = ConfigFile.new()
-		if imported.load(source + ".import") != OK:
+		# Godot may fall back to loose checkout files when run from the repo.
+		if not _paths.has(source + ".import") or imported.load(source + ".import") != OK:
 			_failures.append("Missing import mapping: " + source)
 			continue
 		allowed_imports.append(source + ".import")
-		allowed_textures.append(str(imported.get_value("remap", "path", "")))
+		var remap := str(imported.get_value("remap", "path", ""))
+		if not _paths.has(remap):
+			_failures.append("Missing packed texture: " + source)
+			continue
+		allowed_textures.append(remap)
 		var texture: Texture2D = load(source) as Texture2D
 		if texture == null or texture.get_width() <= 0 or texture.get_height() <= 0:
 			_failures.append("Image does not load: " + source)
+		elif source == PALETTE and texture.get_size() != Vector2(32, 1):
+			_failures.append("Expected a 32 by 1 pixel palette")
 	var audio_manifest: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://assets/audio/manifest.json"))
 	var audio_count: int = 0
 	if audio_manifest is Dictionary and audio_manifest.get("assets") is Array:
@@ -59,7 +69,7 @@ func _inspect() -> void:
 			_failures.append("Unexpected source image in export: " + path)
 		if path.ends_with(".ttf") or path.ends_with(".otf") or path.ends_with(".ttf.remap") or path.ends_with(".otf.remap"):
 			_failures.append("Retired font in export: " + path)
-	if allowed_imports.size() != manifest["assets"].size() or allowed_imports.is_empty():
+	if allowed_imports.size() != images.size() or manifest["assets"].is_empty():
 		_failures.append("Original image inventory is incomplete")
 	for failure: String in _failures:
 		push_error(failure)

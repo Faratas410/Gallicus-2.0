@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+from fnmatch import fnmatchcase
 from pathlib import Path
 
 
@@ -96,7 +97,7 @@ def main() -> int:
         'exclude_filter="docs/*,work/*,artifacts/*,tools/*,scripts/ci/*,.github/*,',
         'assets/ui/third_party/*',
         'assets/ui/official_source/*',
-        'assets/ui/official/*.png',
+        'assets/ui/official/objects/*.png',
         "script_export_mode=2",
         "debug/export_console_wrapper=0",
         "binary_format/embed_pck=true",
@@ -104,6 +105,13 @@ def main() -> int:
         "codesign/enable=false",
     ]:
         require(export_presets, token, "Windows CP-02 export preset")
+
+    filters = next(line for line in export_presets.splitlines() if line.startswith("exclude_filter="))
+    palette = "assets/ui/official/pixel_palette.png"
+    if any(fnmatchcase(palette, pattern.strip()) for pattern in filters.split('"')[1].split(",")):
+        raise AssertionError("Windows export excludes the pixel scene palette")
+    if not (ROOT / palette).is_file():
+        raise AssertionError("Missing pixel scene palette")
 
     for token in [
         "window/size/viewport_width=1280",

@@ -718,6 +718,11 @@ Usare sempre APPDATA temporaneo, log e summary separati dai salvataggi personali
 `scripts/ci/inspect_export_assets.gd`, eseguito dal Godot editor con
 `--main-pack` sull'EXE e `--script` assoluto, carica ogni immagine del manifest
 e rifiuta raster importati estranei o vecchi file font nel pacchetto.
+Eseguire l'ispezione da una cartella vuota con percorsi assoluti. Il controllo
+richiede anche la palette 32×1 di PixelScene e verifica che le mappature
+e le texture siano presenti nel pacchetto. Il preset esclude i vecchi PNG
+sotto `assets/ui/official/objects/` e include `assets/ui/official/pixel_palette.png`.
+Un controllo dal checkout potrebbe trovare una risorsa locale assente nell'EXE.
 
 L'EXE non deve dipendere dai CSV sorgente: nell'export Godot il bootstrap i18n
 carica le risorse importate `*.translation`. Qualsiasi warning per CSV mancanti

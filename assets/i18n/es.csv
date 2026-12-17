@@ -1144,14 +1144,14 @@ Non viene perché manca la chiusura. Quel fascicolo risulta aperto.,No llega por
 Inventala. È il tuo mestiere.,Invéntala. Es tu oficio.
 "Una fine inventata la canta chiunque. Questa la lascio aperta, come il posto.","Un final inventado lo canta cualquiera. Este lo dejo abierto, como el asiento."
 Nerio: Nessuna. Una copia.,Nerio: Ninguna. Una copia.
-"Il bando di Orvo è aperto: ogni colpo in più vale doppio.","El bando de Orvo está abierto: cada golpe de más vale el doble."
-"Favore +%d","Favor +%d"
-"Favore -%d","Favor -%d"
-"Pressione %d","Presión %d"
-"i Segni","las Marcas"
+Il bando di Orvo è aperto: ogni colpo in più vale doppio.,El bando de Orvo está abierto: cada golpe de más vale el doble.
+Favore +%d,Favor +%d
+Favore -%d,Favor -%d
+Pressione %d,Presión %d
+i Segni,las Marcas
 "Oggi, a favore del sigillo: %s.","Hoy, a favor del sello: %s."
 "Oggi, contro il sigillo: %s.","Hoy, en contra del sello: %s."
-"Oggi niente sposta il sigillo.","Hoy nada mueve el sello."
+Oggi niente sposta il sigillo.,Hoy nada mueve el sello.
 A favore: %s.,A favor: %s.
 ARENA,ARENA
 CATENA,CADENA
@@ -1160,7 +1160,7 @@ FAVORE,FAVOR
 Ben disposta: aiuta un po' il sigillo.,Favorable: ayuda un poco al sello.
 Contro: %s.,En contra: %s.
 "Quietanza versata contro il debito: Denari +%d, il doppio.","Recibo ingresado contra la deuda: Denarios +%d, el doble."
-"In debito: il banco è chiuso finché il conto non torna in pari. Ogni quietanza versata in debito vale il doppio.","En deuda: el mostrador sigue cerrado hasta que la cuenta quede a cero. Cada recibo ingresado en deuda vale el doble."
+In debito: il banco è chiuso finché il conto non torna in pari. Ogni quietanza versata in debito vale il doppio.,En deuda: el mostrador sigue cerrado hasta que la cuenta quede a cero. Cada recibo ingresado en deuda vale el doble.
 Conto in debito. La quietanza vale doppio; salda il conto per riaprire il banco.,Cuenta en deuda. El recibo vale el doble; salda la cuenta para reabrir el mostrador.
 IL POSTO MISURATO,EL ASIENTO MEDIDO
 Vessa misura la fila per venderla. Dima indica il posto vuoto; Nerio mostra una copia che si ferma prima di quel posto. Come lo difendi?,Vessa mide la fila para venderla. Dima señala el asiento vacío; Nerio muestra una copia que termina antes de él. ¿Cómo lo defiendes?
@@ -1180,7 +1180,7 @@ La ricevuta piegata,El recibo doblado
 Il posto è pagato. Perché la pieghi proprio lì?,El asiento está pagado. ¿Por qué lo doblas justo ahí?
 "C'è un foro sul margine. La piega passa di lì, ma il foglio sotto non c'è.","Hay un agujero en el margen. El pliegue pasa por ahí, pero falta la hoja de debajo."
 La copia del Registro finisce prima del foro. Avevo ricevuto solo quella parte.,La copia del Registro termina antes del agujero. Solo recibí esa parte.
-"E da quella copia puoi sapere chi sedeva lì?","¿Y esa copia permite saber quién se sentaba allí?"
+E da quella copia puoi sapere chi sedeva lì?,¿Y esa copia permite saber quién se sentaba allí?
 "Lascio la ricevuta sul posto. Se torna il foglio sotto, sapremo dove attaccarlo.","Dejo el recibo en el asiento. Si vuelve la hoja que falta, sabremos dónde sujetarla."
 La voce nella fila,La voz en la fila
 Ho indicato il posto davanti a tutti. La prima fila ha smesso di contare le monete.,Señalé el asiento ante todos. La primera fila dejó de contar monedas.
@@ -1415,3 +1415,40 @@ Rugo: E la fila ha taciuto.,Rugo: Y la fila calló.
 Nerio: Il foglio finisce qui.,Nerio: La hoja acaba aquí.
 Dima: La voce andava oltre.,Dima: La voz iba más allá.
 Salvataggio non riuscito. I progressi recenti non sono registrati.,No se pudo guardar. El progreso reciente no se ha guardado.
+Quale promessa firmi?,¿Qué promesa firmas?
+"Confronta premio, perdita e Segno. Poi firma.","Compara premio, pérdida y Marca. Luego firma."
+BANCO E REGISTRO,BANCO Y REGISTRO
+BANCO,BANCO
+BANDO,BANDO
+Denari insufficienti,Denari insuficientes
+Scegli una pagina per esaminare la firma.,Elige una página para examinar la firma.
+Promessa scelta: %s — Premi FIRMA per vincolarti.,Promesa elegida: %s — Pulsa FIRMAR para comprometerte.
+Se regge,Si aguanta
+Se cede,Si cede
++%d Gloria in posta.,+%d Gloria en juego.
+La posta raddoppia.,La apuesta se duplica.
+In mano ti resta questo.,Esto es lo que te queda en la mano.
+Due promesse. Ho posto per una firma.,Dos promesas. Tengo sitio para una firma.
+"E di me, quand'Orvo mi copriva la voce, che cosa ti arrivava?","¿Y de mí, cuando Orvo tapaba mi voz, qué te llegaba?"
+La firma.,Solo la firma.
+Qui mi bruciava per tre giorni.,Aquí me ardía durante tres días.
+Per quello non c'era una riga.,Para eso no había ninguna línea.
+Questo è il tuo conto da Vessa. Io copio la cifra; il margine lo decide lei.,Esta es tu cuenta con Vessa. Yo copio la cifra; el margen lo decide ella.
+"E la voce, quanto valeva?","¿Y la voz, cuánto valía?"
+Guarda la prima fila: raccoglie sabbia a piene mani.,Mira la primera fila: recoge arena a manos llenas.
+"Se il patto non piace, la tirano.","Si el pacto no gusta, la tiran."
+Tirano monete. Vessa le conta prima che tocchino terra.,Tiran monedas. Vessa las cuenta antes de que toquen el suelo.
+Le altre copie le ho raschiate. Passa l’ala: sono lisce.,Raspé las otras copias. Pasa el ala: están lisas.
+L'avevo lasciata aperta.,La había dejado abierta.
+La ricevuta?,¿El recibo?
+Guarda dove l'hanno piegata. Proprio sul foro.,Mira dónde la doblaron. Justo sobre el agujero.
+Posso segnare il punto. Non chi l'ha toccata.,Puedo marcar el punto. No quién la tocó.
+"La lascio sul posto. Se torna un'altra mano, troverà ancora il foro.","La dejo en el sitio. Si vuelve otra mano, encontrará todavía el agujero."
+La voce non l'ho ritrovata.,No volví a encontrar esa voz.
+E la prima fila?,¿Y la primera fila?
+Quando sono arrivata si sono stretti tutti.,Cuando llegué se apretaron todos.
+Ti hanno fatto posto.,Te hicieron sitio.
+Nella copia lascio il margine aperto. Senza nomi.,En la copia dejo el margen abierto. Sin nombres.
+"C’è una gesta che canto da anni. Uno che chiudeva ogni bando, e poi si alzava.",Hay una gesta que canto desde hace años. Uno que cerraba cada bando y luego se levantaba.
+"Arrivo a quel passo, e la rima non viene.",Llego a ese paso y la rima no sale.
+Quel fascicolo risulta aperto.,Ese expediente figura abierto.

@@ -705,10 +705,12 @@ func _run_pact_crowd_flow(menu: Node, circle: Node, dialogue: Node, ui: Node, ma
 	# failed seal ends the run. Select only a page actually present in the UI.
 	var left_id: StringName = circle.call("_offer_id_at", 0)
 	var sign: Button = circle.get("right_sign_button" if BetCatalog.map_level3_behavior(left_id) == BetCatalog.BET_DOUBLE_OR_DIE else "left_sign_button")
-	_check(not sign.is_visible_in_tree() or sign.disabled, "Registry exposed signing before player opened it")
+	# Verify closed Banco toggle locks signing until the book finishes reopening.
+	circle.call("_show_closed_intro")
+	_check(not sign.is_visible_in_tree() or sign.disabled, "Registry exposed signing while closed for Banco")
 	circle.call("_on_open_book_pressed")
-	_check(not sign.is_visible_in_tree() or sign.disabled, "Registry allowed signing before writing completed")
-	await create_timer(1.4).timeout
+	_check(not sign.is_visible_in_tree() or sign.disabled, "Registry allowed signing before opening completed")
+	await create_timer(0.5).timeout
 	_enter(sign)
 	_check(await _wait_visible(ui.get("pact_sealed_panel")), "live signing did not reach pact")
 	await _capture("live_signature_to_pact")

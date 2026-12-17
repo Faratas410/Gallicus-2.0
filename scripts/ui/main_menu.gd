@@ -237,7 +237,18 @@ func _show_menu() -> void:
 	settings_panel.visible = false
 	condanna_tooltip.visible = false
 	_refresh_continue_button()
+	_refresh_tagline_visibility()
 	call_deferred("_focus_main_menu")
+
+func _refresh_tagline_visibility() -> void:
+	if tagline_label == null:
+		return
+	var has_history: bool = SaveManager != null and (
+		SaveManager.has_run_save()
+		or SaveManager.get_bando_step() > 0
+		or SaveManager.has_seen_campaign_dialogue("first_strophe")
+	)
+	tagline_label.visible = has_history or _menu_next_step_hint != ""
 
 func _hide_menu() -> void:
 	visible = false
@@ -1208,15 +1219,39 @@ func _style_credits_sheet() -> void:
 	Kit.apply_primary_button(credits_back_button)
 
 func _apply_manifesto_skin() -> void:
-	# Atto a stampa, packages 5-6: menu, utilities, settings, credits, Archive.
-	# The arena threshold keeps its object skin; only native commands migrate.
+	# Unified archway composition: restrained sign under the arch, single clear
+	# entry invitation, and understated typographic utilities on the lower margin.
+	var title_panel := get_node_or_null("CenterContainer/MenuVBox/TitlePanel") as Control
+	if title_panel != null:
+		title_panel.custom_minimum_size = Vector2(520, 136)
+	if menu_vbox != null:
+		menu_vbox.custom_minimum_size = Vector2(680, 0)
+		menu_vbox.add_theme_constant_override("separation", 14)
+	var action_space := get_node_or_null("CenterContainer/MenuVBox/ActionSpace") as Control
+	if action_space != null:
+		action_space.custom_minimum_size = Vector2(0, 28)
+	var utility_space := get_node_or_null("CenterContainer/MenuVBox/UtilitySpace") as Control
+	if utility_space != null:
+		utility_space.custom_minimum_size = Vector2(0, 74)
+	var utility_row := get_node_or_null("CenterContainer/MenuVBox/UtilityRow") as HBoxContainer
+	if utility_row != null:
+		utility_row.add_theme_constant_override("separation", 18)
+	if tagline_label != null:
+		Kit.apply_body(tagline_label, Palette.IVORY)
+		tagline_label.add_theme_font_size_override("font_size", 18)
+		tagline_label.add_theme_color_override("font_shadow_color", Color(Palette.INK, 0.85))
+		tagline_label.add_theme_constant_override("shadow_offset_y", 2)
 	new_game_button.add_theme_font_override("font", Kit.DISPLAY_FONT)
 	new_game_button.add_theme_font_size_override("font_size", Kit.ACTION_COMPACT)
 	Kit.apply_primary_button(continue_button)
 	for menu_action: Button in [achievements_button, settings_button, credits_button]:
-		# Regular-width serif must keep each short menu word on one line.
-		menu_action.custom_minimum_size = Vector2(190, 50)
-	for button: Button in [achievements_button, settings_button, credits_button, back_button, credits_back_button, reset_campaign_button, settings_back_button]:
+		# Understated dark portico-shadow utility pills: never compete with entry
+		# and never wrap IMPOSTAZIONI / CONFIGURACIÓN mid-word.
+		Kit.apply_primary_button(menu_action)
+		menu_action.autowrap_mode = TextServer.AUTOWRAP_OFF
+		menu_action.custom_minimum_size = Vector2(216, 44)
+		menu_action.add_theme_font_size_override("font_size", 18)
+	for button: Button in [back_button, credits_back_button, reset_campaign_button, settings_back_button]:
 		Kit.apply_secondary_button(button)
 	for panel_path: String in ["AchievementsPanel/UtilitySurface", "SettingsPanel/UtilitySurface"]:
 		Kit.apply_panel(get_node(panel_path) as Control, &"ink")

@@ -35,27 +35,23 @@ const SEQUENCES: Dictionary = {
     "lines": [
       {
         "speaker": "nerio",
-        "text": "La tavoletta entra qui. Guarda il vetro: torna soltanto ciò che hai accettato."
-      },
-      {
-        "speaker": "registry",
-        "text": "INGRESSO APERTO\nNessuna promessa iscritta."
+        "text": "Due promesse. Ho posto per una firma."
       },
       {
         "speaker": "rugo",
-        "text": "E quando Orvo copriva la mia voce? Qui arrivava qualcosa?"
+        "text": "E di me, quand'Orvo mi copriva la voce, che cosa ti arrivava?"
       },
       {
         "speaker": "nerio",
-        "text": "Arrivava la firma."
+        "text": "La firma."
       },
       {
         "speaker": "rugo",
-        "text": "Io avevo finito il fiato. Quella l’hai presa tutta?"
+        "text": "Qui mi bruciava per tre giorni."
       },
       {
         "speaker": "nerio",
-        "text": "Tutta. È qui, se vuoi controllare."
+        "text": "Per quello non c'era una riga."
       }
     ]
   },
@@ -152,11 +148,11 @@ const SEQUENCES: Dictionary = {
     "lines": [
       {
         "speaker": "nerio",
-        "text": "Questo è il tuo conto da Vessa. Le cifre le copio io; il margine lo decide lei."
+        "text": "Questo è il tuo conto da Vessa. Io copio la cifra; il margine lo decide lei."
       },
       {
         "speaker": "dima",
-        "text": "Prima dei Denari pagavamo con la voce. Quella dove la metti?"
+        "text": "E la voce, quanto valeva?"
       },
       {
         "speaker": "nerio",
@@ -181,7 +177,7 @@ const SEQUENCES: Dictionary = {
     "lines": [
       {
         "speaker": "dima",
-        "text": "Hai visto la prima fila? Ha le tasche piene di sabbia."
+        "text": "Guarda la prima fila: raccoglie sabbia a piene mani."
       },
       {
         "speaker": "rugo",
@@ -189,7 +185,7 @@ const SEQUENCES: Dictionary = {
       },
       {
         "speaker": "dima",
-        "text": "Adesso se la tengono. Se il patto non piace, la tirano."
+        "text": "Se il patto non piace, la tirano."
       },
       {
         "speaker": "rugo",
@@ -197,11 +193,7 @@ const SEQUENCES: Dictionary = {
       },
       {
         "speaker": "dima",
-        "text": "Tirano monete. Vessa è già lì che le conta."
-      },
-      {
-        "speaker": "rugo",
-        "text": "Quelle almeno si vedono arrivare."
+        "text": "Tirano monete. Vessa le conta prima che tocchino terra."
       }
     ]
   },
@@ -268,15 +260,11 @@ const SEQUENCES: Dictionary = {
     "lines": [
       {
         "speaker": "nerio",
-        "text": "Le altre copie le ho raschiate. Come ogni sera. Passa l’ala: sono lisce."
+        "text": "Le altre copie le ho raschiate. Passa l’ala: sono lisce."
       },
       {
         "speaker": "registry",
         "text": "COPIA RESPINTA\nRiga già iscritta."
-      },
-      {
-        "speaker": "nerio",
-        "text": "Questa invece è ancora qui. Tre lame, e non sono riuscito a toglierla."
       },
       {
         "speaker": "rugo",
@@ -346,23 +334,21 @@ const SEQUENCES: Dictionary = {
   "seat_receipt_after_inquiry": {
     "title": "Il margine piegato",
     "lines": [
-      {"speaker": "dima", "text": "Ho lasciato la ricevuta sul posto. Stanotte qualcuno l'ha ripiegata sul foro."},
-      {"speaker": "rugo", "text": "Hai visto chi?"},
-      {"speaker": "dima", "text": "No. Ma la piega non era la mia. Io la lascio sempre aperta."},
-      {"speaker": "nerio", "text": "La mia copia si ferma qui. Posso segnare il margine, non chi l'ha toccato."},
-      {"speaker": "rugo", "text": "E la ricevuta?"},
-      {"speaker": "dima", "text": "La tengo sul posto. Se torna un'altra mano, troverà ancora il foro."}
+      {"speaker": "dima", "text": "L'avevo lasciata aperta."},
+      {"speaker": "rugo", "text": "La ricevuta?"},
+      {"speaker": "dima", "text": "Guarda dove l'hanno piegata. Proprio sul foro."},
+      {"speaker": "nerio", "text": "Posso segnare il punto. Non chi l'ha toccata."},
+      {"speaker": "dima", "text": "La lascio sul posto. Se torna un'altra mano, troverà ancora il foro."}
     ]
   },
   "seat_voice_after_inquiry": {
     "title": "La fila ascolta",
     "lines": [
-      {"speaker": "dima", "text": "Sono tornata nella prima fila. Alla domanda sul foglio, nessuno ha detto il proprio nome."},
-      {"speaker": "rugo", "text": "E quella voce?"},
-      {"speaker": "dima", "text": "Non l'ho ritrovata. Qualcuno ha fatto spazio accanto a me, senza parlare."},
-      {"speaker": "nerio", "text": "Nella copia posso lasciare il margine aperto. Non posso scrivere chi ha parlato."},
-      {"speaker": "rugo", "text": "La fila ha sentito la domanda."},
-      {"speaker": "dima", "text": "Sì. La prossima volta lascio spazio anch'io, se qualcuno vuole rispondere."}
+      {"speaker": "dima", "text": "La voce non l'ho ritrovata."},
+      {"speaker": "rugo", "text": "E la prima fila?"},
+      {"speaker": "dima", "text": "Quando sono arrivata si sono stretti tutti."},
+      {"speaker": "rugo", "text": "Ti hanno fatto posto."},
+      {"speaker": "nerio", "text": "Nella copia lascio il margine aperto. Senza nomi."}
     ]
   },
   "seat_copy_for_nerio": {
@@ -500,7 +486,7 @@ const SEQUENCES: Dictionary = {
     "lines": [
       {
         "speaker": "lauro",
-        "text": "C’è una gesta che canto da anni. Uno che chiudeva ogni bando, senza fretta."
+        "text": "C’è una gesta che canto da anni. Uno che chiudeva ogni bando, e poi si alzava."
       },
       {
         "speaker": "dima",
@@ -508,11 +494,11 @@ const SEQUENCES: Dictionary = {
       },
       {
         "speaker": "lauro",
-        "text": "Perché non finisce. Arrivo a quando si alza, e la rima non viene."
+        "text": "Arrivo a quel passo, e la rima non viene."
       },
       {
         "speaker": "nerio",
-        "text": "Non viene perché manca la chiusura. Quel fascicolo risulta aperto."
+        "text": "Quel fascicolo risulta aperto."
       },
       {
         "speaker": "rugo",

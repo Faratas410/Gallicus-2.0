@@ -80,6 +80,11 @@ func _new_entry(id: String) -> void:
 	scene.get_node("MenuLayer/MainMenu").get("new_game_button").pressed.emit()
 	await process_frame
 	await process_frame
+	if id == "entry":
+		_check(not view.get("_active") and view.get("_companion_active"), "entry should open non-blocking companion instead of full modal")
+		_check(not save.has_seen_campaign_dialogue("entry"), "entry companion must not mark dialogue completed")
+		view.call("open_extended_conversation")
+		await process_frame
 	_check(view.get("_active") and view.get("_payload").get("id") == id, "entry point did not open " + id)
 
 func _run() -> void:
@@ -105,6 +110,9 @@ func _run() -> void:
 	await _boot()
 	scene.get_node("MenuLayer/MainMenu").get("continue_button").pressed.emit()
 	await process_frame
+	await process_frame
+	_check(not view.get("_active") and view.get("_companion_active"), "interrupted entry did not restore companion strip on Continue")
+	view.call("open_extended_conversation")
 	await process_frame
 	_check(view.get("_active") and view.get("_beat") == 0, "interrupted conversation did not resume from its beginning")
 	var resumed: Dictionary = _gameplay_state()
@@ -164,7 +172,7 @@ func _run() -> void:
 					_check(case_ui.find_child("Btn_Seat_Witness", true, false).has_focus(), "seat choice lacks focus: " + id)
 					case_ui.find_child("Btn_Seat_Defer", true, false).pressed.emit()
 				var focus: Control = root.gui_get_focus_owner()
-				_check(focus != null and focus.name == "Btn_Open_Book", "focus not restored: " + id)
+				_check(focus != null and (focus.name == "Btn_Open_Book" or focus.name == "Btn_Sign_Left"), "focus not restored: " + id)
 	# Racconti wait their turn: one per percorso, never after the farewell.
 	save.commit_registry_evolution(0.0, 0, Evolution.defaults().merged({"samples": 20}, true))
 	manager.set("_registry_era", 0)

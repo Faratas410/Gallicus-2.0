@@ -3,6 +3,7 @@ extends Control
 # Presentation only: RunManager validates choices and SaveManager commits them.
 const Paper = preload("res://scripts/ui/banco_paper.gd")
 const Writing = preload("res://scripts/ui/registry_handwriting.gd")
+const Palette = preload("res://scripts/ui/manifesto_palette.gd")
 const FinalEra = preload("res://scripts/content/final_era.gd")
 var port: RunManagerUiPort
 var title: Label
@@ -22,7 +23,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	port = RunManagerUiPort.new(get_tree())
 	var shade := ColorRect.new()
-	shade.color = Color(0.04, 0.03, 0.02, 0.85)
+	shade.color = Color(Palette.PORTICO, 0.80)
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(shade)
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -96,8 +97,9 @@ func _button(parent: Control, node_name: String, rect: Rect2, choice: String) ->
 	for state: String in ["normal", "hover", "pressed", "disabled"]:
 		button.add_theme_stylebox_override(state, StyleBoxEmpty.new())
 	var focus := StyleBoxFlat.new()
-	focus.bg_color = Color.TRANSPARENT
-	focus.border_color = Writing.INK
+	focus.bg_color = Color(Palette.WAX, 0.08)
+	focus.border_color = Palette.WAX
+	focus.border_width_left = 4
 	focus.border_width_bottom = 3
 	button.add_theme_stylebox_override("focus", focus)
 	for state: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
@@ -503,6 +505,10 @@ func _close(open_followup: bool = false) -> void:
 		call_deferred("_release_story_if_closed")
 		return
 	_hold_story(false)
+	var left_sign := get_node_or_null("../../UI/UI_RunRoot/BettingCircle/CenterContainer/BookFrame/LeftPage/Btn_Sign_Left") as Control
+	if left_sign != null and left_sign.is_visible_in_tree() and not (left_sign as Button).disabled:
+		left_sign.grab_focus()
+		return
 	var registry := get_node_or_null("../../UI/UI_RunRoot/BettingCircle/CenterContainer/BookFrame/ClosedIntro/Btn_Open_Book") as Control
 	if registry != null and registry.is_visible_in_tree():
 		registry.grab_focus()

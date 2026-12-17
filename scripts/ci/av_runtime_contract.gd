@@ -135,7 +135,11 @@ func _verify_presentation(scene: Node) -> void:
 	# This goes through the actual button handler and RunManager, not a phase mock.
 	menu.get("new_game_button").pressed.emit()
 	await process_frame
-	_expect(intro.get("_active"), "first menu entry did not start prologue")
+	await process_frame
+	_expect(not intro.get("_active") and intro.get("_companion_active"), "first menu entry did not show non-blocking companion")
+	intro.call("open_extended_conversation")
+	await process_frame
+	_expect(intro.get("_active"), "extended entry conversation did not open on request")
 	root.get_node("SaveManager").call("load_profile")
 	_expect(not root.get_node("SaveManager").call("has_seen_opening_prologue"), "unfinished dialogue marked as seen")
 	var event: InputEventAction = InputEventAction.new()
@@ -152,8 +156,9 @@ func _verify_presentation(scene: Node) -> void:
 	Input.parse_input_event(event)
 	await process_frame
 	_expect(not intro.get("_active") and not intro.is_processing(), "Escape failed to stop prologue")
+	var left_sign_button: Button = scene.get_node("UI/UI_RunRoot/BettingCircle/CenterContainer/BookFrame/LeftPage/Btn_Sign_Left")
 	var open_button: Button = scene.get_node("UI/UI_RunRoot/BettingCircle/CenterContainer/BookFrame/ClosedIntro/Btn_Open_Book")
-	_expect(root.gui_get_focus_owner() == open_button, "skip did not restore registry focus")
+	_expect(root.gui_get_focus_owner() == left_sign_button or root.gui_get_focus_owner() == open_button, "skip did not restore registry focus")
 	_expect(scene.get_node("MusicDirector").get("_active_key") == "safe", "real registry entry score incorrect")
 	intro.call("_try_open")
 	_expect(not intro.get("_active"), "completed entry dialogue replayed")
@@ -163,6 +168,7 @@ func _verify_presentation(scene: Node) -> void:
 	settings["opening_prologue_seen"] = false
 	settings["campaign_dialogues_seen"] = []
 	intro.call("_try_open")
+	intro.call("open_extended_conversation")
 	await create_timer(0.6).timeout
 	intro.get("_next").pressed.emit()
 	await create_timer(1.0).timeout
@@ -170,9 +176,9 @@ func _verify_presentation(scene: Node) -> void:
 	_expect(intro.get("_image").scale == Vector2.ONE, "reduced motion moved prologue image")
 	menu.call("_on_language_selected", 1)
 	await create_timer(0.1).timeout
-	_expect(intro.get("_caption").text == "ENTRY OPEN\nNo promise inscribed.", "dialogue locale switch stale")
+	_expect(intro.get("_caption").text == "And of me, when Orvo drowned out my voice, what reached your desk?", "dialogue locale switch stale")
 	intro.get("_skip").pressed.emit()
-	_expect(not intro.get("_active") and root.gui_get_focus_owner() == open_button, "dialogue completion blocked input")
+	_expect(not intro.get("_active") and (root.gui_get_focus_owner() == left_sign_button or root.gui_get_focus_owner() == open_button), "dialogue completion blocked input")
 	menu.call("_on_language_selected", 0)
 	ui.set("_scars_detail_text", "A long scar record.\n".repeat(80))
 	ui.call("_show_scars_detail")
@@ -189,7 +195,7 @@ func _verify_presentation(scene: Node) -> void:
 	_expect(root.gui_get_focus_owner() == ui.get("scars_detail_text"), "directional navigation escaped scar detail")
 	ui.get("scars_detail_close").pressed.emit()
 	_expect(not ui.get("scars_detail_panel").visible, "scar close button failed")
-	_expect(open_button.is_visible_in_tree(), "scar detail destroyed underlying registry screen")
+	_expect(left_sign_button.is_visible_in_tree() or open_button.is_visible_in_tree(), "scar detail destroyed underlying registry screen")
 	ui.call("_show_scar_popup", {"name":"TEST", "effect_text":"Test scar effect"})
 	_expect(ui.get("scar_popup_panel").is_visible_in_tree(), "scar notification binding invalid")
 	await create_timer(3.8).timeout
@@ -250,8 +256,7 @@ func _verify_music_route(scene: Node) -> void:
 	OS.unset_environment("GALLICUS_SMOKE")
 	OS.unset_environment("GALLICUS_SMOKE_SEED")
 	_expect_score(scene, "safe", "registry")
-	await _press_route(scene, "Btn_Open_Book")
-	await create_timer(1.2).timeout
+	await create_timer(0.5).timeout
 	var circle: Node = scene.get_node("UI/UI_RunRoot/BettingCircle")
 	var side: String = "Right" if str(circle.call("_offer_id_at", 0)) == "BET_DOUBLE_OR_DIE" else "Left"
 	await _press_route(scene, "Btn_Sign_" + side)

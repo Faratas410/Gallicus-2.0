@@ -31,30 +31,23 @@ vec3 nearest_colour(vec3 colour) {
 
 void fragment() {
 	vec2 uv = UV;
-	vec4 original;
-	float pixel_cell = pixel_rows > 0.0 ? 1.0 / (SCREEN_PIXEL_SIZE.y * pixel_rows) : 0.0;
-	if (pixel_cell > 0.0) {
-		// Move to the centre of this fragment's cell, then average the cell.
-		vec2 step_uv = vec2(dFdx(UV.x), dFdy(UV.y));
-		vec2 offset = (floor(FRAGCOORD.xy / pixel_cell) + 0.5) * pixel_cell - FRAGCOORD.xy;
-		uv = UV + offset * step_uv;
-		vec2 quarter = step_uv * pixel_cell * 0.25;
-		original = (texture(TEXTURE, uv + vec2(-quarter.x, -quarter.y)) + texture(TEXTURE, uv + vec2(quarter.x, -quarter.y))
-			+ texture(TEXTURE, uv + vec2(-quarter.x, quarter.y)) + texture(TEXTURE, uv + vec2(quarter.x, quarter.y))) * 0.25;
-	} else {
-		original = texture(TEXTURE, uv);
-	}
+	vec4 original = texture(TEXTURE, uv);
 	float value = dot(original.rgb, vec3(0.299, 0.587, 0.114));
-	vec3 ash = vec3(value * 1.02, value, value * 0.94);
-	vec3 pigment = mix(original.rgb, ash, wear * 0.55);
+	// Gentle highlight roll-off and warm stone/paper harmony so the painted world
+	// stays unified across menu, bench, book, ritual, and verdict without harsh quantization.
+	vec3 warm_paper = vec3(value * 1.03, value * 0.99, value * 0.91);
+	vec3 pigment = mix(original.rgb, warm_paper, 0.10 + wear * 0.45);
+	float highlight = smoothstep(0.76, 1.0, value);
+	pigment = mix(pigment, pigment * vec3(0.95, 0.92, 0.87), highlight * 0.35);
 	float shadow = 1.0 - smoothstep(0.05, 0.42, value);
-	pigment = mix(pigment, pigment * vec3(0.80, 0.88, 0.78), shadow * wear * 0.35);
+	pigment = mix(pigment, pigment * vec3(0.84, 0.86, 0.80), shadow * wear * 0.35);
 	pigment *= 1.0 - wear * 0.21;
-	if (pixel_cell > 0.0) {
-		// Objects and glyphs keep their tint; cells are either inked or empty.
-		pigment = nearest_colour(pigment * tint.rgb);
-		COLOR = vec4(pigment, step(0.5, original.a) * tint.a);
+	// Subtle optional palette tinting only when pixel_rows is explicitly requested.
+	if (pixel_rows > 0.0) {
+		vec3 quantized = nearest_colour(pigment * tint.rgb);
+		pigment = mix(pigment * tint.rgb, quantized, 0.18);
+		COLOR = vec4(pigment, original.a * tint.a);
 	} else {
-		COLOR = vec4(pigment, original.a * COLOR.a);
+		COLOR = vec4(pigment * tint.rgb, original.a * tint.a);
 	}
 }

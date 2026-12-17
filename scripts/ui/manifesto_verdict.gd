@@ -41,7 +41,7 @@ var saved_notice: Dictionary = {}
 
 func _ready() -> void:
 	ui = get_parent().get_parent().get_parent() as CanvasLayer
-	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	choices = get_node(ROOT_PATH + "Box_PUSH_YOUR_LUCK_CHOICES")
 	atmosphere = Atmosphere.new()
 	atmosphere.pixel_arena = true
@@ -215,7 +215,7 @@ func _receipt_voice(meta: Dictionary) -> String:
 		return tr("Orvo legge la quietanza. Gloria mancante: %d.") % gap
 	if preview.get("ledger_closed", false):
 		return tr("Il conto è chiuso. Resta la Gloria.")
-	return tr("Posso scriverle adesso. Dopo, chissà. Anche lo zero si scrive.")
+	return tr("In mano ti resta questo.")
 
 func _settle_layout() -> void:
 	await get_tree().process_frame
@@ -362,7 +362,7 @@ func _layout() -> void:
 	_place(scars, Rect2(w - 130, 12, 110, 42))
 	scars.add_theme_font_size_override("font_size", roundi(16 * factor))
 	scars.add_theme_font_override("font", TYPE)
-	_place(get_node(ROOT_PATH + "Lbl_PUSH_YOUR_LUCK_TITLEPanel"), Rect2(365, 135, 550, 48))
+	_place(get_node(ROOT_PATH + "Lbl_PUSH_YOUR_LUCK_TITLEPanel"), Rect2(365, 108, 550, 48))
 	Kit.apply_label(ui.get("push_luck_title"), &"title")
 	ui.get("push_luck_title").horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	ui.get("push_luck_title").set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)

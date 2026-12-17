@@ -5,7 +5,7 @@ var paper_style: StyleBoxTexture
 
 func _ready() -> void:
 	mouse_filter = MOUSE_FILTER_IGNORE
-	texture_filter = TEXTURE_FILTER_NEAREST
+	texture_filter = TEXTURE_FILTER_LINEAR
 	paper_style = StyleBoxTexture.new()
 	paper_style.texture = PAPER
 	paper_style.region_rect = Rect2(48, 145, 2077, 420)

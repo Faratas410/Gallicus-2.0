@@ -5,8 +5,8 @@ Ricevi il marchio,Receive the mark
 Gloria in posta,Glory at stake
 Quanto vale fermarsi?,What is stopping worth?
 "VESSA, AL BANCO","VESSA, AT THE COUNTER"
-"Posso scriverle adesso. Dopo, chissà. Anche lo zero si scrive.","I can write them down now. Later? Who knows. Zero can be written too."
-"Il banco è qui. Il permesso, oggi, lo tiene la gradinata.","The counter is here. Today the stands hold the permission."
+"Posso scriverle adesso. Dopo, chissà. Anche lo zero si scrive.",I can write them down now. Later? Who knows. Zero can be written too.
+"Il banco è qui. Il permesso, oggi, lo tiene la gradinata.",The counter is here. Today the stands hold the permission.
 INCASSATA,COLLECTED
 REGISTRATA,RECORDED
 CONTINUA,CONTINUE
@@ -1144,23 +1144,23 @@ Non viene perché manca la chiusura. Quel fascicolo risulta aperto.,It does not 
 Inventala. È il tuo mestiere.,Make it up. That is your trade.
 "Una fine inventata la canta chiunque. Questa la lascio aperta, come il posto.","Anyone can sing an invented ending. This one I leave open, like the seat."
 Nerio: Nessuna. Una copia.,Nerio: None. A copy.
-"Il bando di Orvo è aperto: ogni colpo in più vale doppio.","Orvo's bando is open: every extra strike is worth double."
-"Favore +%d","Favour +%d"
-"Favore -%d","Favour -%d"
-"Pressione %d","Pressure %d"
-"i Segni","the Marks"
+Il bando di Orvo è aperto: ogni colpo in più vale doppio.,Orvo's bando is open: every extra strike is worth double.
+Favore +%d,Favour +%d
+Favore -%d,Favour -%d
+Pressione %d,Pressure %d
+i Segni,the Marks
 "Oggi, a favore del sigillo: %s.","Today, for the seal: %s."
 "Oggi, contro il sigillo: %s.","Today, against the seal: %s."
-"Oggi niente sposta il sigillo.","Today nothing moves the seal."
-"A favore: %s.","For the seal: %s."
+Oggi niente sposta il sigillo.,Today nothing moves the seal.
+A favore: %s.,For the seal: %s.
 ARENA,ARENA
 CATENA,CHAIN
 DENARI,DENARII
 FAVORE,FAVOR
-"Ben disposta: aiuta un po' il sigillo.","Warm: the seal holds a little more."
-"Contro: %s.","Against: %s."
+Ben disposta: aiuta un po' il sigillo.,Warm: the seal holds a little more.
+Contro: %s.,Against: %s.
 "Quietanza versata contro il debito: Denari +%d, il doppio.","Receipt deposited against the debt: Denarii +%d, double."
-"In debito: il banco è chiuso finché il conto non torna in pari. Ogni quietanza versata in debito vale il doppio.","In debt: the counter stays closed until the account is even. Every receipt deposited in debt counts double."
+In debito: il banco è chiuso finché il conto non torna in pari. Ogni quietanza versata in debito vale il doppio.,In debt: the counter stays closed until the account is even. Every receipt deposited in debt counts double.
 Conto in debito. La quietanza vale doppio; salda il conto per riaprire il banco.,Account in debt. The receipt counts double; settle the account to reopen the counter.
 IL POSTO MISURATO,THE MEASURED SEAT
 Vessa misura la fila per venderla. Dima indica il posto vuoto; Nerio mostra una copia che si ferma prima di quel posto. Come lo difendi?,Vessa measures the row for sale. Dima points to the empty seat; Nerio shows a copy that ends before it. How do you defend it?
@@ -1180,7 +1180,7 @@ La ricevuta piegata,The folded receipt
 Il posto è pagato. Perché la pieghi proprio lì?,The seat is paid for. Why fold it right there?
 "C'è un foro sul margine. La piega passa di lì, ma il foglio sotto non c'è.","There is a hole in the margin. The fold passes through it, but the sheet underneath is gone."
 La copia del Registro finisce prima del foro. Avevo ricevuto solo quella parte.,The Registry copy ends before the hole. That was all I received.
-"E da quella copia puoi sapere chi sedeva lì?","And can that copy tell you who sat there?"
+E da quella copia puoi sapere chi sedeva lì?,And can that copy tell you who sat there?
 "Lascio la ricevuta sul posto. Se torna il foglio sotto, sapremo dove attaccarlo.","I will leave the receipt on the seat. If the missing sheet returns, we will know where to fasten it."
 La voce nella fila,The voice in the row
 Ho indicato il posto davanti a tutti. La prima fila ha smesso di contare le monete.,I pointed to the seat before everyone. The front row stopped counting coins.
@@ -1415,3 +1415,40 @@ Rugo: E la fila ha taciuto.,Rugo: The row fell silent.
 Nerio: Il foglio finisce qui.,Nerio: The sheet ends here.
 Dima: La voce andava oltre.,Dima: The voice went further.
 Salvataggio non riuscito. I progressi recenti non sono registrati.,Could not save. Recent progress has not been saved.
+Quale promessa firmi?,Which promise will you sign?
+"Confronta premio, perdita e Segno. Poi firma.","Compare reward, loss, and Mark. Then sign."
+BANCO E REGISTRO,BENCH AND REGISTRY
+BANCO,BENCH
+BANDO,EDICT
+Denari insufficienti,Not enough Denari
+Scegli una pagina per esaminare la firma.,Choose a page to inspect its signature.
+Promessa scelta: %s — Premi FIRMA per vincolarti.,Selected promise: %s — Press SIGN to commit.
+Se regge,If it holds
+Se cede,If it breaks
++%d Gloria in posta.,+%d Glory at stake.
+La posta raddoppia.,The stake doubles.
+In mano ti resta questo.,This is what stays in your hand.
+Due promesse. Ho posto per una firma.,Two promises. I have room for one signature.
+"E di me, quand'Orvo mi copriva la voce, che cosa ti arrivava?","And of me, when Orvo drowned out my voice, what reached your desk?"
+La firma.,The signature.
+Qui mi bruciava per tre giorni.,My throat burned here for three days.
+Per quello non c'era una riga.,There was no line for that.
+Questo è il tuo conto da Vessa. Io copio la cifra; il margine lo decide lei.,This is your account with Vessa. I copy the figure; she sets the margin.
+"E la voce, quanto valeva?","And a voice, how much was it worth?"
+Guarda la prima fila: raccoglie sabbia a piene mani.,Look at the front row: gathering sand by the handful.
+"Se il patto non piace, la tirano.","If they dislike the pact, they throw it."
+Tirano monete. Vessa le conta prima che tocchino terra.,They throw coins. Vessa counts them before they hit the ground.
+Le altre copie le ho raschiate. Passa l’ala: sono lisce.,I scraped the other copies clean. Run your wing over them: smooth.
+L'avevo lasciata aperta.,I had left it open.
+La ricevuta?,The receipt?
+Guarda dove l'hanno piegata. Proprio sul foro.,Look where they folded it. Right across the pinhole.
+Posso segnare il punto. Non chi l'ha toccata.,I can mark the spot. Not who touched it.
+"La lascio sul posto. Se torna un'altra mano, troverà ancora il foro.","I leave it on the seat. If another hand returns, it will still find the pinhole."
+La voce non l'ho ritrovata.,I did not find that voice again.
+E la prima fila?,And the front row?
+Quando sono arrivata si sono stretti tutti.,"When I arrived, they all shifted closer together."
+Ti hanno fatto posto.,They made room for you.
+Nella copia lascio il margine aperto. Senza nomi.,In the copy I leave the margin open. Without names.
+"C’è una gesta che canto da anni. Uno che chiudeva ogni bando, e poi si alzava.","There is a deed I have sung for years. One who closed every edict, and then stood up."
+"Arrivo a quel passo, e la rima non viene.","I reach that step, and the rhyme will not come."
+Quel fascicolo risulta aperto.,That dossier remains open.

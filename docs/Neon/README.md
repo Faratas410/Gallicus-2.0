@@ -1,5 +1,7 @@
 # Gallicus · Mandato di redesign per Neon
 
+**Seconda passata · CP-03 aperto.** Il codice della prima passata è su `main`. Riparti dalla [revisione indipendente per Neo](04_REVISIONE_NEO.md), con le catture e i casi da riprodurre. La base indicata sotto identifica la prova originale.
+
 17 dicembre 2026 · CP-03 · Base `86338750a911e64dcc452f5df230a3db006bd60a` · Windows x64, Godot 4.7.2.
 
 **Neon implementa il nuovo flusso e la revisione della sceneggiatura. Codex revisiona il risultato. Il giocatore giudica il nuovo ingresso.** Questo pacchetto contiene specifiche e riferimenti per il lavoro. Il gioco alla base indicata è ancora quello provato.

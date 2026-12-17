@@ -15,7 +15,7 @@ var button: Button
 
 func _ready() -> void:
 	button = get_parent() as Button
-	texture_filter = TEXTURE_FILTER_NEAREST
+	texture_filter = TEXTURE_FILTER_LINEAR
 	mouse_filter = MOUSE_FILTER_IGNORE
 	focus_mode = FOCUS_NONE
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
@@ -76,6 +76,6 @@ func _draw() -> void:
 		else:
 			var stamp := tr("INCASSATA") if kind == "cashout" else tr("REGISTRATA")
 			var at := support_rect(kind, w).end - Vector2(172, 14)
-			draw_rect(Rect2(at - Vector2(6, 24), Vector2(150, 33)), Color("792d26"), false, 2)
-			draw_string(TYPE, at, stamp, HORIZONTAL_ALIGNMENT_LEFT, 142, 18, Color("792d26"))
+			draw_rect(Rect2(at - Vector2(6, 24), Vector2(150, 33)), Palette.WAX, false, 2)
+			draw_string(TYPE, at, stamp, HORIZONTAL_ALIGNMENT_LEFT, 142, 18, Palette.WAX)
 	draw_set_transform(Vector2.ZERO)

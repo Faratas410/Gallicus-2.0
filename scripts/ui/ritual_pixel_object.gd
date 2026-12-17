@@ -2,6 +2,7 @@ extends Control
 ## Passive object skin. The parent Button retains text, focus, locks and intents.
 const ATLAS = preload("res://assets/ui/generated/ritual_objects_pixel.png")
 const Writing = preload("res://scripts/ui/registry_handwriting.gd")
+const Palette = preload("res://scripts/ui/manifesto_palette.gd")
 const DISPLAY = preload("res://assets/ui/fonts/font_verdict.tres")
 var tile := 0
 var button: Button
@@ -11,7 +12,7 @@ var last_state := ""
 
 func _ready() -> void:
 	mouse_filter = MOUSE_FILTER_IGNORE
-	texture_filter = TEXTURE_FILTER_NEAREST
+	texture_filter = TEXTURE_FILTER_LINEAR
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	resized.connect(_layout)
 	button = get_parent() as Button
@@ -34,7 +35,7 @@ func _label() -> Label:
 
 func sync_copy() -> void:
 	if button == null: return
-	for key: String in ["ManifestoSurface", "PrintedTitle", "Consequence", "WaxTrace"]:
+	for key: String in ["ManifestoSurface", "PrintedTitle", "Consequence", "WaxTrace", "PixelCaption"]:
 		var old := button.get_node_or_null(key) as CanvasItem
 		if old != null: old.hide()
 	for state: String in ["normal", "hover", "pressed", "disabled", "focus"]:
@@ -93,10 +94,12 @@ func _draw() -> void:
 		var half := ATLAS.get_size() * 0.5
 		draw_texture_rect_region(ATLAS, Rect2(Vector2.ZERO, size), Rect2(Vector2(tile % 2, tile / 2) * half, half))
 	if button == null: return
-	var pigment: Color = Color("f4e4b5") if tile == 1 or tile == -2 else Writing.INK
+	var pigment: Color = Palette.IVORY if tile == 1 or tile == -2 else Writing.INK
 	var y: float = size.y * (0.91 if tile == 1 else 0.83 if tile >= 2 else 0.91)
 	if button.has_focus() or button.is_hovered():
-		draw_line(Vector2(size.x * 0.15, y), Vector2(size.x * 0.85, y), pigment, 3)
+		draw_line(Vector2(size.x * 0.15, y), Vector2(size.x * 0.85, y), Palette.WAX if tile >= 2 else Palette.BRASS, 4)
+		if button.has_focus():
+			draw_line(Vector2(size.x * 0.15, y + 4), Vector2(size.x * 0.85, y + 4), pigment, 2)
 	if button.disabled:
 		for dy: float in [0.0, 6.0]:
 			draw_line(Vector2(size.x * 0.43, y + dy), Vector2(size.x * 0.57, y + dy), pigment, 2)

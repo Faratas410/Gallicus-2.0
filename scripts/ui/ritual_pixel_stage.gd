@@ -2,6 +2,7 @@ extends Node
 ## Layout adapter for the three native ritual panels. No flow or game state.
 const ObjectArt = preload("res://scripts/ui/ritual_pixel_object.gd")
 const Writing = preload("res://scripts/ui/registry_handwriting.gd")
+const StatusHeader = preload("res://scripts/ui/ritual_status_header.gd")
 const DISPLAY = preload("res://assets/ui/fonts/font_verdict.tres")
 const ARENA = preload("res://assets/ui/generated/registry_volume_arena.png")
 var panel: Control
@@ -31,8 +32,8 @@ func setup() -> void:
 		elif "Backdrop" in item.name and item is TextureRect:
 			backdrop = item
 			backdrop.texture = ARENA
-			backdrop.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-			backdrop.stretch_mode = TextureRect.STRETCH_SCALE
+			backdrop.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+			backdrop.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	if kind == "FIRST_REACTION":
 		_object(panel, "PactTablet", 0, Rect2(340, 76, 600, 500))
 		_action(ui.get("pact_sealed_advance_button"), -1)
@@ -48,7 +49,7 @@ func setup() -> void:
 		voice_support.texture = region
 		voice_support.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		voice_support.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		voice_support.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		voice_support.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 		panel.add_child(voice_support)
 		panel.move_child(voice_support, 0)
 		_place(voice_support, Rect2(325, 92, 630, 118))
@@ -91,7 +92,16 @@ func _place(control: Control, rect: Rect2) -> void:
 
 func _text(label: Label, rect: Rect2, heading: bool = false, font_size: int = 20) -> void:
 	var support := label.get_parent() as Control
-	support.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+	if heading:
+		var badge := StyleBoxFlat.new()
+		badge.bg_color = Color("292722", 0.86)
+		badge.border_color = Color("b29461", 0.45)
+		badge.border_width_bottom = 2
+		badge.content_margin_left = 14
+		badge.content_margin_right = 14
+		support.add_theme_stylebox_override("panel", badge)
+	else:
+		support.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	_place(support, rect)
 	label.add_theme_font_override("font", DISPLAY if heading else Writing.FONT)
 	label.add_theme_font_size_override("font_size", font_size)
@@ -110,11 +120,13 @@ func _text(label: Label, rect: Rect2, heading: bool = false, font_size: int = 20
 func layout() -> void:
 	var viewport := panel.get_viewport_rect().size
 	var factor: float = minf(viewport.x / 1280.0, viewport.y / 720.0)
-	_place(panel, Rect2(Vector2((viewport.x - 1280 * factor) * 0.5, 128 * factor), Vector2(1280, 592)))
+	var top_inset: float = StatusHeader.CONTENT_TOP
+	var stage_h: float = 720.0 - top_inset
+	_place(panel, Rect2(Vector2((viewport.x - 1280 * factor) * 0.5, top_inset * factor), Vector2(1280, stage_h)))
 	panel.scale = Vector2.ONE * factor
-	_place(box, Rect2(0, 0, 1280, 592))
+	_place(box, Rect2(0, 0, 1280, stage_h))
 	if backdrop != null:
-		_place(backdrop, Rect2(0, 128 * factor, viewport.x, viewport.y - 128 * factor))
+		_place(backdrop, Rect2(0, top_inset * factor, viewport.x, viewport.y - top_inset * factor))
 	if kind == "FIRST_REACTION":
 		_text(ui.get("pact_sealed_title"), Rect2(365, 6, 550, 52), true, 26)
 		_text(ui.get("pact_sealed_subtitle"), Rect2(445, 218, 390, 130))

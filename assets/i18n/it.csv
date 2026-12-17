@@ -1144,23 +1144,23 @@ Non viene perché manca la chiusura. Quel fascicolo risulta aperto.,Non viene pe
 Inventala. È il tuo mestiere.,Inventala. È il tuo mestiere.
 "Una fine inventata la canta chiunque. Questa la lascio aperta, come il posto.","Una fine inventata la canta chiunque. Questa la lascio aperta, come il posto."
 Nerio: Nessuna. Una copia.,Nerio: Nessuna. Una copia.
-"Il bando di Orvo è aperto: ogni colpo in più vale doppio.","Il bando di Orvo è aperto: ogni colpo in più vale doppio."
-"Favore +%d","Favore +%d"
-"Favore -%d","Favore -%d"
-"Pressione %d","Pressione %d"
-"i Segni","i Segni"
+Il bando di Orvo è aperto: ogni colpo in più vale doppio.,Il bando di Orvo è aperto: ogni colpo in più vale doppio.
+Favore +%d,Favore +%d
+Favore -%d,Favore -%d
+Pressione %d,Pressione %d
+i Segni,i Segni
 "Oggi, a favore del sigillo: %s.","Oggi, a favore del sigillo: %s."
 "Oggi, contro il sigillo: %s.","Oggi, contro il sigillo: %s."
-"Oggi niente sposta il sigillo.","Oggi niente sposta il sigillo."
-"A favore: %s.","A favore: %s."
+Oggi niente sposta il sigillo.,Oggi niente sposta il sigillo.
+A favore: %s.,A favore: %s.
 ARENA,ARENA
 CATENA,CATENA
 DENARI,DENARI
 FAVORE,FAVORE
-"Ben disposta: aiuta un po' il sigillo.","Ben disposta: aiuta un po' il sigillo."
-"Contro: %s.","Contro: %s."
+Ben disposta: aiuta un po' il sigillo.,Ben disposta: aiuta un po' il sigillo.
+Contro: %s.,Contro: %s.
 "Quietanza versata contro il debito: Denari +%d, il doppio.","Quietanza versata contro il debito: Denari +%d, il doppio."
-"In debito: il banco è chiuso finché il conto non torna in pari. Ogni quietanza versata in debito vale il doppio.","In debito: il banco è chiuso finché il conto non torna in pari. Ogni quietanza versata in debito vale il doppio."
+In debito: il banco è chiuso finché il conto non torna in pari. Ogni quietanza versata in debito vale il doppio.,In debito: il banco è chiuso finché il conto non torna in pari. Ogni quietanza versata in debito vale il doppio.
 Conto in debito. La quietanza vale doppio; salda il conto per riaprire il banco.,Conto in debito. La quietanza vale doppio; salda il conto per riaprire il banco.
 IL POSTO MISURATO,IL POSTO MISURATO
 Vessa misura la fila per venderla. Dima indica il posto vuoto; Nerio mostra una copia che si ferma prima di quel posto. Come lo difendi?,Vessa misura la fila per venderla. Dima indica il posto vuoto; Nerio mostra una copia che si ferma prima di quel posto. Come lo difendi?
@@ -1180,7 +1180,7 @@ La ricevuta piegata,La ricevuta piegata
 Il posto è pagato. Perché la pieghi proprio lì?,Il posto è pagato. Perché la pieghi proprio lì?
 "C'è un foro sul margine. La piega passa di lì, ma il foglio sotto non c'è.","C'è un foro sul margine. La piega passa di lì, ma il foglio sotto non c'è."
 La copia del Registro finisce prima del foro. Avevo ricevuto solo quella parte.,La copia del Registro finisce prima del foro. Avevo ricevuto solo quella parte.
-"E da quella copia puoi sapere chi sedeva lì?","E da quella copia puoi sapere chi sedeva lì?"
+E da quella copia puoi sapere chi sedeva lì?,E da quella copia puoi sapere chi sedeva lì?
 "Lascio la ricevuta sul posto. Se torna il foglio sotto, sapremo dove attaccarlo.","Lascio la ricevuta sul posto. Se torna il foglio sotto, sapremo dove attaccarlo."
 La voce nella fila,La voce nella fila
 Ho indicato il posto davanti a tutti. La prima fila ha smesso di contare le monete.,Ho indicato il posto davanti a tutti. La prima fila ha smesso di contare le monete.
@@ -1415,3 +1415,40 @@ Rugo: E la fila ha taciuto.,Rugo: E la fila ha taciuto.
 Nerio: Il foglio finisce qui.,Nerio: Il foglio finisce qui.
 Dima: La voce andava oltre.,Dima: La voce andava oltre.
 Salvataggio non riuscito. I progressi recenti non sono registrati.,Salvataggio non riuscito. I progressi recenti non sono registrati.
+Quale promessa firmi?,Quale promessa firmi?
+"Confronta premio, perdita e Segno. Poi firma.","Confronta premio, perdita e Segno. Poi firma."
+BANCO E REGISTRO,BANCO E REGISTRO
+BANCO,BANCO
+BANDO,BANDO
+Denari insufficienti,Denari insufficienti
+Scegli una pagina per esaminare la firma.,Scegli una pagina per esaminare la firma.
+Promessa scelta: %s — Premi FIRMA per vincolarti.,Promessa scelta: %s — Premi FIRMA per vincolarti.
+Se regge,Se regge
+Se cede,Se cede
++%d Gloria in posta.,+%d Gloria in posta.
+La posta raddoppia.,La posta raddoppia.
+In mano ti resta questo.,In mano ti resta questo.
+Due promesse. Ho posto per una firma.,Due promesse. Ho posto per una firma.
+"E di me, quand'Orvo mi copriva la voce, che cosa ti arrivava?","E di me, quand'Orvo mi copriva la voce, che cosa ti arrivava?"
+La firma.,La firma.
+Qui mi bruciava per tre giorni.,Qui mi bruciava per tre giorni.
+Per quello non c'era una riga.,Per quello non c'era una riga.
+Questo è il tuo conto da Vessa. Io copio la cifra; il margine lo decide lei.,Questo è il tuo conto da Vessa. Io copio la cifra; il margine lo decide lei.
+"E la voce, quanto valeva?","E la voce, quanto valeva?"
+Guarda la prima fila: raccoglie sabbia a piene mani.,Guarda la prima fila: raccoglie sabbia a piene mani.
+"Se il patto non piace, la tirano.","Se il patto non piace, la tirano."
+Tirano monete. Vessa le conta prima che tocchino terra.,Tirano monete. Vessa le conta prima che tocchino terra.
+Le altre copie le ho raschiate. Passa l’ala: sono lisce.,Le altre copie le ho raschiate. Passa l’ala: sono lisce.
+L'avevo lasciata aperta.,L'avevo lasciata aperta.
+La ricevuta?,La ricevuta?
+Guarda dove l'hanno piegata. Proprio sul foro.,Guarda dove l'hanno piegata. Proprio sul foro.
+Posso segnare il punto. Non chi l'ha toccata.,Posso segnare il punto. Non chi l'ha toccata.
+"La lascio sul posto. Se torna un'altra mano, troverà ancora il foro.","La lascio sul posto. Se torna un'altra mano, troverà ancora il foro."
+La voce non l'ho ritrovata.,La voce non l'ho ritrovata.
+E la prima fila?,E la prima fila?
+Quando sono arrivata si sono stretti tutti.,Quando sono arrivata si sono stretti tutti.
+Ti hanno fatto posto.,Ti hanno fatto posto.
+Nella copia lascio il margine aperto. Senza nomi.,Nella copia lascio il margine aperto. Senza nomi.
+"C’è una gesta che canto da anni. Uno che chiudeva ogni bando, e poi si alzava.","C’è una gesta che canto da anni. Uno che chiudeva ogni bando, e poi si alzava."
+"Arrivo a quel passo, e la rima non viene.","Arrivo a quel passo, e la rima non viene."
+Quel fascicolo risulta aperto.,Quel fascicolo risulta aperto.

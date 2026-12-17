@@ -11,10 +11,11 @@ const CONTRACT_TITLE_COLOR: Color = Handwriting.INK
 const CONTRACT_HOLDS_COLOR: Color = Handwriting.INK
 const CONTRACT_BREAKS_COLOR: Color = Handwriting.INK
 const CONTRACT_NOTE_COLOR: Color = Handwriting.INK
-const SCREEN_TITLE: String = "SCEGLI LA VIA"
-const SCREEN_SUBTITLE: String = "Leggi la promessa e il costo. Poi firma."
-const CLOSED_SCREEN_TITLE: String = "REGISTRO DELL'ARENA"
+const SCREEN_TITLE: String = "Quale promessa firmi?"
+const SCREEN_SUBTITLE: String = "Confronta premio, perdita e Segno. Poi firma."
+const CLOSED_SCREEN_TITLE: String = "BANCO E REGISTRO"
 const CLOSED_SCREEN_SUBTITLE: String = "Apertura del verbale"
+const Palette = preload("res://scripts/ui/manifesto_palette.gd")
 const REGISTRY_RITUAL_BACKGROUND: Texture2D = preload("res://assets/ui/generated/registry_volume_arena.png")
 const Volume = preload("res://scripts/ui/registry_volume.gd")
 const InkAction = preload("res://scripts/ui/registry_ink_action.gd")
@@ -87,6 +88,9 @@ var _arena_background_default_texture: Texture2D = null
 var _banco_view: Dictionary = {}
 var _bando_view: Dictionary = {}
 var _banco_note_text: String = ""
+var _banco_toggle_button: Button = null
+var _selection_prompt: Label = null
+var _closed_bando_nodes: Array[CanvasItem] = []
 
 func _ready() -> void:
 	_nodes_ready = true
@@ -99,6 +103,8 @@ func _ready() -> void:
 	right_select_button.pressed.connect(_on_select_right_pressed)
 	left_sign_button.pressed.connect(_on_sign_left_pressed)
 	right_sign_button.pressed.connect(_on_sign_right_pressed)
+	left_sign_button.focus_entered.connect(_on_sign_focus_entered.bind(0))
+	right_sign_button.focus_entered.connect(_on_sign_focus_entered.bind(1))
 	if open_book_button != null:
 		open_book_button.pressed.connect(_on_open_book_pressed)
 		open_book_button.mouse_entered.connect(_on_open_book_focus_entered)
@@ -163,8 +169,8 @@ func _build_volume_presentation() -> void:
 	book_frame.custom_minimum_size = Vector2.ZERO
 	book_frame.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	arena_background.texture = REGISTRY_RITUAL_BACKGROUND
-	arena_background.stretch_mode = TextureRect.STRETCH_SCALE
-	arena_background.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	arena_background.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	arena_background.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	get_node("OverlayDim").hide()
 	_volume = Volume.new()
 	_volume.name = "RegistryVolume"
@@ -175,17 +181,49 @@ func _build_volume_presentation() -> void:
 		shell.self_modulate.a = 0.0
 		for child: CanvasItem in shell.get_children():
 			child.hide()
-	_place_on_book(header_label, Rect2(0.31, 0.012, 0.38, 0.065))
+	_place_on_book(header_label, Rect2(0.24, 0.015, 0.52, 0.065))
 	Kit.apply_label(header_label, &"title", Kit.Palette.IVORY)
 	preload("res://scripts/ui/registry_lettering.gd").apply(header_label, 25)
+	var header_bg := StyleBoxFlat.new()
+	header_bg.bg_color = Color(Palette.PORTICO, 0.86)
+	header_bg.border_color = Color(Palette.BRASS, 0.45)
+	header_bg.border_width_bottom = 2
+	header_bg.content_margin_left = 14
+	header_bg.content_margin_right = 14
+	header_label.add_theme_stylebox_override("normal", header_bg)
+	_banco_toggle_button = Button.new()
+	_banco_toggle_button.name = "Btn_Banco_Toggle"
+	_banco_toggle_button.focus_mode = Control.FOCUS_ALL
+	_banco_toggle_button.autowrap_mode = TextServer.AUTOWRAP_OFF
+	book_frame.add_child(_banco_toggle_button)
+	_place_on_book(_banco_toggle_button, Rect2(0.77, 0.018, 0.20, 0.062))
+	Kit.apply_primary_button(_banco_toggle_button, true)
+	_banco_toggle_button.add_theme_font_size_override("font_size", 15)
+	_banco_toggle_button.pressed.connect(_on_banco_toggle_pressed)
+	_selection_prompt = Label.new()
+	_selection_prompt.name = "SelectionPrompt"
+	_selection_prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_selection_prompt.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_selection_prompt.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	book_frame.add_child(_selection_prompt)
+	_place_on_book(_selection_prompt, Rect2(0.46, 0.912, 0.52, 0.068))
+	Kit.apply_body(_selection_prompt, Palette.IVORY)
+	_selection_prompt.add_theme_font_size_override("font_size", 15)
+	var prompt_bg := StyleBoxFlat.new()
+	prompt_bg.bg_color = Color(Palette.PORTICO, 0.88)
+	prompt_bg.border_color = Color(Palette.BRASS, 0.42)
+	prompt_bg.border_width_top = 1
+	prompt_bg.content_margin_left = 10
+	prompt_bg.content_margin_right = 10
+	_selection_prompt.add_theme_stylebox_override("normal", prompt_bg)
 	for index: int in range(2):
 		var page: Control = left_page if index == 0 else right_page
-		_place_on_book(page, Rect2(0.155 if index == 0 else 0.545, 0.235, 0.305, 0.55))
+		_place_on_book(page, Rect2(0.155 if index == 0 else 0.545, 0.215, 0.305, 0.585))
 		page.get_node("LeftPaper" if index == 0 else "RightPaper").hide()
 		var content := page.get_node("Content") as Control
-		_place_on_book(content, Rect2(0, 0, 1, 0.85))
+		_place_on_book(content, Rect2(0, 0, 1, 0.78))
 		var signature: Button = left_sign_button if index == 0 else right_sign_button
-		_place_on_book(signature, Rect2(0.06, 0.88, 0.88, 0.12))
+		_place_on_book(signature, Rect2(0.06, 0.79, 0.88, 0.12))
 		var ink := InkAction.new()
 		ink.name = "InkRule"
 		signature.add_child(ink)
@@ -200,30 +238,34 @@ func _build_volume_presentation() -> void:
 		var node := closed_intro.get_node_or_null(portrait) as CanvasItem
 		if node != null: node.hide()
 	_place_on_book(open_book_button, Rect2(0.60, 0.34, 0.32, 0.13))
-	_place_on_book(banco_title.get_parent(), Rect2(0.035, 0.325, 0.45, 0.66))
+	_place_on_book(banco_title.get_parent(), Rect2(0.035, 0.14, 0.46, 0.78))
 	var writ := preload("res://scripts/ui/banco_paper.gd").new()
 	writ.name = "BandoPaper"
 	closed_intro.add_child(writ)
 	closed_intro.move_child(writ, 0)
 	_place_on_book(writ, Rect2(0.035, 0.10, 0.45, 0.225))
-	# One independent seal, aspect preserved; the paper contains no badges.
 	var mark := TextureRect.new()
 	mark.name = "BandoSeal"
 	mark.texture = preload("res://assets/ui/generated/bando_single_seal.png")
 	mark.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	mark.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	mark.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	mark.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	closed_intro.add_child(mark)
 	_place_on_book(mark, Rect2(0.052, 0.15, 0.056, 0.12))
 	_place_on_book(intro_text, Rect2(0.115, 0.125, 0.335, 0.05))
 	_place_on_book(intro_body.get_parent(), Rect2(0.115, 0.17, 0.335, 0.105))
 	_place_on_book(intro_seal.get_parent(), Rect2(0.115, 0.27, 0.335, 0.035))
+	# Bando is already one clean line in the top bar; hide the duplicate closed-book writ.
+	_closed_bando_nodes = [writ, mark, intro_text, intro_body.get_parent() as CanvasItem, intro_seal.get_parent() as CanvasItem]
+	for dup: CanvasItem in _closed_bando_nodes:
+		if dup != null:
+			dup.hide()
 	var signboard := preload("res://scripts/ui/banco_paper.gd").new()
 	signboard.name = "BancoSignboard"
 	closed_intro.add_child(signboard)
 	closed_intro.move_child(signboard, 0)
-	_place_on_book(signboard, Rect2(0.035, 0.325, 0.45, 0.085))
+	_place_on_book(signboard, Rect2(0.035, 0.14, 0.46, 0.09))
 	for label: Label in [intro_text, intro_body, intro_seal]:
 		label.add_theme_font_override("font", Handwriting.FONT)
 		label.add_theme_color_override("font_color", Handwriting.INK)
@@ -370,10 +412,22 @@ func _on_banco_pressed(item_id: String) -> void:
 	if GameEvents != null and GameEvents.has_signal("request_banco_purchase"):
 		GameEvents.request_banco_purchase.emit(item_id)
 
+func _on_banco_toggle_pressed() -> void:
+	if _opening_locked or _submit_locked or _awaiting_open_request:
+		return
+	_play_sfx(&"button_click")
+	_show_closed_intro()
+	call_deferred("_focus_open_book")
+
 func _render_banco() -> void:
 	if not _nodes_ready:
 		return
 	var denari: int = int(_banco_view.get("denari", 0))
+	var banco_closed: bool = bool(_banco_view.get("closed", false))
+	if _banco_toggle_button != null:
+		_banco_toggle_button.text = "%s · %d" % [tr("BANCO"), denari]
+		_banco_toggle_button.visible = not _awaiting_open_request and not banco_closed
+		_banco_toggle_button.disabled = _opening_locked or _submit_locked
 	if banco_title != null:
 		banco_title.text = "%s  ·  %s" % [tr("BANCO DI VESSA"), tr("Conto %d Denari") % denari]
 	var items: Array = _banco_view.get("items", []) as Array
@@ -388,16 +442,21 @@ func _render_banco() -> void:
 				if item_value is Dictionary and str((item_value as Dictionary).get("id", "")) == item_id:
 					item = item_value as Dictionary
 			button.visible = not item.is_empty()
-			button.disabled = not bool(item.get("available", false))
+			var available: bool = bool(item.get("available", false))
+			var price: int = int(item.get("price", 0))
+			button.disabled = not available
+			var price_line: String = tr("%d Denari") % price
+			if not available and not banco_closed and denari < price:
+				price_line = "%s · %s" % [price_line, tr("Denari insufficienti")]
 			button.text = "%s\n%s\n%s" % [
 				tr(str(item.get("title", ""))),
 				tr(str(item.get("text", ""))),
-				tr("%d Denari") % int(item.get("price", 0)),
+				price_line,
 			]
 			Kit.apply_action(button, &"paper", true, false, Kit.ACTION_COMPACT, false, true)
 	if banco_note != null:
 		var note: String = _banco_note_text
-		if bool(_banco_view.get("closed", false)):
+		if banco_closed:
 			note = tr("Vessa ha chiuso il banco. Il conto resta all'ultima cifra.")
 		elif bool(_banco_view.get("in_debt", false)):
 			note = tr("Conto in debito. La quietanza vale doppio; salda il conto per riaprire il banco.")
@@ -435,7 +494,13 @@ func open() -> void:
 	reset()
 	visible = true
 	_show_closed_intro()
-	call_deferred("_focus_open_book")
+	# Open the Registry directly onto the two promises when an authoritative offer is ready.
+	# Banco remains accessible before signing via Btn_Banco_Toggle.
+	if not _betting_circle_options.is_empty():
+		_awaiting_open_request = false
+		_play_open_animation()
+	else:
+		call_deferred("_focus_open_book")
 	if GameEvents.has_signal("modal_opened"):
 		GameEvents.modal_opened.emit("betting_circle")
 
@@ -496,7 +561,7 @@ func _play_open_animation() -> void:
 	_open_tween = create_tween()
 	_open_tween.set_trans(Tween.TRANS_QUAD)
 	_open_tween.set_ease(Tween.EASE_IN_OUT)
-	_open_tween.tween_property(_volume, "opening", 1.0, 1.25)
+	_open_tween.tween_property(_volume, "opening", 1.0, 0.34)
 	_open_tween.tween_callback(_finish_open_animation)
 
 func _show_closed_intro() -> void:
@@ -524,6 +589,10 @@ func _show_closed_intro() -> void:
 		closed_intro.modulate = Color(1.0, 1.0, 1.0, 1.0)
 	if open_book_button != null:
 		open_book_button.disabled = false
+	if _banco_toggle_button != null:
+		_banco_toggle_button.visible = false
+	if _selection_prompt != null:
+		_selection_prompt.visible = false
 	_set_registry_table_closed_state(REGISTRY_TABLE_STATE_NORMAL)
 	_set_book_input_enabled(false)
 
@@ -700,6 +769,12 @@ func _finish_open_animation() -> void:
 	_apply_selection_visual()
 	_update_sigilla_state()
 	_set_book_input_enabled(true)
+	if _banco_toggle_button != null:
+		_banco_toggle_button.visible = not bool(_banco_view.get("closed", false))
+		_banco_toggle_button.disabled = false
+	if _selection_prompt != null:
+		_selection_prompt.visible = true
+		_update_selection_prompt()
 	call_deferred("_focus_first_signature")
 
 func _update_page_idle_motion() -> void:
@@ -749,11 +824,33 @@ func _on_settings_changed(payload: Dictionary) -> void:
 		_finish_open_animation()
 	_restore_page_positions()
 
+func _is_covered_by_overlay() -> bool:
+	var root_scene := get_tree().current_scene if is_inside_tree() else null
+	if root_scene == null:
+		return false
+	var prologue := root_scene.get_node_or_null("OpeningPrologue")
+	if prologue != null:
+		if bool(prologue.get("_active")):
+			return true
+		var seat_case := prologue.get_node_or_null("SeatCase") as Control
+		if seat_case != null and seat_case.visible:
+			return true
+	var ui_layer := root_scene.get_node_or_null("UI")
+	if ui_layer != null:
+		var scars_detail := ui_layer.get("scars_detail_panel") as Control
+		if scars_detail != null and scars_detail.visible:
+			return true
+	return false
+
 func _focus_open_book() -> void:
+	if _is_covered_by_overlay():
+		return
 	if open_book_button != null and open_book_button.visible and not open_book_button.disabled:
 		open_book_button.grab_focus()
 
 func _focus_first_signature() -> void:
+	if _is_covered_by_overlay():
+		return
 	for button: Button in [left_sign_button, right_sign_button]:
 		if button != null and button.visible and not button.disabled:
 			button.grab_focus()
@@ -775,11 +872,24 @@ func _on_select_left_pressed() -> void:
 	if _opening_locked:
 		return
 	_select_offer_index(0)
+	if left_sign_button != null and not left_sign_button.disabled:
+		left_sign_button.grab_focus()
 
 func _on_select_right_pressed() -> void:
 	if _opening_locked:
 		return
 	_select_offer_index(1)
+	if right_sign_button != null and not right_sign_button.disabled:
+		right_sign_button.grab_focus()
+
+func _on_sign_focus_entered(index: int) -> void:
+	if _opening_locked or _submit_locked:
+		return
+	var target_id: StringName = _offer_id_at(index)
+	if target_id != &"" and selected_bet_id != target_id:
+		selected_bet_id = target_id
+		_apply_selection_visual()
+		_update_sigilla_state()
 
 func _select_offer_index(index: int) -> void:
 	if index < 0 or index >= _betting_circle_options.size():
@@ -789,6 +899,19 @@ func _select_offer_index(index: int) -> void:
 	_play_sfx(&"cursor_move")
 	_apply_selection_visual()
 	_update_sigilla_state()
+
+func _update_selection_prompt() -> void:
+	if _selection_prompt == null:
+		return
+	var chosen_name: String = ""
+	for offer: Dictionary in _betting_circle_options:
+		if StringName(str(offer.get("id", ""))) == selected_bet_id:
+			chosen_name = tr(str(offer.get("name", "")))
+			break
+	if chosen_name == "":
+		_selection_prompt.text = tr("Scegli una pagina per esaminare la firma.")
+	else:
+		_selection_prompt.text = tr("Promessa scelta: %s — Premi FIRMA per vincolarti.") % chosen_name
 
 func _reset_button_state() -> void:
 	left_select_button.disabled = _opening_locked or _betting_circle_options.size() < 1
@@ -810,6 +933,7 @@ func _apply_selection_visual() -> void:
 		right_page.modulate = Color.WHITE
 	left_sign_button.set_meta(&"page_selected", left_selected)
 	right_sign_button.set_meta(&"page_selected", right_selected)
+	_update_selection_prompt()
 
 func _offer_id_at(index: int) -> StringName:
 	if index < 0 or index >= _betting_circle_options.size():
@@ -987,36 +1111,42 @@ func _find_bet_data(bet_id: StringName) -> Dictionary:
 	return {}
 
 func _format_contract_body(title: String, _subtitle: String, doom_text: String, condition_text: String, pact_text: String, bet_id: StringName = &"", stake_gain: int = -1, conditions: Dictionary = {}) -> String:
-	# Three levels only (docs/direction.md): title, the deal, then what holds and
-	# what breaks. Shared body typography preserves the existing BBCode content.
+	# Aligned comparison layout (docs/Neon/01_FLUSSO.md):
+	# 1) Title, 2) Odds, 3) If holds / If breaks, 4) Scar consequence in wax accent.
 	var lines: Array[String] = []
 	var title_text: String = tr(title.strip_edges())
 	if title_text != "":
 		lines.append("[center]%s[/center]" % Handwriting.heading(title_text, CONTRACT_TITLE_SIZE, CONTRACT_TITLE_COLOR))
-	# A fixed paper page keeps the complete terms, without repeating the
-	# atmospheric subtitle or the doom preamble above their mechanical effect.
-	var holds: Array[String] = _translated_lines(condition_text)
 	var stake_terms: Dictionary = _stake_terms(bet_id, stake_gain)
 	if not stake_terms.is_empty():
-		# The family's odds and stake replace the generic condition sentence.
-		holds = [str(stake_terms.holds)]
-	if not holds.is_empty():
-		lines.append(_contract_heading(tr("SE IL PATTO REGGE"), CONTRACT_HOLDS_COLOR))
-		lines.append(_escape_bbcode(" ".join(holds)))
+		var odds_line: String = str(stake_terms.get("odds", ""))
+		if odds_line != "":
+			lines.append("[center][i]%s[/i][/center]" % _escape_bbcode(odds_line))
+		lines.append("%s  %s" % [
+			_contract_heading(tr("Se regge"), CONTRACT_HOLDS_COLOR),
+			_escape_bbcode(str(stake_terms.get("reward", ""))),
+		])
+		lines.append("%s  %s" % [
+			_contract_heading(tr("Se cede"), CONTRACT_BREAKS_COLOR),
+			_escape_bbcode(str(stake_terms.get("breaks", ""))),
+		])
+	else:
+		var holds: Array[String] = _translated_lines(condition_text)
+		if not holds.is_empty():
+			lines.append(_contract_heading(tr("SE IL PATTO REGGE"), CONTRACT_HOLDS_COLOR))
+			lines.append(_escape_bbcode(" ".join(holds)))
 	var breaks: Array[String] = _translated_lines(doom_text)
 	if not breaks.is_empty():
-		lines.append(_contract_heading(tr("SE IL PATTO CEDE"), CONTRACT_BREAKS_COLOR))
-		# The catalog closes every doom block with its mechanical effect.
 		var effect_line: String = _strip_effect_prefix(breaks[breaks.size() - 1])
-		if not stake_terms.is_empty():
-			effect_line = "%s %s" % [str(stake_terms.breaks), effect_line]
-		lines.append(_escape_bbcode(effect_line))
+		# Separate the differentiating Scar/Segno in wax accent so identical
+		# reward/loss offers immediately reveal what sets them apart.
+		lines.append("")
+		lines.append("[color=#%s]%s[/color]" % [Palette.WAX.to_html(false), _escape_bbcode(effect_line)])
 	var today: String = _seal_conditions_text(conditions)
 	if today != "":
 		lines.append("[i]%s[/i]" % _escape_bbcode(today))
 	var pact_lines: Array[String] = _translated_lines(pact_text)
 	if not stake_terms.is_empty():
-		# The old reward blurb would contradict the stake line above.
 		pact_lines = []
 	if not pact_lines.is_empty():
 		lines.append("\n[center][color=#%s]%s[/color][/center]" % [CONTRACT_NOTE_COLOR.to_html(false), _escape_bbcode(" ".join(pact_lines))])
@@ -1025,7 +1155,7 @@ func _format_contract_body(title: String, _subtitle: String, doom_text: String, 
 	return "\n".join(lines)
 
 func _seal_conditions_text(conditions: Dictionary) -> String:
-	# Today's Favore, Pressione and Segni move every page's odds the same way.
+	# Show active Favore, Pressione or Segni only when they actually move the seal.
 	if conditions.is_empty():
 		return ""
 	var helps: Array[String] = []
@@ -1046,7 +1176,7 @@ func _seal_conditions_text(conditions: Dictionary) -> String:
 	if not weighs.is_empty():
 		parts.append(tr("Contro: %s.") % ", ".join(weighs))
 	if parts.is_empty():
-		return tr("Oggi niente sposta il sigillo.")
+		return ""
 	return " ".join(parts)
 
 func _stake_terms(bet_id: StringName, stake_gain: int = -1) -> Dictionary:
@@ -1054,17 +1184,19 @@ func _stake_terms(bet_id: StringName, stake_gain: int = -1) -> Dictionary:
 		return {}
 	var profile: Dictionary = BetCatalog.get_pact_family_profile(bet_id)
 	var odds: String = tr(str(profile.get("odds", "")))
-	# RunManager sends the gain for the current arena; the catalog base covers previews.
 	var gain: int = stake_gain if stake_gain >= 0 else int(profile.get("stake_gain", 0))
+	var reward: String = tr("+%d Gloria in posta.") % gain
 	var holds: String = tr("%s: +%d Gloria in posta.") % [odds, gain]
 	if bet_id == BetCatalog.BET_DOUBLE_OR_DIE:
+		reward = tr("La posta raddoppia.")
 		holds = tr("%s: la posta raddoppia.") % odds
 	if int(profile.get("pressure_relief", 0)) > 0:
+		reward = "%s %s" % [reward, tr("Pressione -1.")]
 		holds = "%s %s" % [holds, tr("Pressione -1.")]
 	var breaks: String = tr("Perdi metà della posta.")
 	if StringName(str(profile.get("stake_loss", ""))) == BetCatalog.STAKE_LOSS_ALL:
 		breaks = tr("Perdi tutta la posta.")
-	return {"holds": holds, "breaks": breaks}
+	return {"odds": odds, "reward": reward, "holds": holds, "breaks": breaks}
 
 func _contract_heading(text: String, color: Color) -> String:
 	return Handwriting.heading(text, CONTRACT_HEADING_SIZE, color)

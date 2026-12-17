@@ -159,7 +159,7 @@ func _run() -> void:
 						_fail("resume changed " + key + " at " + step)
 				resumed[step] = true
 				continue
-			if _press("SkipPrologue") or _press("Btn_Open_Book"):
+			if _press("CompanionListen") or _press("SkipPrologue") or _press("Btn_Open_Book"):
 				continue
 			var circle: Node = scene.get_node("UI/UI_RunRoot/BettingCircle")
 			if _available("Btn_Sign_Left") or _available("Btn_Sign_Right"):

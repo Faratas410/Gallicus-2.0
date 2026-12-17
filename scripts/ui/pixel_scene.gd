@@ -4,14 +4,12 @@ extends RefCounted
 ## reading text keeps the regular serif. Presentation only, no gameplay state.
 const RitualEnvironment = preload("res://scripts/ui/ritual_environment.gd")
 const PALETTE = preload("res://assets/ui/official/pixel_palette.png")
-const TITLE_FONT = preload("res://assets/ui/official/typography/pixelify_sans/PixelifySans-Regular.ttf")
+const TITLE_FONT = preload("res://assets/ui/fonts/font_verdict.tres")
 const Caption = preload("res://scripts/ui/pixel_caption.gd")
-## Art pixels per screen height: 640x360, two viewport pixels per cell at 720p.
-const ROWS: float = 360.0
-## Pixelify Sans draws one pixel every 100 units: 40 px puts one font pixel on
-## two art pixels for titles, 30 px keeps the seal word inside its plate.
-const TITLE_SIZE: int = 40
-const ACTION_SIZE: int = 30
+## Unified illustrated finish: 0 preserves painted surfaces without harsh quantization.
+const ROWS: float = 0.0
+const TITLE_SIZE: int = 30
+const ACTION_SIZE: int = 24
 
 static func apply_canvas(item: CanvasItem) -> void:
 	var material := item.material as ShaderMaterial
@@ -34,7 +32,7 @@ static func apply_judgment(panel: Control, backdrop: TextureRect) -> void:
 	apply_title(box.get_node("Lbl_RESOLUTION_TITLEPanel/Lbl_RESOLUTION_TITLE") as Label)
 	var seal: Button = box.get_node("Btn_RESOLUTION_STRIKE")
 	apply_canvas(seal)
-	if seal.get_node_or_null("PixelCaption") != null:
+	if seal.has_node("PixelRitualObject") or seal.get_node_or_null("PixelCaption") != null:
 		return
 	# The shader would resample the glyphs too: draw the words on a child.
 	for state: String in ["font_color", "font_disabled_color"]:

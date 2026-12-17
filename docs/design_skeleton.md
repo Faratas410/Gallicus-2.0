@@ -46,44 +46,15 @@ menu -> new run -> bet -> pact ritual -> intermediate choice
    esporre numeri o nomi di Era.
 6. Il Silenzio terminale conduce all'Assenza del Registro e chiude il gioco.
 
-## Stato reale
+## Stato reale e priorità
 
-Disponibile:
+Il gioco comprende il ciclo del singolo percorso, salvataggio e ripresa, Archivio, Segni, temi dell'arena, scommesse, Banco e bandi. La campagna comprende la vicenda del posto vuoto, la firma nascosta, i Silenzi e l'Assenza persistente. Le prove automatiche documentano la possibilità di arrivare alla fine. La [roadmap](development_plan.md) distingue implementazione, verifiche sul candidato e accettazione umana.
 
-- ritual loop end-to-end;
-- bet, scars, condanne, ending e temi arena;
-- save/continue e impostazioni;
-- Archivio e segnali di riconoscimento;
-- smoke automatici per loop e route principali;
-- tema originale ImageGen e prime variazioni ambientali;
-- firma, isteresi, Ere e Assenza persistenti verificate localmente.
-
-Da completare per 1.0:
-
-- stabilita', accessibilita' ed export del Core Playable Candidate;
-- validazione umana di firma, Silenzi, ramp e ritmo della campagna;
-- checkpoint Linux della nuova spine e messa in scena completa;
-- contenuti e localizzazioni completi;
-- identita' audio, VFX e cinematiche in-engine;
-- accessibilita', export e QA pubblica;
-- preparazione store, configurazione Steam, review e lancio verificato.
-
-## Priorita' operativa: Core Playable Candidate
-
-Prima di aggiungere altri sistemi della campagna, il loop singola-run esistente
-viene portato a una build interna completa, leggibile ed esportabile. Memoria,
-convergenza, Ere, Silenzi, cinematiche ed espansione contenuti erano congelati
-fino al playtest go/no-go di `CP-03` nel piano originario. La richiesta del 28
-ottobre autorizza l'espansione della campagna; il gate umano rimane necessario.
-Questo gate non e' una release intermedia
-e non riduce la promessa o la Definition of Done di Gallicus 1.0.
-
-La produzione segue cinque stage attivi verso 1.0: Core Playable Candidate,
-Campaign Spine, Content & Readability, Audiovisual Lock e Release Lock. La
-Media Vertical Slice preparata confluisce nell'Audiovisual Lock soltanto dopo
-che campagna e contenuto sono verificati.
+**Core Playable Candidate** è lo stage attivo. CP-03 richiede una decisione sulla comprensione del rituale. Dopo il go, Campaign Spine verifica la campagna esistente, Content & Readability il significato delle scelte, Audiovisual Lock la resa sul lungo periodo e Release Lock la build candidata. Le [decisioni di prodotto](product_decisions.md) indicano quali ipotesi richiedono osservazioni prima di intervenire.
 
 ## Pilastri
+
+La [prova dell'esperienza](player_experience.md) cerca tre effetti osservabili. La persona sa spiegare perché rischia, riconosce le tracce di una scelta e capisce quando la campagna è finita. I seguenti principi sostengono questi effetti.
 
 - **Atto fisico:** il player manipola oggetti credibili, non menu astratti.
 - **Conseguenza leggibile:** rischio e costo sono comprensibili prima del gesto.

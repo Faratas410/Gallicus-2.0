@@ -1,138 +1,89 @@
-# Gallicus Playtest Guide
+# Guida al playtest di Gallicus
 
-## Prove isolate su Windows · 12 dicembre 2026
+## Ordine delle prove
 
-Aprire `PLAYTEST_GALLICUS.cmd` in un checkout importato con Godot 4.7.2
-e Python 3. Scegliere 1–3 per le tre prove brevi e 4–6 per le campagne.
-Ogni numero riutilizza la stessa cartella in `artifacts/playtest/`.
-Usare un numero nuovo per una prima partita. Non avviare due copie sullo
-stesso numero. La chiusura del gioco aggiorna `sessioni.txt` e, dopo almeno
-un percorso concluso, `tempi.txt`. Annotare in `osservazioni.md` il commit,
-le modifiche locali e i minuti di lettura del fascicolo separati dalle pause.
+1. Condurre tre sessioni umane CP-03, ciascuna da 2–3 minuti, su una build interna identificata. Raccogliere le osservazioni e il risultato del checkpoint Linux `full` sul commit candidato per la decisione go/no-go.
+2. Con decisione go, cronometrare almeno una prima campagna umana da profilo pulito fino all'Assenza del Registro per il percorso verso `CS-04`.
+3. Al Release Lock servono almeno tre campagne umane complete sulle build candidate e le altre prove di release.
 
-Prima del clic chiedere quanta Gloria e quanti Denari verranno registrati,
-se il bando sarà chiuso e cosa accadrà alla posta col rilancio. Alla
-ripresa chiedere quale scelta è stata ricordata. Confrontare il primo
-momento di stanchezza con il tratto più lungo di solo rito e il tempo
-successivo al congedo. Alternare mouse, tastiera e Movimento ridotto.
-Registrare il contributo di musica e segnali con casse e cuffie. Riferire
-separatamente durata attiva, lettura e tempo totale. Non suggerire ai
-partecipanti la durata attesa.
+La [roadmap](development_plan.md) definisce i gate. La [mappa delle verifiche](testing.md) descrive i controlli tecnici e il [registro](playtest_feedback_log.md) raccoglie sessioni, riscontri e decisioni.
 
-## Tipi di sessione
+## Avvio rapido dalla build CP-03
 
-### Run usability
+Estrarre tutto lo ZIP in una cartella scrivibile. Aprire `AVVIA_CP03.cmd` accanto a `Gallicus.exe`, selezionare un profilo nuovo con 1, 2 o 3. Per riprendere scegliere lo stesso numero. Il [launcher dell'export](../tools/AVVIA_CP03.cmd) conserva dati e orari di processo in `Profili/Prova-N/` accanto all'eseguibile. Ogni profilo si usa da una sola istanza alla volta. Un'altra estrazione in una cartella nuova offre tre profili puliti senza cancellare i precedenti.
 
-Durata: 20-30 minuti.
+Il file `sessioni.txt` registra apertura e chiusura del processo. Per misurare il giro usare il cronometro del moderatore. L'avvio diretto dell'EXE usa invece il profilo ordinario.
 
-Verifica comprensione del ritual loop, oggetti, feedback e route.
+## Preparare la sessione
 
-### Campaign
+- Identificare commit, diff locale incluso, tipo di build, sistema e risoluzione. Per un export conservare manifest e SHA-256. Per Steam registrare anche BuildID e branch.
+- Assegnare un codice al partecipante e registrare familiarità con il gioco, lingua di lettura, input, Movimento ridotto, casse o cuffie, ora d'inizio e fine. Partire da un profilo pulito per ogni primo tentativo. Conservare il profilo per le prove di ripresa.
+- Per il checkout Windows già importato con Godot 4.7.2 e Python 3, aprire `PLAYTEST_GALLICUS.cmd`. Gli slot 1–3 sono per le prove brevi e 4–6 per le campagne. Scegliere uno slot nuovo alla prima partita, lo stesso alla ripresa. Ogni slot ha la propria cartella in `artifacts/playtest/` e si usa da una sola istanza alla volta.
+- Il launcher del checkout aggiorna `sessioni.txt`, prepara `osservazioni.md` e genera `tempi.txt` quando è disponibile un log di percorsi conclusi. Per il gate dell'export avviare anche l'EXE fuori dall'editor da profilo isolato. Per la prova di distribuzione seguire [la procedura Steam](steam_release.md).
 
-Obiettivo di prodotto: circa 10 ore di contenuto significativo, ancora da
-verificare; non assumere che il candidato attuale raggiunga questa durata.
-Consentire piu' sessioni, pause e resume; registrare tempo attivo e pause
-separatamente, oltre a blocchi, aiuti, abbandoni e ripetizione percepita.
+## Moderare il primo tentativo
 
-Verifica convergenza, Ere, Silenzi, contenuto e finale terminale.
+Consegnare il gioco e dire «Inizia e gioca come faresti da solo». Lasciare che la persona scelga cosa leggere, saltare o provare. Tenere riservate durata attesa, condizioni delle Ere, risultati delle scelte e significato del finale. Annotare prima ciò che fa da sola, poi fare domande a un passaggio naturale. Per una previsione, usare «Che cosa ti aspetti se lo fai?» e annotare la risposta prima del gesto.
 
-Misura del tempo attivo (31 ottobre 2026): il gioco scrive in locale
-`user://session_log.jsonl`, una riga per percorso chiuso con il tempo
-trascorso dentro il percorso a finestra attiva (esclusi menu e fascicolo),
-Era, chiusura, scene ascoltate e conto. Il file non viene inviato. Su Windows
-si trova nella cartella dati utente di Godot del progetto (`%APPDATA%`).
-Partire da un profilo pulito, poi riassumere la sessione con:
+Se si blocca, segnare punto e durata. Chiedere che cosa stava cercando di fare e che cosa si aspettava. Se serve, offrire il minimo aiuto, riportare le parole usate e annotare ciò che cambia dopo l'intervento. Registrare uno stop o un abbandono con l'ultimo punto raggiunto e la motivazione riferita, se disponibile.
+
+## CP-03 · Tre prove brevi
+
+La prima prova serve a capire se la persona trova la prossima azione, capisce la posta e vuole continuare. Preparare lingua e comandi prima di partire. Cronometrare dal primo input su Nuova partita, includendo il prologo. Lasciare libera la scelta di saltarlo. Non spiegare il rito e non accelerarlo.
+
+| Quando | Cosa annotare |
+| --- | --- |
+| Primo minuto | Primo gesto autonomo, primo dubbio e tempo fino alla firma |
+| A due minuti | Ultimo passaggio raggiunto senza aiuto e scelta che la persona sta cercando di fare |
+| Entro tre minuti | Alla prima pausa naturale, annotare se si è visto il responso, cosa si rischia e se la persona vuole fare un altro giro |
+
+A tre minuti segnare il punto raggiunto anche se il percorso è incompleto. Il gioco resta aperto. Registrare a parte l'eventuale prosecuzione volontaria. Se la persona non arriva al bivio, registrare il blocco o il tempo assorbito dai passaggi precedenti. Evitare di attribuirle un giudizio sul rilancio.
+
+Per le **tre prove** usare preferibilmente tre primi ingressi indipendenti. Ripetizioni della stessa persona vanno identificate come tali. Al termine chiedere soltanto «Che cosa stavi cercando di fare?», «Cosa potevi perdere?» e «Giocheresti ancora? Perché?». Le domande di dettaglio sotto servono per approfondire dopo il giro.
+
+Completare separatamente i controlli su mouse e tastiera, 1280×720 e 1920×1080, Movimento ridotto, ripresa, fascicolo e audit delle lingue. Non forzare queste verifiche dentro i tre minuti.
+
+### Cosa osservare durante il percorso
+
+| Momento | Osservazione o domanda neutra |
+| --- | --- |
+| Soglia e prologo | Come inizia? Dopo l'ingresso, «Chi pensi di essere qui? Che cosa vuoi fare adesso?» |
+| Registro e firma | Quale oggetto usa per capire e confermare la promessa? «Che cosa ti aspetti che cambi dopo la firma?» |
+| Patto, Gradinata e Rito | Quale segnale collega all'azione? «Cosa ti ha fatto scegliere quel gesto? Cosa è cambiato dopo?» |
+| Posta | Prima della scelta, «Che cosa succederebbe con ciascuna opzione che vedi?» Se utile, chiedere cosa si aspetta per Gloria, Denari e bando prima di leggere l'effetto. Registrare previsione e risultato, incluso il motivo attribuito a un'opzione bloccata. |
+| Fascicolo e ripresa | «Dove cercheresti quello che è successo? Da dove pensi di riprendere?» Annotare ciò che la persona trova e ciò che riconosce dopo Continua. |
+| Fine dei 2–3 minuti | Annotare se la persona avvia un altro percorso di sua iniziativa. «Quale scelta rifaresti volentieri? C'è stato un punto in cui avresti smesso?» Annotare il momento indicato e il motivo. |
+
+Registrare le route e le linguette effettivamente attraversate. La copertura del gate comprende incasso, rilancio, condanna e Registro finale, oltre a scommessa successiva, nuovo percorso e ritorno al menu dal fascicolo. Per il Registro finale osservare il fascicolo quando si chiude questa route e verificare la disponibilità delle azioni. Se una route non emerge nel primo tentativo, completare la copertura con una prova mirata e indicare come è stata raggiunta. Classificare come non osservate le route che restano scoperte. Gli [scenari smoke](testing.md#smoke-runtime) danno la prova tecnica delle transizioni.
+
+### Confrontare IT, EN ed ES
+
+Sulla stessa build aprire gli stessi stati comparabili a 1280×720 e 1920×1080. Per ciascuna delle sei combinazioni segnare le schermate ispezionate e gli ingombri reali. Passare da menu e Opzioni a Registro e firma, Patto, Gradinata, Rito, posta, fascicolo e Archivio quando disponibili. Controllare copy dinamico, coerenza dei termini, fallback, clipping, focus e segnali equivalenti con audio disattivato. Per la lettura, chiedere a chi conosce la lingua di spiegare l'effetto che si aspetta dal testo. Annotare differenze nella comprensione e distinguere lingua, dimensione e stato mostrato. Il riferimento lessicale è [Accessibilità e localizzazione](accessibility_localization.md).
+
+### Decisione go/no-go
+
+Riassumere le tre sessioni, il checkpoint Linux `full` del candidato, l'avvio dell'export da profilo pulito, la copertura dei percorsi e l'audit delle lingue. Registrare un **go** esplicito quando sono documentati i gate CP-03 e ci sono zero `Critical` e zero `Important` irrisolti. Se una condizione fallisce, registrare **no-go**, motivazione, owner e prova da ripetere. Se manca evidenza, lasciare il gate aperto e indicare la prova mancante. La decisione va nel [registro](playtest_feedback_log.md) e nella [roadmap](development_plan.md).
+
+## Prima campagna umana cronometrata
+
+Partire da profilo pulito e lasciare la persona giocare attraverso più sessioni se preferisce. Fare almeno una chiusura con ripresa e conservare lo stesso profilo fino all'Assenza. Alla ripresa, chiedere «Da dove ti aspetti di ripartire? C'è qualcosa che il gioco ha tenuto da prima? Da cosa lo capisci?» Registrare la prima traccia riconosciuta e il suo contesto. Durante i cambiamenti del Registro chiedere «Che cosa è cambiato? Che cosa te lo fa pensare?» e lasciare emergere i Silenzi e il finale senza anticiparli. Dopo il finale chiedere «Che cosa pensi sia successo? Cosa proveresti ora?» Osservare menu, disponibilità della nuova partita e Archivio, poi verificare lo stato a un nuovo avvio dello stesso profilo.
+
+Per ciascuna sessione segnare inizio e fine, minuti di lettura del fascicolo, pause, aiuti, blocchi e ultimo percorso raggiunto. `user://session_log.jsonl` è locale e raccoglie una riga per percorso chiuso. L'attivo in gioco misura il tempo nel percorso con la finestra attiva ed esclude menu e fascicolo. Una pausa con finestra in focus può sovrapporsi a quel conteggio, quindi annotarla con inizio/fine e riportare l'eventuale correzione a parte. Registrare il tempo di un percorso interrotto negli appunti e indicare fino a dove arriva il log. Su Windows il file è nella cartella dati utente di Godot. Con il launcher si trova nello slot sotto `Godot/app_userdata/Gallicus/`.
+
+Per ricalcolare il rapporto dalla radice del progetto, questo esempio usa lo slot 4 (`campagna-1`). Sostituire il nome con quello della campagna osservata.
 
 ```powershell
-python tools/session_timing_report.py <percorso di session_log.jsonl>
+python tools/session_timing_report.py "artifacts/playtest/campagna-1/Godot/app_userdata/Gallicus/session_log.jsonl"
 ```
 
-Il resoconto separa le campagne, riporta ore attive, minuti per Era, percorsi
-con scene e di solo rito, Denari e chiusure. Pause fuori dal gioco, aiuti,
-blocchi e abbandoni non sono nel file: annotarli a parte come sopra.
+Il report indica tempo attivo, percorsi e tempi per Era, percorsi con scene e di solo rito, conto e chiusure. Nei risultati riportare a parte tempo totale delle sessioni, attivo registrato, lettura del fascicolo e pause. Confrontare il primo segnale di stanchezza con il tratto più lungo di solo rito e con i minuti dopo il congedo. Alla fine di ogni sessione chiedere quando la persona avrebbe continuato spontaneamente, quale scelta ha trovato gratificante, quando ha iniziato a ripetersi e che cosa ha pesato tra lettura, ripetizione, movimento e audio. Riportare l'apparecchio di ascolto e raccogliere riscontri sia su casse sia su cuffie nel pass di ascolto.
 
-### Release
+L'obiettivo di prodotto è circa 10 ore di gioco significativo, da valutare sulle prime campagne umane. Riportare i tempi individuali e la mediana delle campagne concluse con la numerosità del campione. Conservare separatamente dati e motivi delle campagne interrotte. Usare [l'esperienza attesa](player_experience.md) e [l'analisi di ritmo](campaign_pacing.md) per collegare i riscontri a ipotesi verificabili.
 
-Usa export Windows su installazione pulita e copre checklist completa.
+## Classificare e decidere
 
-Per il candidato Steam installare anche dal client, fuori dal repository,
-secondo `docs/steam_release.md`. Verificare avvio, aggiornamento e ripresa
-dei save sulla build effettivamente distribuita.
+- `Critical` per crash, blocco, save corrotto o campagna non completabile.
+- `Important` per rischio, oggetto, stato o route non comprensibile.
+- `Optional` per polish, preferenze estetiche o desiderio di varietà.
 
-## Setup
-
-Annotare:
-
-- build/commit;
-- manifest/hash dell'export, modifiche locali incluse e, su Steam, BuildID e branch;
-- tipo sessione;
-- piattaforma e risoluzione;
-- lingua;
-- input;
-- reduced motion;
-- audio;
-- profilo pulito o save esistente;
-- ora inizio/fine.
-
-## Regola moderatore
-
-Le tre sessioni brevi CP-03 e le tre campagne complete di Release Lock
-sono prove distinte. Smoke accelerati e osservazioni dell'agente non contano
-come sessioni umane; la durata va misurata sulle prime campagne delle persone.
-
-Non spiegare il gioco durante il primo tentativo. Se la persona si blocca:
-
-1. annotare punto e durata;
-2. chiedere cosa si aspettava;
-3. offrire il minimo aiuto;
-4. marcare l'intervento nel log.
-
-## Percorso run
-
-1. Avviare il gioco.
-2. Individuare la soglia e iniziare.
-3. Aprire il Registro.
-4. Leggere e firmare una promessa.
-5. Attraversare patto, gesto e rito.
-6. Arrivare a quietanza/marchio/incisione.
-7. Completare il fascicolo.
-8. Ripetere per coprire le tre route.
-9. Verificare continue, settings, Archivio e menu.
-
-## Percorso campagna
-
-1. Iniziare da profilo pulito.
-2. Giocare senza conoscere le condizioni delle Ere.
-3. Annotare quando cambia la percezione del Registro.
-4. Interrompere e riprendere almeno una volta.
-5. Raggiungere Silenzi e finale.
-6. Verificare lo stato dopo l'Assenza.
-
-## Domande
-
-- Quando hai capito chi eri nell'arena?
-- Quale oggetto stavi usando in ogni scelta?
-- Hai distinto gesto, rischio e conseguenza?
-- Quando hai percepito che il Registro ricordava?
-- Hai notato cambiamenti senza vedere un'etichetta di Era?
-- Quale momento sembrava ancora un normale bottone?
-- Audio e motion chiarivano causa ed effetto?
-- Hai mai creduto che il gioco fosse bloccato?
-- Il finale sembrava intenzionale o un problema tecnico?
-
-## Severita'
-
-- `Critical`: crash, blocco, save corrotto, campagna non completabile.
-- `Important`: rischio, oggetto, stato o route non comprensibile.
-- `Optional`: polish, preferenza estetica, desiderio di varieta'.
-
-## Decisioni
-
-Ogni feedback riceve:
-
-- `Accept`;
-- `Defer`;
-- `Reject`;
-- `Needs Repro`.
-
-Trascrivere tutto in `docs/playtest_feedback_log.md`.
+Registrare nel [registro](playtest_feedback_log.md) osservazione, severità, owner e decisione `Accept`, `Defer`, `Reject` o `Needs Repro`. Legare ogni correzione al retest pertinente. Usare [le decisioni di prodotto](product_decisions.md) per valutare eventuali interventi su ritmo, economia o presentazione in base ai risultati.

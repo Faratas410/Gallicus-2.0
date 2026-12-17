@@ -1,5 +1,7 @@
 # Gallicus 1.0 Release Checklist
 
+**Stato del prodotto · DEVELOPMENT.** Consultare il [piano attivo](development_plan.md) per CP-03 e il [registro](playtest_feedback_log.md) per le prove umane. Le spunte storiche indicano un controllo già eseguito. Alla firma verificare di nuovo le prove riferite alla build candidata, compresi export, installazione e migrazione.
+
 ## Stati ammessi
 
 - `DEVELOPMENT`: almeno uno stage della roadmap e' aperto.
@@ -98,8 +100,8 @@ scenari e 289/289 PNG. L'EXE commit-specifico passa `KEYBOARD_FULL_RUN` da
 Il cold import Windows ha richiesto la generazione della cache: i primi due
 pass conservano diagnostica pre-import, il terzo e' pulito. Per questo le due
 checkbox generali su cold import e missing resource restano aperte fino al
-clean-install gate. CP-03 resta non autorizzato e richiede tre sessioni umane
-con decisione go/no-go.
+controllo su installazione pulita. CP-03 rimane aperto fino alle tre prove umane, al checkpoint tecnico sul candidato e alla decisione go/no-go.
+
 - [ ] Clean-install test.
 - [ ] Metadata, icona e versione corretti.
 - [ ] Crediti e licenze completi.

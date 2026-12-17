@@ -7,7 +7,9 @@ La roadmap di prodotto resta in `docs/development_plan.md`; questa procedura
 copre distribuzione e lancio. Early Access, demo, achievement, Steam Cloud e
 supporto Steam Deck non entrano automaticamente nello scope.
 
-Snapshot del 6 settembre 2026:
+**Stato di riferimento.** Il [piano corrente](development_plan.md) e la [checklist](release_checklist.md) distinguono il candidato interno dalla consegna Steam. Durante CP-03 si possono preparare bozze e inventario dei diritti. Confermare i dati del portale prima di usarli. I conteggi e gli esiti della tabella seguente valgono solo per la rilevazione indicata.
+
+### Rilevazione storica del 6 settembre 2026
 
 | Area | Stato verificato | Evidenza o passo necessario |
 | --- | --- | --- |

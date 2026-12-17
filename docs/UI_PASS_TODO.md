@@ -1,4 +1,6 @@
-# UI pass - Gallicus
+# Gallicus · Registro storico del lavoro UI di ottobre
+
+Questo documento conserva il mandato iniziale e le successive verifiche. Per le priorità attuali usare la [roadmap](development_plan.md), le [reference artistiche](art_direction.md) e le [regole di layout](layout_rules.md). Le attività descritte come future nelle singole note vanno confrontate con lo stato successivo prima di riprenderle.
 
 Stato: implementato, verifica visiva aperta. Scritto il 2026-10-09; pacchetti 4-7 implementati il 2026-10-10 (branch `claude/ui-pass`, report `docs/support/manifesto_atto_a_stampa_2026-10-10.md`).
 

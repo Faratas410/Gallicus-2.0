@@ -42,7 +42,7 @@ git diff --check
 
 ## Prove con persone
 
-Aprire [PLAYTEST_GALLICUS.cmd](../PLAYTEST_GALLICUS.cmd) su Windows. Gli slot 1–3 sono per prove brevi da 20–30 minuti, gli slot 4–6 per campagne distinte. Riprendere lo stesso numero dopo una pausa. Usare un numero nuovo per una prima partita. I dati in `artifacts/playtest/` rimangono locali.
+Aprire [PLAYTEST_GALLICUS.cmd](../PLAYTEST_GALLICUS.cmd) su Windows. Gli slot 1–3 sono per prove brevi da 2–3 minuti, gli slot 4–6 per campagne distinte. Riprendere lo stesso numero dopo una pausa. Usare un numero nuovo per una prima partita. I dati in `artifacts/playtest/` rimangono locali.
 
 Prima della conferma chiedere quanta Gloria e quanti Denari verranno registrati. Alla ripresa chiedere quale decisione è stata ricordata. Registrare il primo momento di stanchezza e distinguere tempo attivo, lettura del fascicolo, pause e aiuti. Trascrivere osservazioni e decisioni nel [registro dei playtest](../docs/playtest_feedback_log.md). Le circa dieci ore sono un obiettivo da verificare.
 

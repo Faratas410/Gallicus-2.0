@@ -1,5 +1,21 @@
 # Gallicus Audio Direction
 
+## Stato e ascolto da completare
+
+Il candidato usa Sabbia e Bronzo, esteso a racconto, posto vuoto, Banco e
+strati Ombra; le sezioni datate sotto conservano la storia e i contratti. Il
+precedente Pietra e Aria e il battito procedurale sono stati sostituiti, come
+descritto nelle sezioni successive. La direzione degli strati di rischio e'
+approvata; soglie, pesi e resa percepita richiedono ancora ascolto umano.
+
+In CP-03 osservare su cuffie e casse se gesto, esito e variazione di rischio
+restano distinguibili sopra musica e folla. Nella campagna cronometrata annotare
+momento e contesto di ripetizione o fatica, in particolare battito Ombra,
+lira nei dialoghi e risposte della gradinata; verificare anche che racconto e
+fascicolo lascino spazio alla memoria, e che Silenzio e Assenza risultino
+comprensibili senza fanfara. Verificare giunzioni e livelli percepiti: i test
+tecnici non equivalgono a ascolto, accettazione umana o Audiovisual Lock.
+
 ## Rifinitura del 12 dicembre 2026
 
 Il passaggio del puntatore e lo spostamento del cursore scendono da
@@ -125,9 +141,9 @@ legacy di questo tipo sono stati rimossi dal repository il 1 novembre 2026.
 
 ### Media Vertical Slice
 
-- L'integrazione runtime resta congelata fino alla decisione go/no-go di
-  `CP-03`; il Core Playable Candidate usa soltanto audio gia' collegato o fix
-  necessari alla leggibilita' del loop.
+- Il freeze originario precedeva i pass audiovisivi successivamente autorizzati;
+  non descrive gli asset gia' integrati nel candidato. CP-03 e il relativo
+  go/no-go restano aperti, come indicato nel piano di sviluppo.
 - I prototipi `MV-04` vivono in
   `docs/support/media_vertical_slice/audio_prototypes/` e non sono consumer
   runtime.
@@ -150,7 +166,7 @@ legacy di questo tipo sono stati rimossi dal repository il 1 novembre 2026.
 - mute SFX a `0` silenzia il bus senza modificare o sostituire i cue;
 - nessun path audio mancante o warning di import.
 
-## Assenza nella bonifica
+## Assenza nella bonifica - stato storico
 
 La richiesta ImageGen riguarda le immagini; musica e cue preesistenti non
 sono nuovi asset generati. Crediti e attribuzioni sono sospesi, non approvati
@@ -163,7 +179,7 @@ impulso grave ogni tre secondi, mono PCM16 24 kHz, nominale -20 dB, con rispetto
 di Master e SFX. Nessuna melodia o registrazione esterna. Ascolto, seam e mix
 su dispositivi reali restano gate umani aperti.
 
-## Pass originale del 6 settembre 2026
+## Pass originale del 6 settembre 2026 - stato storico
 
 L'utente autorizza VFX, animazioni, soundtrack e SFX nuovi oltre al freeze
 operativo precedente. Questo pass non chiude CP-03 o Audiovisual Lock.

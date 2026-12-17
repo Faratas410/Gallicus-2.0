@@ -1,5 +1,21 @@
 # Gallicus Art Direction
 
+## Stato e criteri per la rifinitura
+
+Il candidato locale integra Registro volumetrico, Insegne, Patto, Gradinata,
+Rito, Banco e Incasso/Rilancio nei perimetri documentati sotto. La reference
+pixel art teatrale e' approvata; la sua estensione alle altre viste non implica
+che siano gia' uniformate o accettate. In caso di contrasto prevalgono le
+revisioni successive per la vista.
+
+La prossima verifica umana e' CP-03, seguita dalla misurazione di una campagna.
+Osservare se rischio e conseguenze sono leggibili prima del gesto, se fascicolo
+e foglio del posto rendono riconoscibile la memoria accumulata, e se la
+sottrazione verso Silenzio e Assenza comunica la fine senza nascondere azioni.
+Confrontare ripetizione, movimento e leggibilita' nel tempo, con Movimento
+ridotto e nelle tre lingue. Annotare schermata, momento, condizione e riscontro
+prima di proporre modifiche; la prova tecnica non sostituisce il giudizio umano.
+
 ## Il posto misurato - 28 ottobre 2026
 
 Il caso usa la carta a bordi pixel del Banco per il foglio e le ricevute delle
@@ -104,10 +120,10 @@ le altre schermate. L'approvazione riguarda la reference, non il runtime.
   leggibili, spazio scenico e folla. Cera e gesto di incisione restano riferimenti
   per rito/rilancio; non sono piu' il modello della firma nel libro.
 
-### Prossima schermata - Patto, 26 ottobre 2026
+### Proposta storica per il Patto - 26 ottobre 2026
 
 [Proposta del Patto](support/ui_reference_2026-10-25/patto-proposta-2026-10-26.png),
-da sottoporre alla valutazione dell'utente: Registro chiuso sul banco,
+presentata per valutazione: Registro chiuso sul banco,
 tavoletta con promessa gia' sottoscritta e azione esistente MOSTRA IL PATTO.
 Nessuna seconda firma. Volume su carta, copertina e supporti; superficie
 scritta frontale e inchiostro leggibile. Testo e sigla sono illustrativi:
@@ -120,7 +136,8 @@ non sostituiscono dati, copy completo, identita' dei personaggi o contratti
 canonici. La revisione futura dovra' conservare tutti i contenuti necessari,
 IT/EN/ES, focus accessibile, Movimento ridotto e l'autorita' di RunManager.
 Questo orientamento guida le prossime proposte visive; le specifiche runtime
-del 24 ottobre restano la descrizione dell'implementazione esistente.
+del 24 ottobre descrivevano l'implementazione di allora; per il Patto prevale
+il seguito del 26 ottobre descritto sopra.
 
 Consegna locale su HEAD `b81a4fc`, working tree gia' modificato. Verifiche:
 apertura intermedia e firma ispezionate nel browser, pausa/seek e console;

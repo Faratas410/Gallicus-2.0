@@ -1,9 +1,10 @@
 # Gallicus - Direzione del prodotto
 
-Questo documento risponde a una sola domanda: **che gioco e' Gallicus e come
-deve sentirsi in ogni schermata**. Non sostituisce il canon: lo riassume in
-una direzione unica che ogni patch di layout, copy, UI o contenuto deve
-rispettare. In caso di conflitto prevalgono i file in `docs/canon/`.
+Gallicus è una campagna rituale finita. Rischiare davanti alla gradinata deve
+dare piacere e lasciare tracce che altri possono leggere. Questa promessa di
+prodotto guida layout, copy, UI e contenuto. Le regole appartengono ai
+documenti in `docs/canon/`. La verifica con persone è descritta in
+[Esperienza del giocatore](player_experience.md).
 
 Audit dei gap rispetto a questa direzione:
 `docs/support/rework_audit_2026-10-06.md`.
@@ -12,27 +13,27 @@ Audit dei gap rispetto a questa direzione:
 
 > **L'arena dimentica. Il Registro no.**
 
-Gallicus e' un gioco d'azzardo rituale sulla propria definizione.
+Gallicus è un gioco d'azzardo rituale sulla propria definizione.
 
-Nell'arena di Gallicus non si combatte piu': si scommette. Il soggetto entra,
-firma una promessa sulla cera, si espone alla gradinata e lascia che un sigillo
-decida. Il corpo paga cio' che la firma promette: gloria se regge, un segno se
-cede. Un apparato antico, il **Registro**, servito da Gufi amministratori,
-copia ogni atto accettato e cerca di stabilire chi sei.
+Nell'arena si scommette. Il soggetto firma una promessa, si espone alla
+gradinata e mette alla prova il sigillo. Può guadagnare Gloria, perdere parte
+della posta o portare sul corpo il costo del patto. Il **Registro**, un apparato
+antico servito da Gufi amministratori, raccoglie gli atti e cerca di stabilire
+chi ha davanti.
 
-Ogni percorso pone una domanda semplice: **quanto rischi per la gloria?**
-L'intera campagna ne pone una seconda, mai scritta a schermo:
-**chi diventi a forza di ripeterlo?**
+Ogni percorso chiede **quanto rischi per la Gloria?** Da un percorso all'altro
+emerge un'altra domanda. **Chi diventi a forza di ripeterlo?**
 
-Prima di te c'e' stato **Felix Gallicus**: ha fatto tutto correttamente e il
-Registro non e' riuscito a chiuderlo. Sulla gradinata Dima tiene con una zampa
-un posto vuoto. Il legame con il precedente resta un'allusione, non una
-identita' provata. Il giocatore non ripercorre la sua strada: la incrocia nei
-margini.
+Prima di te c'è stato **Felix Gallicus**. Ha fatto tutto correttamente e il
+Registro non è riuscito a chiuderlo. Sulla gradinata Dima tiene con una zampa
+un posto vuoto. Il legame fra quel posto e il precedente resta un'allusione.
+Il giocatore incontra Felix ai margini della propria storia.
 
-La campagna termina quando il soggetto e' scritto cosi' a fondo che non resta
-nulla da decidere. Il Registro tace, si guasta e infine cessa. L'arena resta,
-vuota. Per la prima volta anche il Registro dimentica.
+Nell'ultima Era Vessa chiude il conto, Orvo annuncia l'ultimo bando e Nerio
+fa un'ultima copia. Dima lascia il posto e Rugo smette di chiamare. Il rito
+continua spogliato fino al quarto Silenzio. Nell'Assenza cessa la
+classificazione e l'arena resta vuota. La fine deve far avvertire la perdita
+di quell'apparato e lasciare al giocatore il senso di ciò che altri ricordano.
 
 ## Tre strati, tre voci
 
@@ -42,96 +43,54 @@ vuota. Per la prima volta anche il Registro dimentica.
 | Amministrazione | quote, copie, bandi, archivio | Nerio, Vessa, Orvo | precisione da ufficio, mai giudizio |
 | Registro | firma, classificazione, Silenzio | il terminale | righe di stato maiuscole e rare |
 
-Il giocatore non parla mai. Felix non parla mai. Il Registro non spiega,
-non consola e non giudica: registra. Le voci degli abitanti danno calore e
-mistero; quella del Registro da' peso.
+Il giocatore e Felix restano senza battute. Il Registro emette righe di
+stato amministrative. Le voci degli abitanti danno calore e mistero. La
+precisione del Registro dà peso agli atti che conserva.
 
 ## Fantasia del giocatore
 
-Il giocatore d'azzardo che diventa la propria firma. Ogni scelta e' piccola e
-leggibile; il loro accumulo e' irreversibile. La tensione nasce da sette leve,
-sempre visibili quando contano:
+**Il piacere di rischiare.** La cera tiene, la posta cresce e la quietanza
+dà una via concreta per fermarsi. Il piacere atteso sta nel decidere se quella
+somma merita un altro colpo o un'altra arena. Il bando rende concreta la
+tentazione. Chiede una quota entro una scadenza, offre Denari e apre gradini
+con racconti e pagine di patti. I racconti del posto possono arrivare più
+tardi anche a chi gioca con prudenza.
 
-- **Gloria**: cio' che il percorso ha guadagnato e cio' che e' ora in posta.
-- **Pressione**: quanto la gradinata stringe; sale con i rilanci e la sfida.
-- **Favore**: quanto la gradinata ti sostiene; si gioca negli scambi e pesa sul
-  sigillo e sulla quietanza.
-- **Denari**: il conto con Vessa, l'unica cosa che passa da un percorso
-  all'altro oltre al Registro. Premia la quietanza e il trionfo, punisce
-  rivolta, marchio e caduta; si spende al banco prima di aprire il Registro.
-- **Segni**: i costi accettati che restano sul corpo e pesano sulle prossime arene.
-- **Bando**: la quota di Gloria che Orvo bandisce a ogni percorso, da incassare
-  entro un'arena. E' la ragione per rischiare: il patto prudente da solo non
-  basta. Chiuso, paga Denari e fa salire di un gradino la scala dei bandi.
-- **Catena**: i sigilli d'arena che reggono di fila nel percorso moltiplicano
-  cio' che il sigillo mette in posta (x1,5, x2, x3); un sigillo che cede la
-  spezza.
+**Il peso di essere ricordati.** Lo stesso gesto può lasciare un Segno sul
+corpo, una variazione nel conto di Vessa, una strofa di Lauro e una traccia
+che il Registro classifica. Lauro canta tre versi a partire da fatti del
+percorso e ricorda la gesta più alta. Dima riconosce i passi e custodisce il
+posto. Ogni memoria ha un oggetto, una voce o una conseguenza propria.
 
-Perche' scommettere: per chiudere il bando. Perche' tornare: la scala dei bandi
-e' il progresso visibile della campagna, e ogni gradino paga un racconto del
-posto vuoto (chi sedeva accanto a Dima?) o una pagina di patti nuovi. Il
-fascicolo chiude sempre con il prossimo bando e il racconto in palio.
+**Il significato della fine.** Nell'ultima Era il soggetto decide dove va il
+conto e quale memoria affidare alla copia. Le altre memorie possono restare
+a chi le ha vissute. L'atto conclusivo del Registro è smettere di rispondere.
+Il giocatore deve poter riconoscere quella cessazione e raccontare cosa
+significa per lui.
 
-Lauro, lo storno cantastorie, canta in fondo al fascicolo la gesta del
-percorso: tre versi fatti di cio' che e' successo davvero, e la gesta piu' alta
-da battere. L'arena dimentica, il Registro copia, Lauro ricorda male ma
-ricorda.
-
-Tutto il resto (firma comportamentale, Ere, soglie, convergenza) resta nascosto
-e si percepisce solo attraverso materiali, suono, tono e voci.
+Le condizioni della scelta sono visibili. Firma comportamentale, soglie,
+convergenza e nomi delle Ere restano interni. I cambiamenti si percepiscono
+attraverso materia, suono, tono e voci.
 
 ## Loop
-
-Arena (circa 10-15 secondi dopo il primo percorso):
 
 ```text
 bando di Orvo e banco di Vessa -> apri il Registro -> firma una promessa -> scambi con la gradinata
 -> colpisci il sigillo (ancora, o alza la mano) -> incassa la posta / rilancia
 ```
 
-Ogni sigillo che regge aggiunge Gloria alla **posta**; uno che cede ne toglie
-meta' (tutta, per l'Hybris) e lascia i costi del patto. Dopo ogni responso il
-giocatore sceglie fra incassare e rilanciare: e' la domanda dell'arena, posta
-ogni volta. Le famiglie dei patti dicono a parole quanto spesso il sigillo
-regge e quanto rende.
+L'arena alterna scelta, rischio e responso. Il percorso riunisce al massimo
+sette arene e chiude con il fascicolo. La campagna alterna questi percorsi
+con mutamenti del Registro, racconti e scelte sulle tracce. Il [game design](game_design.md)
+descrive le leve e il ritmo delle decisioni.
 
-La gradinata e' l'avversario: in arena non si combatte, si tiene la folla.
-Prima del sigillo la gradinata chiede uno scambio, tre nelle arene esposte
-(l'ultima utile del bando, l'arena speciale): a ogni scambio la folla mostra cosa sta
-per fare (vuole sangue, raccoglie la sabbia, si annoia, trattiene il fiato) e
-il giocatore risponde abbassando lo sguardo o sfidandola, leggendo il prezzo
-esatto di entrambe le risposte. Il prezzo si paga in **favore**, Pressione,
-posta o Segni. Il favore resta per tutto il percorso: alto, il sigillo regge di
-piu'; basso, la quietanza rende meno o si blocca. In cima la gradinata ti porta
-(Denari, e il favore scende a +4), in fondo si rivolta (un Segno). Ogni risposta ha una
-conseguenza visibile che resta.
-
-Il responso si gioca, non si guarda: ogni colpo al sigillo e' una prova
-annunciata subito. Se la cera regge si sceglie fra colpire ancora (altra
-posta, piu' rischio) e alzare la mano; se si incrina, una volta per percorso
-si puo' mostrare un Segno alla gradinata e pagare col corpo invece che con la
-posta.
-
-Percorso (alcuni minuti): al massimo sette arene, limite visibile. Finisce con
-la quietanza, con il marchio quando la folla blocca l'incasso, o quando un
-patto chiude senza appello; poi il fascicolo dice cosa e' rimasto scritto.
-
-Campagna (obiettivo circa 10 ore, ancora da verificare): i percorsi giocati
-davvero (almeno due responsi) formano la
-firma; quando la lettura si stabilizza, o quando l'Era ha raccolto abbastanza
-prove, arriva un Silenzio e il Registro cambia materia. Dopo quattro Silenzi
-resta l'Assenza. Chiudere subito non avvicina la fine.
-
-Regola di ritmo: **un gesto per schermata, nessuna schermata senza decisione o
-rivelazione**. Le conferme che non aggiungono informazione si tolgono; le
-sequenze ripetute ogni arena si accorciano dopo il primo percorso (la
-tavoletta del patto passa da sola). Ogni attesa deve precedere o seguire una
-scelta; nessun esito si decide fuori dalla vista del giocatore.
-
-Regole e numeri: `docs/canon/MECHANICS_UNIFIED.md`, sezioni "Loop rivisto
-(ottobre 2026)" e "Arena attiva (ottobre 2026)". Revisioni:
-`docs/support/game_loop_review_2026-10-06.md`,
-`docs/support/arena_attiva_2026-10-06.md`.
+Ogni schermata concentra l'attenzione su un gesto o una rivelazione. Una
+breve attesa dà peso alla firma o lascia leggere una conseguenza. Quando la
+conseguenza è già chiara, una conferma ripetuta interrompe il ritmo. La
+tavoletta del patto, automatica dopo il primo percorso, è il caso di
+riferimento. L'indicazione storica di circa 10–15 secondi per arena dopo
+il primo percorso era un'ipotesi. L'obiettivo di circa 10 ore di contenuto
+significativo richiede misure con persone. [Ritmo di campagna](campaign_pacing.md).
 
 ## Regole di stile UI
 
@@ -196,10 +155,11 @@ run, escalation, opzione, conferma.
 
 - `RunManager` resta l'unica autorita' del flow, `GameEvents` il bus, la UI
   reagisce ai payload.
-- Nessuna modalita' endless o New Game+. Conto, bando, catena e gesta restano
-  parte del rituale; i casi possono estendere la campagna se conservano scelta,
-  costo leggibile e le voci del mondo. La catena vale solo dentro un percorso
-  e si azzera a ogni sigillo che cede.
+- Nessuna modalità endless o New Game+. Conto, bando, catena e gesta restano
+  parte del rituale. I casi possono estendere la campagna se conservano
+  scelta, costo leggibile e le voci del mondo. La catena vale solo dentro
+  un percorso e si spezza a ogni cedimento. Un Segno mostrato la fa
+  ripartire dal sigillo salvato.
 - Il Registro non diventa personaggio; Felix non appare.
 - Firma, Ere e soglie del Silenzio non diventano contatori visibili.
 - Il timing del sigillo non influenza l'esito: conta solo quante volte si

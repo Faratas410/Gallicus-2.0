@@ -1,11 +1,21 @@
 # Gallicus Cinematic Direction
 
+## Criterio di revisione
+
+Osservare la prima visione e il gesto ripetuto. Annotare quando la persona
+capisce l'esito, quando può agire e se un ritardo racconta ancora qualcosa.
+Controllare la stessa informazione con Movimento ridotto. Distinguere il
+dialogo di congedo, seguito da altri percorsi, dalla sequenza terminale
+dell'Assenza. La [guida alle prove](playtest_guide.md) raccoglie tempi e
+riscontri. Il [piano attivo](development_plan.md) stabilisce quando chiudere
+la verifica audiovisiva.
+
 ## Raccordo del 24 ottobre 2026
 
 Il pass di uniformazione usa entrate in dissolvenza, senza scala o traslazione
 dei pannelli interattivi. Resta l'apertura del libro con input disabilitato.
 Impatto, pip e particelle sono passivi e cancellabili; niente shake della UI.
-Movimento ridotto interrompe anche effetti gia' in corso. Il congedo resta
+Movimento ridotto interrompe anche effetti gia' in corso. La sequenza terminale resta
 di sei secondi, ora nel portico della famiglia comune, poi nero e sole utility
 canoniche. Il ritratto di Lauro segue il cast; non cambia eleggibilita', testo,
 lettura manuale o timing delle conversazioni. Le descrizioni storiche delle
@@ -49,8 +59,7 @@ descritto nelle reference storiche sotto. Specifica corrente in `docs/support/il
 La reference operativa del gate `MV-03` e' in
 `docs/support/media_vertical_slice/README.md`: durata target 6-8 secondi,
 controller locale a `Main`, skip dopo 0,5 secondi e dissolvenza di circa un
-secondo per reduced motion. Le reference e i layer in quella cartella non
-entrano nel runtime prima della decisione go/no-go di `CP-03`.
+secondo per reduced motion. Queste indicazioni descrivono i materiali preparatori MV-03. Il candidato include già un prologo. Per l'eventuale integrazione dei layer di quella cartella vale la decisione go/no-go di `CP-03`.
 
 ### Firma e patto
 

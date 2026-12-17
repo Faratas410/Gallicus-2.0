@@ -1,5 +1,18 @@
 # Gallicus Data Schema
 
+## Richiami della campagna e stato dell'ultimo salvataggio
+
+Il [riscontro di Dot](../Dot/ESITO-VERIFICA-LINUX.md) distingue il ricordo sul profilo dalla ripresa del singolo percorso. I campi introdotti sono facoltativi nei dati precedenti.
+
+| Campo | Valori e ripresa |
+| --- | --- |
+| `meta.campaign_gesture_echo_mask` | Intero da 0 a 63, valore iniziale 0. Sei bit conservano le soglie a cui il giocatore ha già risposto. Un valore fuori dominio torna a 0. |
+| `RunState.campaign_gesture_echo_slot` | Da 0 a 5 per il richiamo del checkpoint, altrimenti −1. Continua può riproporre il testo dello stesso percorso. Un nuovo percorso alla stessa soglia rispetta la risposta già salvata. |
+
+La prima arena può richiamare una scena già vista alla quarta o ottava evidenza nelle Ere 0, 1 e 2. La posizione è due volte l'Era, più uno alla soglia di otto. Il richiamo dipende anche dalla scena richiesta, dalla copia e dal congedo. Un richiamo non incrementa il conteggio delle scene.
+
+`GameEvents.run_checkpoint_save_status_changed(failed)` comunica alla UI l'esito della scrittura del percorso. L'avviso segnala che i progressi recenti potrebbero mancare. Si azzera dopo una scrittura riuscita o alla ripresa di un salvataggio valido. Lo stato dell'avviso è transitorio.
+
 ## Recupero e tempi del 12 dicembre 2026
 
 Il profilo e il percorso conservano i formati precedenti. Si prova il file

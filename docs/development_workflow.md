@@ -33,6 +33,12 @@ su richiesta esplicita; non sono necessari per chiudere uno stage. Le letture
 e le verifiche indipendenti possono essere eseguite insieme. Evitare writer
 concorrenti sui medesimi file e piu' pacchetti runtime aperti.
 
+## Dal problema alla verifica
+
+Collegare ogni proposta di gioco a una decisione osservabile usando [esperienza](player_experience.md), [ritmo](campaign_pacing.md) e [scelte di prodotto](product_decisions.md). Un riscontro umano va nel [registro](playtest_feedback_log.md), una prova tecnica nel rapporto del candidato. Nel [piano](development_plan.md) aggiornare soltanto stato, dipendenze e lavoro successivo.
+
+Mantenere un solo pacchetto runtime attivo. Una CI rossa di checkpoint o su un percorso ad alto rischio blocca quello successivo. Tra checkpoint una modifica verificata localmente può risultare implementata in attesa di verifica cumulativa. Includere insieme interfaccia, tre lingue, feedback, focus, movimento ridotto e documentazione quando pertinenti. Preparare materiali in parallelo senza cambiare flussi, dati o parti del gioco ancora da autorizzare. Un helper condiviso richiede almeno due utilizzatori immediati.
+
 ## Ciclo di un pacchetto
 
 1. **Ricostruire lo stato.** Leggere `AGENTS.md`, `docs/README.md`, prossimo
@@ -114,6 +120,7 @@ Usare un breve handoff quando cambia il contesto o si interrompe un pacchetto:
 ```text
 Richiesta e gate:
 Stato locale: branch, HEAD, modifiche gia' presenti
+Sessione GameForge, punto di ripresa e materiali da conservare
 Completato: comportamento e file
 Verificato: comandi/scenari, risultati, manifest o report
 Aperto: blocker reali, prove umane, decisioni necessarie
